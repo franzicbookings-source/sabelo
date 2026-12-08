@@ -29,7 +29,7 @@
 const COPY = {
   title: 'RESERVED',
   script: 'especially for you',
-  fields: ['TABLE', 'TIME', 'GUESTS'],
+  fields: ['TABLE'],
   footer1: 'RnB & Soulful Groove Gathering',
   footer2: '13 DECEMBER 2026   ·   MAJUBA COLLEGE STADIUM',
 };
@@ -372,7 +372,7 @@ function panelSVG(id) {
 
 function layoutFields(id) {
   const g = document.getElementById('fields' + id);
-  const x0 = 45, x1 = 165, y = T.fieldY, gap = 2.2, colGap = 6, size = 2.6;
+  const span = COPY.fields.length === 1 ? 64 : 120, x0 = W/2 - span/2, x1 = W/2 + span/2, y = T.fieldY, gap = 2.2, colGap = 6, size = 2.6;
   const labels = COPY.fields.map(txt => {
     const el = document.createElementNS(NS, 'text');
     el.setAttribute('y', y); el.setAttribute('font-family', 'Manrope'); el.setAttribute('font-weight', '700');
