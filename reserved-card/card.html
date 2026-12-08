@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reserved card – RnB &amp; Soulful Groove Gathering – fold A4</title>
+<style>
+  @font-face { font-family: 'Cinzel'; font-weight: 500; src: url('assets/fonts/cinzel-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cinzel'; font-weight: 600; src: url('assets/fonts/cinzel-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cinzel'; font-weight: 700; src: url('assets/fonts/cinzel-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Pinyon Script'; font-weight: 400; src: url('assets/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 500; src: url('assets/fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 600; src: url('assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+  .panel { position: absolute; left: 0; width: 210mm; height: 148.5mm; }
+  .panel svg { display: block; width: 210mm; height: 148.5mm; }
+  .panel.top { top: 0; transform: rotate(180deg); }
+  .panel.bottom { top: 148.5mm; }
+  .fold { position: absolute; top: 148.5mm; width: 7mm; height: 0; border-top: 0.25mm dashed #8a6a3a; }
+  .fold.l { left: 0; } .fold.r { right: 0; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="panel top" id="p-top"></div>
+  <div class="panel bottom" id="p-bottom"></div>
+  <div class="fold l"></div><div class="fold r"></div>
+</div>
+
+<script>
+/* ---------- Card copy (edit here) ---------- */
+const COPY = {
+  title: 'RESERVED',
+  script: 'especially for you',
+  fields: ['TABLE', 'TIME', 'GUESTS'],
+  footer1: 'RnB & Soulful Groove Gathering',
+  footer2: 'BACK TO THE BEACH  ·  13 DEC 2026  ·  MAJUBA COLLEGE STADIUM',
+};
+
+/* ---------- helpers ---------- */
+const W = 210, H = 148.5;
+const f = n => +n.toFixed(2);
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+
+function qb(p0, p1, p2, t) { const u = 1 - t; return [u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0], u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]]; }
+function qd(p0, p1, p2, t) { return [2*(1-t)*(p1[0]-p0[0]) + 2*t*(p2[0]-p1[0]), 2*(1-t)*(p1[1]-p0[1]) + 2*t*(p2[1]-p1[1])]; }
+function norm(v) { const l = Math.hypot(v[0], v[1]) || 1; return [v[0]/l, v[1]/l]; }
+function rot(v, a) { const c = Math.cos(a), s = Math.sin(a); return [v[0]*c - v[1]*s, v[0]*s + v[1]*c]; }
+
+/* Palm frond: arched spine with drooping, tapered leaflets */
+function frond(C, angDeg, L, opts = {}) {
+  const a = angDeg * Math.PI / 180, dir = [Math.cos(a), Math.sin(a)];
+  const arch = opts.arch ?? L * 0.22, droop = opts.droop ?? L * 0.28;
+  const K = [C[0] + dir[0]*L*0.5, C[1] + dir[1]*L*0.5 - arch];
+  const T = [C[0] + dir[0]*L, C[1] + dir[1]*L + droop];
+  const n = opts.n ?? 24, leafMax = L * (opts.leaf ?? 0.36);
+  let d = '';
+  for (let i = 1; i <= n; i++) {
+    const t = 0.05 + 0.95 * i / n;
+    const B = qb(C, K, T, t), tg = norm(qd(C, K, T, t));
+    let len = leafMax * Math.max(0.18, Math.sin(Math.PI * Math.min(1, t * 0.95 + 0.1)) ** 0.8);
+    if (t > 0.85) len *= 1 - (t - 0.85) * 3;
+    for (const s of [-1, 1]) {
+      const ang = (60 - 35 * t + (rnd() - 0.5) * 10) * Math.PI / 180;
+      let ld = rot(tg, s * ang);
+      ld = norm([ld[0], ld[1] + 0.55]);
+      const ll = len * (0.85 + rnd() * 0.25);
+      const pp = [-ld[1], ld[0]];
+      const w = Math.max(0.35, 1.1 * (1 - t * 0.6)) * (L / 40);
+      const M = [B[0] + ld[0]*ll*0.5, B[1] + ld[1]*ll*0.5];
+      const E = [B[0] + ld[0]*ll, B[1] + ld[1]*ll + ll*0.18];
+      d += `M${f(B[0]+pp[0]*w/2)},${f(B[1]+pp[1]*w/2)}Q${f(M[0]+pp[0]*w*0.55)},${f(M[1]+pp[1]*w*0.55)} ${f(E[0])},${f(E[1])}Q${f(M[0]-pp[0]*w*0.55)},${f(M[1]-pp[1]*w*0.55)} ${f(B[0]-pp[0]*w/2)},${f(B[1]-pp[1]*w/2)}Z`;
+    }
+  }
+  const spine = `M${f(C[0])},${f(C[1])}Q${f(K[0])},${f(K[1])} ${f(T[0])},${f(T[1])}`;
+  return `<path d="${d}" fill="${opts.fill}"/><path d="${spine}" fill="none" stroke="${opts.stroke || opts.fill}" stroke-width="${f(0.5*L/40)}" stroke-linecap="round"/>`;
+}
+
+function palmCrown(C, fronds) {
+  const back = ['#145246', '#17604f'], front = ['url(#leafA)', 'url(#leafB)', 'url(#leafC)'];
+  let s = '';
+  fronds.forEach((fr, i) => {
+    const fill = fr.back ? back[i % 2] : front[i % 3];
+    s += frond(C, fr.a, fr.L, { fill, stroke: fr.back ? '#0f4237' : '#1b5c48', arch: fr.arch, droop: fr.droop });
+  });
+  return s;
+}
+
+function trunk(p0, c1, c2, p3, w0, w1) {
+  const P = t => { const u = 1-t; return [u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p3[1]]; };
+  const L = [], R = [], rings = [];
+  const N = 40;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, p = P(t), q = P(Math.min(1, t + 0.01)), r = P(Math.max(0, t - 0.01));
+    const tg = norm([q[0]-r[0], q[1]-r[1]]), nn = [-tg[1], tg[0]];
+    const w = (w0 + (w1 - w0) * t) / 2 * (1 + 0.06 * Math.sin(t * 60));
+    L.push([p[0] + nn[0]*w, p[1] + nn[1]*w]); R.push([p[0] - nn[0]*w, p[1] - nn[1]*w]);
+    if (i % 2 === 0 && i > 0 && i < N) rings.push(`M${f(p[0]+nn[0]*w)},${f(p[1]+nn[1]*w)}Q${f(p[0]+tg[0]*0.9)},${f(p[1]+tg[1]*0.9)} ${f(p[0]-nn[0]*w)},${f(p[1]-nn[1]*w)}`);
+  }
+  const body = 'M' + L.map(p => `${f(p[0])},${f(p[1])}`).join('L') + 'L' + R.reverse().map(p => `${f(p[0])},${f(p[1])}`).join('L') + 'Z';
+  return `<path d="${body}" fill="url(#trunk)"/><path d="${rings.join('')}" fill="none" stroke="#5a3d24" stroke-width="0.32" stroke-opacity="0.55"/>`;
+}
+
+function cloud(cx, cy, s, op = 1) {
+  const blobs = [[0,0,9],[-9,2,7],[9,1.5,7.5],[-16,4,5],[16,4,5.5],[-4,-4,7],[5,-5,6.5]];
+  return `<g opacity="${op}">` + blobs.map(([x,y,r]) => `<ellipse cx="${f(cx+x*s)}" cy="${f(cy+y*s)}" rx="${f(r*s*1.25)}" ry="${f(r*s)}" fill="url(#cloud)"/>`).join('') + '</g>';
+}
+
+function starfish(cx, cy, R, rotDeg) {
+  const r = R * 0.42; let d = '';
+  for (let i = 0; i < 5; i++) {
+    const a0 = (rotDeg + i * 72 - 90) * Math.PI / 180, a1 = a0 + 36 * Math.PI / 180, a2 = a0 + 72 * Math.PI / 180;
+    const tip = [cx + Math.cos(a0)*R, cy + Math.sin(a0)*R];
+    const valley = [cx + Math.cos(a1)*r, cy + Math.sin(a1)*r];
+    const nextTip = [cx + Math.cos(a2)*R, cy + Math.sin(a2)*R];
+    if (i === 0) d += `M${f(tip[0])},${f(tip[1])}`;
+    const c1 = [cx + Math.cos(a0 + 0.30)*R*0.55, cy + Math.sin(a0 + 0.30)*R*0.55];
+    const c2 = [cx + Math.cos(a2 - 0.30)*R*0.55, cy + Math.sin(a2 - 0.30)*R*0.55];
+    d += `Q${f(c1[0])},${f(c1[1])} ${f(valley[0])},${f(valley[1])}Q${f(c2[0])},${f(c2[1])} ${f(nextTip[0])},${f(nextTip[1])}`;
+  }
+  let dots = '';
+  for (let i = 0; i < 5; i++) {
+    const a = (rotDeg + i * 72 - 90) * Math.PI / 180;
+    for (const k of [0.3, 0.5, 0.7]) dots += `<circle cx="${f(cx + Math.cos(a)*R*k)}" cy="${f(cy + Math.sin(a)*R*k)}" r="${f(R*0.05)}" fill="#fff3d6" opacity="0.8"/>`;
+  }
+  return `<path d="${d}Z" fill="url(#gold)" stroke="#7a5320" stroke-width="0.22" stroke-linejoin="round"/>${dots}`;
+}
+
+function scallop(cx, cy, R, rotDeg) {
+  let edge = '', ribs = '';
+  const n = 9, a0 = -150, a1 = -30;
+  for (let i = 0; i <= n; i++) {
+    const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180;
+    const p = [Math.cos(a)*R, Math.sin(a)*R];
+    if (i === 0) edge += `M0,0L${f(p[0])},${f(p[1])}`;
+    else {
+      const am = (a0 + (a1 - a0) * (i - 0.5) / n) * Math.PI / 180;
+      edge += `Q${f(Math.cos(am)*R*1.12)},${f(Math.sin(am)*R*1.12)} ${f(p[0])},${f(p[1])}`;
+    }
+    if (i > 0 && i < n) ribs += `M0,0L${f(Math.cos(a)*R*0.98)},${f(Math.sin(a)*R*0.98)}`;
+  }
+  edge += 'Z';
+  const ears = `M${f(-R*0.28)},${f(R*0.05)}L${f(R*0.28)},${f(R*0.05)}L${f(R*0.2)},${f(-R*0.22)}L${f(-R*0.2)},${f(-R*0.22)}Z`;
+  return `<g transform="translate(${cx},${cy}) rotate(${rotDeg})"><path d="${ears}" fill="#d9b67c" stroke="#8a6230" stroke-width="0.18"/><path d="${edge}" fill="url(#shell)" stroke="#8a6230" stroke-width="0.22" stroke-linejoin="round"/><path d="${ribs}" stroke="#a87b3c" stroke-width="0.2" stroke-opacity="0.75" fill="none"/></g>`;
+}
+
+function conch(cx, cy, s, rotDeg) {
+  return `<g transform="translate(${cx},${cy}) rotate(${rotDeg}) scale(${s})">
+    <path d="M-5,0 C-4,-2.4 0,-3 3.6,-1.4 C5.2,-0.6 5.6,0.6 4.8,1.4 C2.6,2.6 -2,2.2 -5,0Z" fill="url(#shell)" stroke="#8a6230" stroke-width="0.2"/>
+    <path d="M-2.6,-1.9 C-2.2,-0.6 -2.2,0.8 -2.8,1.8 M0,-2.3 C0.4,-0.8 0.3,0.9 -0.2,2.2 M2.4,-1.8 C2.8,-0.6 2.7,0.8 2.3,1.9" stroke="#a87b3c" stroke-width="0.18" fill="none"/>
+  </g>`;
+}
+
+function butterfly(cx, cy, s, rotDeg) {
+  return `<g transform="translate(${cx},${cy}) rotate(${rotDeg}) scale(${s})">
+    <path d="M0,0 C-1.2,-3.6 -4.6,-5.2 -5.6,-3.8 C-6.4,-2.4 -4.4,-0.4 0,0Z M0,0 C1.2,-3.6 4.6,-5.2 5.6,-3.8 C6.4,-2.4 4.4,-0.4 0,0Z" fill="url(#wing)" stroke="#b08a4e" stroke-width="0.16"/>
+    <path d="M0,0 C-1.6,1 -3.8,3.4 -2.6,4.2 C-1.6,4.8 -0.6,2.4 0,0Z M0,0 C1.6,1 3.8,3.4 2.6,4.2 C1.6,4.8 0.6,2.4 0,0Z" fill="url(#wing)" stroke="#b08a4e" stroke-width="0.16"/>
+    <path d="M0,-1.3 L0,2.6" stroke="#7a5320" stroke-width="0.45" stroke-linecap="round"/>
+    <path d="M0,-1.2 C-0.3,-2.2 -0.8,-2.8 -1.3,-3 M0,-1.2 C0.3,-2.2 0.8,-2.8 1.3,-3" stroke="#7a5320" stroke-width="0.14" fill="none"/>
+  </g>`;
+}
+
+function sparkle(cx, cy, r, op = 1) {
+  return `<path d="M${cx},${f(cy-r)}Q${f(cx+r*0.14)},${f(cy-r*0.14)} ${f(cx+r)},${cy}Q${f(cx+r*0.14)},${f(cy+r*0.14)} ${cx},${f(cy+r)}Q${f(cx-r*0.14)},${f(cy+r*0.14)} ${f(cx-r)},${cy}Q${f(cx-r*0.14)},${f(cy-r*0.14)} ${cx},${f(cy-r)}Z" fill="#e9c97f" opacity="${op}"/>`;
+}
+
+function gull(cx, cy, s) {
+  return `<path d="M${f(cx-2.2*s)},${f(cy-0.4*s)}Q${f(cx-1.1*s)},${f(cy-1.3*s)} ${cx},${cy}Q${f(cx+1.1*s)},${f(cy-1.3*s)} ${f(cx+2.2*s)},${f(cy-0.4*s)}" fill="none" stroke="#2c4a63" stroke-width="${f(0.28*s)}" stroke-linecap="round" opacity="0.7"/>`;
+}
+
+function umbrella(x, y, rotDeg) {
+  // canopy apex at (0,0); scalloped hem at y≈7; pole down to (0,29)
+  const Rw = 15, n = 8, hem = 7.2;
+  let hemPath = '';
+  for (let i = n; i > 0; i--) {
+    const xa = -Rw + 2*Rw*i/n, xb = -Rw + 2*Rw*(i-1)/n;
+    hemPath += `Q${f((xa+xb)/2)},${f(hem + 1.7)} ${f(xb)},${hem}`;
+  }
+  const dome = `M${-Rw},${hem} C${-Rw+1.5},1.4 -5,-0.7 0,-0.7 C5,-0.7 ${Rw-1.5},1.4 ${Rw},${hem} ${hemPath}Z`;
+  let stripes = '';
+  for (let i = 0; i < n; i++) {
+    const xa = -Rw + 2*Rw*i/n, xb = -Rw + 2*Rw*(i+1)/n;
+    stripes += `<path d="M0,-0.7 L${f(xa*1.4)},${f(hem+3)} L${f(xb*1.4)},${f(hem+3)}Z" fill="${i % 2 ? '#fdf0d3' : '#f2bf45'}"/>`;
+  }
+  const id = 'dome' + Math.round(x*10);
+  return `<g transform="translate(${x},${y}) rotate(${rotDeg})">
+    <path d="M0,0 L0,29" stroke="#7d5f40" stroke-width="0.7" stroke-linecap="round"/>
+    <clipPath id="${id}"><path d="${dome}"/></clipPath>
+    <g clip-path="url(#${id})">${stripes}
+      <path d="M${-Rw},${hem+2} Q0,${hem-2.4} ${Rw},${hem+2}" fill="none" stroke="#c7922b" stroke-width="2.4" stroke-opacity="0.18"/>
+    </g>
+    <path d="${dome}" fill="none" stroke="#c39033" stroke-width="0.25" stroke-linejoin="round"/>
+    <circle cx="0" cy="-1" r="0.75" fill="#c99a2e"/>
+  </g>`;
+}
+
+/* ---------- Panel art ---------- */
+function panelSVG(id) {
+  seed = 7; // identical art on both halves
+  const defs = `
+  <defs>
+    <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc3e6"/><stop offset="0.35" stop-color="#b6def3"/>
+      <stop offset="0.7" stop-color="#e3f3fa"/><stop offset="1" stop-color="#f4fbfd"/>
+    </linearGradient>
+    <radialGradient id="glow${id}" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf6" stop-opacity="0.95"/><stop offset="0.45" stop-color="#fffaf0" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cloud" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a8fb3"/><stop offset="0.5" stop-color="#2fb3c4"/><stop offset="1" stop-color="#7fdbd8"/>
+    </linearGradient>
+    <linearGradient id="sand${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7ead0"/><stop offset="0.5" stop-color="#eed9b2"/><stop offset="1" stop-color="#e2c38f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d38c"/><stop offset="0.5" stop-color="#c99a52"/><stop offset="1" stop-color="#9a6b2c"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c5019"/><stop offset="0.28" stop-color="#b9873c"/>
+      <stop offset="0.5" stop-color="#e9c77e"/><stop offset="0.62" stop-color="#c79a4f"/>
+      <stop offset="1" stop-color="#6e4513"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a6b2c" stop-opacity="0"/><stop offset="0.15" stop-color="#b08a4e"/>
+      <stop offset="0.5" stop-color="#d9b56e"/><stop offset="0.85" stop-color="#b08a4e"/>
+      <stop offset="1" stop-color="#9a6b2c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="corner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6c47e"/><stop offset="1" stop-color="#8f6428"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e0"/><stop offset="1" stop-color="#e8c896"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd0d8"/><stop offset="1" stop-color="#0f7d8e"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e4f33"/><stop offset="0.5" stop-color="#a5825c"/><stop offset="1" stop-color="#6a4a2f"/>
+    </linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9a74"/><stop offset="1" stop-color="#1b6b55"/></linearGradient>
+    <linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa680"/><stop offset="1" stop-color="#1f7a5e"/></linearGradient>
+    <linearGradient id="leafC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28896a"/><stop offset="1" stop-color="#16614c"/></linearGradient>
+    <radialGradient id="coco" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#7a5532"/><stop offset="1" stop-color="#3a2410"/></radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.75"/></linearGradient>
+    <clipPath id="clip${id}"><rect width="${W}" height="${H}"/></clipPath>
+  </defs>`;
+
+  // sea + foam + sand shapes
+  const wave = (y0, amp, k, ph) => { let d = `M0,${y0}`; for (let x = 0; x <= W; x += 3) d += `L${x},${f(y0 + amp*Math.sin(x/k + ph) + amp*0.5*Math.sin(x/(k*0.43) + ph*2))}`; return d; };
+  const seaTop = 113.5, sandTop = 124.5;
+  const sea = `<path d="M0,${seaTop}L${W},${seaTop}L${W},${H}L0,${H}Z" fill="url(#sea${id})"/>`;
+  let shimmer = '';
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * W, y = seaTop + 1 + rnd() * 8, l = 2 + rnd() * 6;
+    shimmer += `<path d="M${f(x)},${f(y)}h${f(l)}" stroke="#ffffff" stroke-width="0.28" stroke-opacity="${f(0.35 + rnd()*0.4)}" stroke-linecap="round"/>`;
+  }
+  const foam2 = `<path d="${wave(sandTop - 2.2, 0.8, 9, 1.3)}L${W},${H}L0,${H}Z" fill="#ffffff" opacity="0.55"/>`;
+  const foam = `<path d="${wave(sandTop - 0.8, 0.9, 7, 0.2)}L${W},${H}L0,${H}Z" fill="#ffffff" opacity="0.92"/>`;
+  const sand = `<path d="${wave(sandTop + 0.6, 0.9, 7, 0.2)}L${W},${H}L0,${H}Z" fill="url(#sand${id})"/>`;
+  let speck = '';
+  for (let i = 0; i < 420; i++) {
+    const x = rnd() * W, y = sandTop + 2 + rnd() * (H - sandTop - 2);
+    speck += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.08 + rnd()*0.16)}" fill="${rnd() > 0.35 ? '#b8915a' : '#ffffff'}" opacity="${f(0.25 + rnd()*0.4)}"/>`;
+  }
+
+  // palms
+  const leftTrunk = trunk([15, 152], [8, 118], [24, 62], [20, 19], 4.6, 2.4);
+  const leftCrown = palmCrown([20, 18], [
+    { a: -160, L: 26, back: true }, { a: -110, L: 22, back: true }, { a: -55, L: 30, back: true },
+    { a: 175, L: 28 }, { a: 140, L: 30 }, { a: 100, L: 24, droop: 6 },
+    { a: -20, L: 33 }, { a: 12, L: 29, droop: 5 }, { a: 48, L: 26, droop: 4 },
+  ]);
+  const cocos = `<circle cx="19" cy="20.6" r="1.55" fill="url(#coco)"/><circle cx="21.8" cy="20.9" r="1.5" fill="url(#coco)"/><circle cx="20.4" cy="22.6" r="1.45" fill="url(#coco)"/>`;
+  const rightCrown = palmCrown([214, -5], [
+    { a: 200, L: 40, back: true }, { a: 150, L: 44, back: true },
+    { a: 178, L: 50 }, { a: 158, L: 48, droop: 10 }, { a: 132, L: 42, droop: 9 }, { a: 108, L: 36, droop: 6 }, { a: 92, L: 30 },
+  ]);
+
+  // text block
+  const t = COPY;
+  const titleSize = 12.2, titleTrack = 0.3;
+  const title = `
+    <text x="${f(W/2 + titleSize*titleTrack/2 + 0.35)}" y="${f(55.2 + 0.45)}" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="${titleSize}" letter-spacing="${f(titleSize*titleTrack)}" fill="#3b2608" opacity="0.22">${t.title}</text>
+    <text x="${f(W/2 + titleSize*titleTrack/2)}" y="55.2" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="${titleSize}" letter-spacing="${f(titleSize*titleTrack)}" fill="url(#goldText)" stroke="#5b3a10" stroke-width="0.16" paint-order="stroke">${t.title}</text>`;
+  const script = `<text x="${W/2}" y="68.5" text-anchor="middle" font-family="Pinyon Script" font-size="10.2" fill="#0d5f6e">${t.script}</text>`;
+  const nameLine = `<path d="M45,90.5H165" stroke="#a37a3f" stroke-width="0.28"/>`;
+
+  const footer = `
+    <text x="${f(W/2 + 2.9*0.16/2)}" y="134.2" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="2.9" letter-spacing="${f(2.9*0.16)}" fill="#6b461a">${t.footer1.replace('&', '&amp;')}</text>
+    <text x="${f(W/2 + 1.85*0.28/2)}" y="138.6" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="1.85" letter-spacing="${f(1.85*0.28)}" fill="#7d5a2c" xml:space="preserve">${t.footer2}</text>`;
+
+  // frame
+  const m = 6.5, cl = 10;
+  const frame = `
+    <rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="#b08a4e" stroke-width="0.22" stroke-opacity="0.85"/>
+    <rect x="${m+1.4}" y="${m+1.4}" width="${W-2*m-2.8}" height="${H-2*m-2.8}" fill="none" stroke="#ffffff" stroke-width="0.18" stroke-opacity="0.55"/>
+    <g fill="none" stroke="url(#corner)" stroke-width="0.75" stroke-linecap="square">
+      <path d="M${m},${m+cl}V${m}H${m+cl}"/><path d="M${W-m-cl},${m}H${W-m}V${m+cl}"/>
+      <path d="M${m},${H-m-cl}V${H-m}H${m+cl}"/><path d="M${W-m-cl},${H-m}H${W-m}V${H-m-cl}"/>
+    </g>
+    ${[[m,m],[W-m,m],[m,H-m],[W-m,H-m]].map(([x,y]) => `<path d="M${x},${f(y-1.2)}L${f(x+1.2)},${y}L${x},${f(y+1.2)}L${f(x-1.2)},${y}Z" fill="#c99a52"/>`).join('')}`;
+
+  const svg = `
+  <svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="210mm" height="148.5mm">
+    ${defs}
+    <g clip-path="url(#clip${id})">
+      <rect width="${W}" height="${H}" fill="url(#sky${id})"/>
+      ${cloud(62, 22, 0.75, 0.9)}${cloud(152, 13, 0.62, 0.85)}${cloud(187, 72, 0.55, 0.75)}
+      ${cloud(30, 78, 0.5, 0.6)}${cloud(128, 92, 0.6, 0.45)}${cloud(84, 96, 0.45, 0.4)}
+      <ellipse cx="105" cy="40" rx="78" ry="44" fill="url(#glow${id})"/>
+      ${gull(140, 22, 1.1)}${gull(146.5, 19, 0.8)}${gull(68, 14, 0.7)}
+      <rect x="0" y="${seaTop-7}" width="${W}" height="7" fill="url(#haze)"/>${sea}<rect x="0" y="${seaTop}" width="${W}" height="0.5" fill="#0f6f93" opacity="0.35"/>${shimmer}${foam2}${foam}${sand}${speck}
+      ${frame}
+      ${umbrella(181, 110.5, -10)}
+      ${leftTrunk}${leftCrown}${cocos}
+      ${rightCrown}
+      ${starfish(31, 136.5, 4.2, 12)}${scallop(41.5, 140.2, 3.4, -8)}${conch(24.5, 141.2, 0.62, -20)}
+      ${starfish(166, 140.3, 2.6, -10)}${scallop(193, 138.5, 3.6, 14)}${conch(176.5, 141.4, 0.55, 25)}
+      <circle cx="36.5" cy="141.5" r="0.7" fill="#fff6e4" stroke="#c9a56b" stroke-width="0.12"/>
+      <circle cx="186.5" cy="141.6" r="0.6" fill="#fff6e4" stroke="#c9a56b" stroke-width="0.12"/>
+      ${butterfly(41, 66, 0.62, -18)}${butterfly(171, 77, 0.48, 16)}${butterfly(156, 31, 0.36, 8)}
+      ${sparkle(47.5, 44.5, 1.5, 0.9)}${sparkle(163.5, 56.5, 1.2, 0.85)}${sparkle(130, 27, 0.9, 0.8)}${sparkle(76, 32, 0.8, 0.75)}
+      <image href="assets/sb-butterfly-logo.png" x="86" y="8.6" width="38" height="31.9" preserveAspectRatio="xMidYMid meet"/>
+      ${title}${script}${nameLine}
+      <g id="fields${id}"></g>
+      ${footer}
+    </g>
+  </svg>`;
+  return svg;
+}
+
+function layoutFields(id) {
+  const g = document.getElementById('fields' + id);
+  const x0 = 45, x1 = 165, y = 104.2, gap = 2.2, colGap = 6;
+  const labels = COPY.fields.map(txt => {
+    const el = document.createElementNS(NS, 'text');
+    el.setAttribute('y', y); el.setAttribute('font-family', 'Manrope'); el.setAttribute('font-weight', '700');
+    el.setAttribute('font-size', '2.35'); el.setAttribute('letter-spacing', f(2.35 * 0.3)); el.setAttribute('fill', '#17435a');
+    el.textContent = txt; g.appendChild(el); return el;
+  });
+  const widths = labels.map(el => el.getComputedTextLength());
+  const n = labels.length;
+  const lineLen = (x1 - x0 - widths.reduce((a, b) => a + b, 0) - n * gap - (n - 1) * colGap) / n;
+  let x = x0;
+  labels.forEach((el, i) => {
+    el.setAttribute('x', f(x));
+    x += widths[i] + gap;
+    const ln = document.createElementNS(NS, 'path');
+    ln.setAttribute('d', `M${f(x)},${f(y + 0.4)}H${f(x + lineLen)}`);
+    ln.setAttribute('stroke', '#a37a3f'); ln.setAttribute('stroke-width', '0.25');
+    g.appendChild(ln);
+    x += lineLen + colGap;
+  });
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all(['700 10px Cinzel', '10px "Pinyon Script"', '700 10px Manrope', '600 10px Manrope'].map(s => document.fonts.load(s)));
+  document.getElementById('p-top').innerHTML = panelSVG('T');
+  document.getElementById('p-bottom').innerHTML = panelSVG('B');
+  layoutFields('T'); layoutFields('B');
+  const imgs = [...document.querySelectorAll('image')];
+  await Promise.all(imgs.map(im => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = im.getAttribute('href'); })));
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>
