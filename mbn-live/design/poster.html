@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:900;src:url(../fontpkg/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../fontpkg/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(../fontpkg/node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:M,sans-serif;overflow:hidden}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0638c4}
+/* blue field with concentric ripples, echoing the MBN swirl texture */
+.bg{position:absolute;inset:0;background:
+  repeating-radial-gradient(circle at 78% 30%, rgba(255,255,255,.0) 0 26px, rgba(255,255,255,.045) 27px 29px),
+  radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%)}
+/* duotone photo */
+.ph{position:absolute;right:-40px;top:0;width:700px;height:1110px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%,#000 100%),linear-gradient(0deg,transparent 0,#000 26%);-webkit-mask-composite:source-in}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.ph::after{content:"";position:absolute;inset:0;background:#0a3cd6;mix-blend-mode:multiply}
+.ph::before{content:"";position:absolute;inset:0;background:#c8db2d;mix-blend-mode:screen;opacity:.06;z-index:1}
+
+.top{position:absolute;left:64px;top:64px;color:#fff}
+.ed{font-weight:600;font-size:20px;letter-spacing:.16em;opacity:.9}
+.ed sup{font-size:.6em}
+h1{font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.01em;margin-top:10px}
+.pt{font-weight:600;font-size:22px;letter-spacing:.16em;margin-top:16px;opacity:.95}
+.free{position:absolute;right:64px;top:70px;text-align:right;color:#fff;font-weight:800;font-size:24px;line-height:1.25;letter-spacing:.02em;z-index:3}
+.handle{position:absolute;right:64px;top:146px;color:#dfe6ff;font-weight:600;font-size:19px;z-index:3}
+
+.big{position:absolute;left:46px;top:452px;font-weight:900;font-size:440px;line-height:.8;letter-spacing:-.06em;color:#c8db2d;z-index:2;
+  text-shadow:0 30px 80px rgba(2,15,70,.35)}
+.big sup{position:absolute;top:22px;right:-104px;font-size:84px;letter-spacing:0;color:#fff;line-height:1}.big em{position:absolute;top:118px;right:-150px;font-style:normal;font-weight:800;font-size:24px;letter-spacing:.2em;color:#fff;line-height:1}
+
+.tag{position:absolute;left:64px;top:806px;z-index:4;background:#fff;color:#0a2a8c;padding:18px 34px 20px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(2,15,70,.3)}
+.tag b{display:block;font-weight:900;font-size:54px;line-height:1;letter-spacing:-.01em}
+.tag span{display:block;font-weight:600;font-size:30px;margin-top:6px;letter-spacing:.02em}
+.date{position:absolute;left:24px;top:948px;z-index:5;background:#c8db2d;color:#0a2a8c;padding:16px 40px 18px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(2,15,70,.3)}
+.date b{display:block;font-weight:900;font-size:112px;line-height:.95;letter-spacing:-.02em}
+.date span{display:block;font-weight:800;font-size:22px;letter-spacing:.04em;margin-top:6px}
+
+.qr{position:absolute;right:64px;top:870px;z-index:6;background:#fff;padding:16px;border-radius:14px;text-align:center;box-shadow:0 18px 40px rgba(2,15,70,.35)}
+.qr svg{width:150px;height:150px;display:block}
+.qr small{display:block;font-weight:800;font-size:14px;letter-spacing:.08em;color:#0a2a8c;margin-top:10px;line-height:1.25}
+
+.foot{position:absolute;left:0;right:0;bottom:0;height:212px;background:#fff;padding:28px 64px 0}
+.foot .r1{display:flex;align-items:center;justify-content:space-between}
+.foot .mba{height:62px}.foot .samro{height:56px}
+.foot .lbl{display:flex;align-items:center;gap:14px;margin-top:18px}
+.foot .lbl span{background:#0b1736;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:5px 10px}
+.foot .lbl i{flex:1;height:2px;background:#0b1736}
+.foot .strip{width:100%;height:auto;margin-top:8px}
+</style></head><body><div class="p">
+<div class="bg"></div>
+<div class="ph"><img src="file:///home/user/sabelo/mbn-live/public/assets/photos/panel-4.jpg"></div>
+<div class="top">
+  <div class="ed">MUSIC BUSINESS ACADEMY PRESENTS</div>
+  <h1>MUSIC<br>BUSINESS<br>NETWORK</h1>
+  <div class="pt">IN PARTNERSHIP WITH SAMRO</div>
+</div>
+<div class="free">FREE ACCESS<br>LIMITED SEATS</div>
+<div class="handle">@musicbusiness_academy</div>
+<div class="big">30<sup>TH</sup><em>EDITION</em></div>
+<div class="tag"><b>THE FIRST CONNECT</b><span>OF 2027 · RSVP ON WHATSAPP</span></div>
+<div class="date"><b>28 JAN 2027</b><span>ARTISTRY, SANDTON · ARRIVAL 6 PM | STARTS 7 PM</span></div>
+<div class="qr">{{QR}}<small>SCAN TO<br>RSVP</small></div>
+<div class="foot">
+  <div class="r1"><img class="mba" src="file:///home/user/sabelo/mbn-live/public/assets/logos/mba-dark.png"><img class="samro" src="file:///home/user/sabelo/mbn-live/public/assets/logos/samro.png"></div>
+  <div class="lbl"><span>SUPPORTING PARTNERS</span><i></i></div>
+  <img class="strip" src="file:///home/user/sabelo/mbn-live/public/assets/logos/partners-strip.png">
+</div>
+</div></body></html>
