@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const png = await QRCode.toBuffer(`MBN30-${code}`, {
     width: 600,
     margin: 3,
-    color: { dark: "#0a1f5cff", light: "#ffffffff" },
+    color: { dark: "#0e1424", light: "#ffffffff" },
   });
   res.setHeader("Content-Type", "image/png");
   res.setHeader("Cache-Control", "public, max-age=31536000, immutable");

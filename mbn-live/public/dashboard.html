@@ -1,64 +1,133 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MBN30 · Organiser dashboard</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1736">
+<title>Dashboard · MBN 30th Edition</title>
+<link rel="stylesheet" href="/styles.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#101828;max-width:720px;margin:auto;min-height:100vh}
-.h{background:linear-gradient(135deg,#0b3fb5,#06257a);color:#fff;padding:18px}
-.h small{color:#c9dc2b;font-weight:800;font-size:10px;letter-spacing:2px;display:flex;gap:6px;align-items:center}
-.live{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:b 1.2s infinite}@keyframes b{50%{opacity:.3}}
-.h h1{font-size:22px;font-weight:900;margin-top:4px}.h p{font-size:13px;opacity:.85}
-.bar{margin-top:12px;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;display:flex}.bar i{display:block;height:100%;transition:width .5s}
-.leg{display:flex;justify-content:space-between;font-size:11px;margin-top:5px;opacity:.9}
-.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}@media(min-width:600px){.k{grid-template-columns:repeat(4,1fr)}}
-.kp{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
-.kp small{font-size:11px;color:#667085;font-weight:600}.kp b{display:block;font-size:28px;font-weight:900;color:#0a1f5c}.kp span{font-size:11px;color:#16a34a;font-weight:600}
-.c{background:#fff;border-radius:12px;margin:0 12px 10px;padding:14px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
-.c h3{font-size:13px;font-weight:800;color:#0a1f5c;margin-bottom:10px}
-.r{display:grid;grid-template-columns:130px 1fr 26px;gap:8px;align-items:center;font-size:12px;margin-bottom:7px}
-.t{height:9px;background:#eef2ff;border-radius:5px;overflow:hidden}.t i{display:block;height:100%;background:#0b3fb5}
-.f div{display:flex;gap:8px;font-size:12px;padding:6px 0;border-bottom:1px solid #f2f4f7}.f small{color:#98a2b3;margin-left:auto;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid #f2f4f7}th{color:#667085;font-weight:600}
-.s{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#eef2ff;color:#0b3fb5}
-.s.in{background:#dcfce7;color:#15803d}.s.rel{background:#fee2e2;color:#b91c1c}.s.prog{background:#fef3c7;color:#b45309}
-.a{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 16px}.a a,.a button{border:0;border-radius:10px;padding:12px;background:#0a1f5c;color:#fff;font-weight:700;font-size:13px;text-align:center;text-decoration:none;cursor:pointer}
-.a .alt{background:#fff;color:#0a1f5c;box-shadow:0 1px 2px rgba(16,24,40,.08)}
-.empty{color:#98a2b3;font-size:12px}
-.pin{position:fixed;inset:0;background:#041a57;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
-.pin input{border:0;border-radius:12px;padding:14px;font-size:18px;text-align:center;width:200px}.pin button{border:0;border-radius:12px;padding:13px 22px;font-weight:800;background:#c9dc2b;color:#0a1f5c}
+.bar{background:var(--navy-900);color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bar .mark{color:#fff}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a9b3cc}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,219,45,.18);animation:p 2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(200,219,45,0)}}
+.hero{background:var(--navy-900);color:#fff;padding:20px 0 30px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;margin-top:6px}
+.hero .eyebrow{color:var(--lime)}
+.hero p{color:#a9b3cc;font-size:14px;margin-top:4px}
+.cap{margin-top:24px}
+.cap .track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;display:flex}
+.cap .track i{height:100%;transition:width .6s ease}
+.cap .legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:10px;font-size:13px;color:#c3cbe0}
+.cap .legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+main{padding:22px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:18px}
+.kpi small{font-size:13px;color:var(--muted);font-weight:500}
+.kpi b{display:block;font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.kpi span{display:block;font-size:12px;color:var(--subtle);margin-top:4px;min-height:18px}
+.cols{display:grid;gap:12px;margin-top:12px}
+@media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.panel{padding:20px}
+.panel h3{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--subtle)}
+.role{display:grid;grid-template-columns:140px 1fr 28px;gap:12px;align-items:center;font-size:13px;margin-bottom:12px}
+.role .t{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}.role .t i{display:block;height:100%;background:var(--navy-800);border-radius:99px}
+.role b{text-align:right;font-weight:600}
+.feed div{display:flex;gap:12px;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.feed div:last-child{border-bottom:0}.feed b{font-weight:600}.feed small{color:var(--subtle);margin-left:auto;white-space:nowrap}
+.empty{color:var(--subtle);font-size:13px}
+.table{margin-top:12px;padding:0;overflow:hidden}
+.table .panel{padding-bottom:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 20px;border-top:1px solid var(--line-2);white-space:nowrap}
+th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);background:#fafafa}
+td.n{font-weight:500}td.m{color:var(--muted);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px}
 </style></head><body>
-<div class="pin" id="pinBox"><b style="font-size:20px">Organiser PIN</b><input id="pin" type="tel" placeholder="••••"><button onclick="savePin()">Open dashboard</button></div>
-<div class="h"><small><span class="live"></span>LIVE</small><h1>MBN 30th Edition</h1><p id="sub"></p>
-<div class="bar"><i id="bIn" style="background:#c9dc2b"></i><i id="bR" style="background:#7da2ff"></i></div><div class="leg"><span>■ checked in &nbsp;■ RSVP'd</span><span id="left"></span></div></div>
-<div class="k">
-<div class="kp"><small>RSVPs</small><b id="kR">0</b><span id="kRs"></span></div>
-<div class="kp"><small>Checked in</small><b id="kC">0</b><span id="kCs"></span></div>
-<div class="kp"><small>Seats released</small><b id="kX">0</b><span>via "Can't make it"</span></div>
-<div class="kp"><small>Opted in for updates</small><b id="kO">0</b><span id="kOs"></span></div>
-</div>
-<div class="c"><h3>Who's coming</h3><div id="roles"></div></div>
-<div class="c"><h3>Live activity</h3><div class="f" id="feed"><p class="empty">Waiting for the first RSVP…</p></div></div>
-<div class="c"><h3>Guest list</h3><table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div>
-<div class="a"><a id="csv" href="#">⬇️ Export guest list</a><a class="alt" href="/door.html">📷 Door scanner</a></div>
+
+<div class="gate" id="pinBox"><div class="gate-box">
+  <span class="mark" style="color:#fff"><b>MBN</b>Organiser dashboard</span>
+  <h1>Organiser access</h1>
+  <p>Enter your PIN to view RSVPs and check-ins.</p>
+  <input class="field" id="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
+  <button class="btn btn-primary btn-block" onclick="savePin()">Continue</button>
+  <div class="err" id="pinErr"></div>
+</div></div>
+
+<div class="bar"><div class="wrap">
+  <a class="mark" href="/"><b>MBN</b>Music Business Network</a>
+  <span class="live">Live</span>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Organiser dashboard</div>
+  <h1>30th Edition</h1>
+  <p id="sub">&nbsp;</p>
+  <div class="cap">
+    <div class="track"><i id="bIn" style="background:var(--lime)"></i><i id="bR" style="background:#5d78c4"></i></div>
+    <div class="legend">
+      <span><span><i class="dot" style="background:var(--lime)"></i>Checked in</span>&nbsp;&nbsp;<span><i class="dot" style="background:#5d78c4"></i>Confirmed</span></span>
+      <span id="left"></span>
+    </div>
+  </div>
+</div></section>
+
+<main><div class="wrap">
+  <div class="kpis">
+    <div class="card kpi"><small>Confirmed RSVPs</small><b id="kR">0</b><span id="kRs"></span></div>
+    <div class="card kpi"><small>Checked in</small><b id="kC">0</b><span id="kCs"></span></div>
+    <div class="card kpi"><small>Seats released</small><b id="kX">0</b><span>Returned to the waitlist</span></div>
+    <div class="card kpi"><small>Opted in to updates</small><b id="kO">0</b><span id="kOs"></span></div>
+  </div>
+
+  <div class="cols">
+    <div class="card panel"><h3>Audience by role</h3><div id="roles"></div></div>
+    <div class="card panel"><h3>Recent activity <small>Updates automatically</small></h3><div class="feed" id="feed"><p class="empty">Waiting for the first RSVP.</p></div></div>
+  </div>
+
+  <div class="card table">
+    <div class="panel"><h3>Guest list
+      <span class="tools">
+        <a class="btn btn-outline btn-sm" href="/door.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg>Door scanner</a>
+        <a class="btn btn-dark btn-sm" id="csv" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Export CSV</a>
+      </span></h3></div>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div>
+  </div>
+
+  <p class="fine" style="margin-top:20px">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Music Business Academy.</p>
+</div></main>
+
 <script>
-let PIN=localStorage.mbnPin||"";if(PIN)document.getElementById("pinBox").style.display="none";
-function savePin(){PIN=document.getElementById("pin").value.trim();localStorage.mbnPin=PIN;document.getElementById("pinBox").style.display="none";load()}
+let PIN=localStorage.mbnPin||"";if(PIN)pinBox.style.display="none";
+async function savePin(){
+  const p=document.getElementById("pin").value.trim(); if(!p) return;
+  const r=await fetch("/api/stats?pin="+encodeURIComponent(p));
+  if(r.status===401){pinErr.textContent="That PIN isn't right. Try again.";return}
+  PIN=p;localStorage.mbnPin=p;pinBox.style.display="none";load();
+}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";return new Date(t).toLocaleDateString()}
+function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return"Just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";return new Date(t).toLocaleDateString()}
 async function load(){
   const r=await fetch("/api/stats?pin="+encodeURIComponent(PIN));
   if(r.status===401){localStorage.removeItem("mbnPin");location.reload();return}
   const s=await r.json(),cap=s.event.capacity;
   sub.textContent=`${s.event.dateLong} · ${s.event.venueShort} · ${cap} seats`;
   kR.textContent=s.rsvps;kC.textContent=s.checkedIn;kX.textContent=s.released;kO.textContent=s.optIn;
-  kRs.textContent=s.inProgress?s.inProgress+" RSVPing right now":"";kCs.textContent=s.rsvps?Math.round(s.checkedIn/s.rsvps*100)+"% of RSVPs":"";
+  kRs.textContent=s.inProgress?`${s.inProgress} reserving now`:`of ${cap} seats`;
+  kCs.textContent=s.rsvps?Math.round(s.checkedIn/s.rsvps*100)+"% of confirmed":"Doors open at 18:00";
   kOs.textContent=s.rsvps?Math.round(s.optIn/s.rsvps*100)+"% of guests":"";
-  bIn.style.width=s.checkedIn/cap*100+"%";bR.style.width=(s.rsvps-s.checkedIn)/cap*100+"%";left.textContent=(cap-s.rsvps)+" seats left";
+  bIn.style.width=s.checkedIn/cap*100+"%";bR.style.width=Math.max(0,s.rsvps-s.checkedIn)/cap*100+"%";
+  left.textContent=`${Math.max(0,cap-s.rsvps)} seats available`;
   const max=Math.max(1,...s.roles.map(x=>x.count));
-  roles.innerHTML=s.roles.map(x=>`<div class="r"><span>${esc(x.title)}</span><div class="t"><i style="width:${x.count/max*100}%"></i></div><b>${x.count}</b></div>`).join("");
-  if(s.feed.length)feed.innerHTML=s.feed.slice(0,12).map(f=>`<div><span><b>${esc(f.name)}</b> ${esc(f.what)}</span><small>${ago(f.at)}</small></div>`).join("");
-  const st=g=>g.state==="confirmed"?(g.checkedInAt?'<span class="s in">Checked in</span>':'<span class="s">Confirmed</span>'):g.state==="released"?'<span class="s rel">Released</span>':g.state==="declined"?'<span class="s rel">Declined</span>':'<span class="s prog">RSVPing…</span>';
-  list.innerHTML=s.guests.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.role||"–")}</td><td>${esc(g.phone)}</td><td>${st(g)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No guests yet</td></tr>';
+  roles.innerHTML=s.roles.map(x=>`<div class="role"><span>${esc(x.title)}</span><div class="t"><i style="width:${x.count/max*100}%"></i></div><b>${x.count}</b></div>`).join("");
+  if(s.feed.length)feed.innerHTML=s.feed.slice(0,8).map(f=>`<div><span><b>${esc(f.name)}</b> ${esc(f.what)}</span><small>${ago(f.at)}</small></div>`).join("");
+  const st=g=>g.state==="confirmed"?(g.checkedInAt?'<span class="pill ok">Checked in</span>':'<span class="pill info">Confirmed</span>'):g.state==="released"?'<span class="pill bad">Released</span>':g.state==="declined"?'<span class="pill">Declined</span>':'<span class="pill warn">In progress</span>';
+  list.innerHTML=s.guests.map(g=>`<tr><td class="n">${esc(g.name)}</td><td>${esc(g.role||"—")}</td><td class="m">${esc(g.phone)}</td><td>${st(g)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No guests yet.</td></tr>';
   csv.href="/api/stats?csv=1&pin="+encodeURIComponent(PIN);
 }
 if(PIN)load();setInterval(()=>PIN&&load(),4000);

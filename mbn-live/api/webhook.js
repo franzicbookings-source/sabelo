@@ -6,24 +6,45 @@ import { env, EVENT } from "../lib/config.js";
 
 function ticketEmail(g, ticketUrl, qrUrl) {
   const first = (g.name || "there").split(" ")[0];
+  const F = "font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const row = (k, v) => `<tr><td style="padding:12px 0;border-top:1px solid #e4e6eb;color:#8a93a6;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;width:110px">${k}</td><td style="padding:12px 0;border-top:1px solid #e4e6eb;color:#0e1424;font-size:15px">${v}</td></tr>`;
   return email({
     to: g.email,
-    subject: `Your seat is confirmed 🎟 ${EVENT.short}`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #e4e7ec;border-radius:12px;overflow:hidden">
-      <div style="background:#0b3fb5;color:#fff;padding:20px">
-        <div style="color:#c9dc2b;font-size:11px;font-weight:bold;letter-spacing:2px">MUSIC BUSINESS NETWORK</div>
-        <div style="font-size:24px;font-weight:900;margin-top:4px">See you on ${EVENT.dateLong}</div>
-      </div>
-      <div style="padding:20px;color:#344054;font-size:15px;line-height:1.5">
-        Hi ${first},<br>Your free seat at the ${EVENT.name} is confirmed. Show this code at the door:
-        <div style="text-align:center;margin:18px 0"><img src="${qrUrl}" width="180" height="180" alt="Ticket QR code"><br>
-        <b style="letter-spacing:3px;color:#0a1f5c">${g.code}</b></div>
-        📍 ${EVENT.venue}<br>🕕 Arrive ${EVENT.arrive} · starts ${EVENT.starts}<br><br>
-        <a href="${ticketUrl}" style="display:inline-block;background:#0a1f5c;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">Open my ticket</a>
-        &nbsp;<a href="${EVENT.mapsUrl}" style="color:#0b3fb5">Directions</a>
-      </div>
-      <div style="padding:12px 20px;font-size:11px;color:#98a2b3;background:#f8f9fb">Concept demo. Not affiliated with Music Business Academy.</div>
-    </div>`,
+    subject: `Your seat is confirmed: ${EVENT.short}`,
+    html: `<div style="background:#f5f5f1;padding:32px 12px;${F}">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e6eb">
+    <tr><td style="background:#0b1736;padding:28px 32px">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td style="background:#c8db2d;color:#0b1736;font-weight:700;font-size:11px;width:30px;height:30px;text-align:center;border-radius:8px">MBN</td>
+        <td style="padding-left:10px;color:#ffffff;font-size:14px;font-weight:600">Music Business Network</td>
+      </tr></table>
+      <div style="color:#c8db2d;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-top:28px">Seat confirmed</div>
+      <div style="color:#ffffff;font-size:28px;font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-top:6px">See you on Thursday, ${first}.</div>
+    </td></tr>
+    <tr><td style="padding:28px 32px 8px;color:#2a3245;font-size:15px;line-height:1.6">
+      Your free seat at the ${EVENT.name} is reserved. Present the code below at the door.
+    </td></tr>
+    <tr><td align="center" style="padding:20px 32px">
+      <img src="${qrUrl}" width="180" height="180" alt="Ticket QR code" style="display:block;border:0">
+      <div style="font-size:18px;font-weight:600;letter-spacing:6px;color:#0e1424;margin-top:14px">${g.code}</div>
+    </td></tr>
+    <tr><td style="padding:8px 32px 8px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${row("Guest", `${g.name}${g.role ? " · " + g.role : ""}`)}
+        ${row("Date", "Thursday, 28 January 2027")}
+        ${row("Time", "Doors 18:00 · Programme 19:00")}
+        ${row("Venue", EVENT.venue)}
+      </table>
+    </td></tr>
+    <tr><td style="padding:20px 32px 32px">
+      <a href="${ticketUrl}" style="display:inline-block;background:#0e1424;color:#ffffff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">View ticket</a>
+      <a href="${EVENT.mapsUrl}" style="display:inline-block;color:#0e1424;padding:14px 12px;text-decoration:none;font-weight:600;font-size:14px">Get directions</a>
+    </td></tr>
+    <tr><td style="padding:18px 32px;background:#fafafa;border-top:1px solid #e4e6eb;color:#8a93a6;font-size:12px;line-height:1.6">
+      Can't make it? Reply "Can't attend" on WhatsApp to release your seat for someone on the waitlist.<br>Concept demo. Not affiliated with Music Business Academy.
+    </td></tr>
+  </table>
+</div>`,
   });
 }
 
