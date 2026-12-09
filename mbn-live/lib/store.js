@@ -1,0 +1,60 @@
+// Guest records in Vercel Blob. Every change is written as a new file
+// (append-only) so we never read a stale cached copy of an overwritten file.
+//   guests/<waId>/<timestamp>.json   -> latest one is the guest's current record
+//   codes/<CODE>/<waId>              -> ticket code lookup
+import { put, list } from "@vercel/blob";
+
+const opts = { access: "public", addRandomSuffix: false, contentType: "application/json" };
+
+async function listAll(prefix) {
+  const out = [];
+  let cursor;
+  do {
+    const r = await list({ prefix, cursor, limit: 1000 });
+    out.push(...r.blobs);
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return out;
+}
+
+async function readJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("blob read failed " + r.status);
+  return r.json();
+}
+
+export async function getGuest(waId) {
+  const blobs = await listAll(`guests/${waId}/`);
+  if (!blobs.length) return null;
+  blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+  return readJson(blobs[blobs.length - 1].url);
+}
+
+export async function saveGuest(guest) {
+  guest.updatedAt = new Date().toISOString();
+  const ts = Date.now().toString().padStart(15, "0") + "-" + Math.random().toString(36).slice(2, 6);
+  await put(`guests/${guest.waId}/${ts}.json`, JSON.stringify(guest), opts);
+  return guest;
+}
+
+export async function linkCode(code, waId) {
+  await put(`codes/${code}/${waId}`, waId, { ...opts, contentType: "text/plain" });
+}
+
+export async function findByCode(code) {
+  const blobs = await listAll(`codes/${code.toUpperCase()}/`);
+  if (!blobs.length) return null;
+  const waId = blobs[0].pathname.split("/")[2];
+  return getGuest(waId);
+}
+
+export async function allGuests() {
+  const blobs = await listAll("guests/");
+  const latest = new Map();
+  for (const b of blobs) {
+    const waId = b.pathname.split("/")[1];
+    const cur = latest.get(waId);
+    if (!cur || b.pathname > cur.pathname) latest.set(waId, b);
+  }
+  return Promise.all([...latest.values()].map((b) => readJson(b.url)));
+}
