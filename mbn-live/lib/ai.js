@@ -6,7 +6,9 @@ import { getVercelOidcToken } from "@vercel/oidc";
 import { EVENT } from "./config.js";
 
 const GATEWAY = "https://ai-gateway.vercel.sh";
-const TRANSCRIBE_MODEL = "elevenlabs/scribe-v2"; // handles isiZulu, Sesotho, Afrikaans and more
+// Gateway model ids. Override with env vars (or ?model= on /api/ai-check) to try others.
+const CHAT_MODEL = () => process.env.AI_MODEL || "anthropic/claude-opus-5.5";
+const STT_MODEL = () => process.env.AI_TRANSCRIBE_MODEL || "elevenlabs/scribe-v2";
 
 const direct = () => Boolean(process.env.ANTHROPIC_API_KEY);
 const gatewayToken = async () => process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken());
@@ -15,7 +17,7 @@ async function client() {
   if (direct()) return new Anthropic({ timeout: 20_000, maxRetries: 1 });
   return new Anthropic({ apiKey: await gatewayToken(), baseURL: GATEWAY, timeout: 20_000, maxRetries: 1 });
 }
-const model = () => (direct() ? "claude-opus-5-5" : "anthropic/claude-opus-5.5");
+const model = (m) => (direct() ? "claude-opus-5-5" : m || CHAT_MODEL());
 
 // Facts the bot may use. Keep in step with lib/config.js and the FAQ in public/index.html.
 const FACTS = `
@@ -58,7 +60,7 @@ const SCHEMA = {
 
 // question: what the guest said. context: where they are in the conversation.
 // Returns { reply, choice, email, needsOrganiser } or null if the AI is unavailable.
-export async function answer(question, { name, state, step, options = [], ticketUrl } = {}) {
+export async function answer(question, { name, state, step, options = [], ticketUrl, model: m } = {}) {
   const ctx = [
     `Guest first name: ${name || "unknown"}`,
     `RSVP status: ${state || "not started"}${ticketUrl ? `. Their ticket: ${ticketUrl}` : ""}`,
@@ -71,7 +73,7 @@ export async function answer(question, { name, state, step, options = [], ticket
   try {
     const c = await client();
     const res = await c.messages.create({
-      model: model(),
+      model: model(m),
       max_tokens: 2000,
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       system: SYSTEM,
@@ -99,7 +101,7 @@ export async function answer(question, { name, state, step, options = [], ticket
 }
 
 // Voice note bytes to text. Returns "" if it can't be transcribed.
-export async function transcribe(bytes, mime = "audio/ogg") {
+export async function transcribe(bytes, mime = "audio/ogg", m) {
   try {
     const r = await fetch(`${GATEWAY}/v4/ai/transcription-model`, {
       method: "POST",
@@ -107,7 +109,7 @@ export async function transcribe(bytes, mime = "audio/ogg") {
         Authorization: `Bearer ${await gatewayToken()}`,
         "ai-gateway-protocol-version": "0.0.1",
         "ai-transcription-model-specification-version": "4",
-        "ai-model-id": TRANSCRIBE_MODEL,
+        "ai-model-id": m || STT_MODEL(),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ audio: Buffer.from(bytes).toString("base64"), mediaType: mime.split(";")[0] }),
