@@ -2,338 +2,680 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=720, height=1548" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
       @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
       @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
       @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
-      @font-face { font-family: "Archivo"; src: url(assets/fonts/archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
       :root {
-        --ink: #070f24;
-        --navy: #0b1736;
-        --royal: #1646d6;
-        --lime: #c8db2d;
-        --wa-bg: #efe7de;
-        --out: #d9fdd3;
-        --link: #0a7cbf;
-        --muted: #667781;
+        --ink: #1a1014; --muted: #75666b; --hair: rgba(26,16,20,.1);
+        --red: #f01a3e; --red-2: #d3112f; --deep: #8c0b22; --mint: #d4f0dd; --grey: #f6f1f0; --tint: #fbeef0;
+        --wa-bg: #efe7de; --out: #d9fdd3; --link: #0a7cbf; --wmuted: #667781;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 720px; height: 1548px; overflow: hidden; background: #fff; }
-      #root { position: relative; width: 720px; height: 1548px; overflow: hidden; font-family: "Host Grotesk", sans-serif; color: #111b21; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Host Grotesk", sans-serif; color: #111b21; }
+      /* Everything is drawn at phone size (720 x 1280) and scaled up 1.5x */
+      #ui { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; transform: scale(1.5); transform-origin: 0 0; overflow: hidden; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
 
-      /* status bar + header */
-      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 8px 64px 0 78px; font: 600 31px/1 "Host Grotesk"; z-index: 6; }
-      .sbar .t { position: relative; width: 90px; height: 32px; }
+      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 10px 56px 0 64px; font: 600 27px/1 "Host Grotesk"; z-index: 6; }
+      .sbar .t { position: relative; width: 90px; height: 30px; }
       .sbar .t span { position: absolute; left: 0; top: 0; }
-      .sbar .bat { width: 52px; height: 25px; border-radius: 8px; border: 3px solid currentColor; position: relative; }
-      .sbar .bat::after { content: ""; position: absolute; inset: 3px 12px 3px 3px; background: currentColor; border-radius: 3px; }
-      .head { position: absolute; left: 0; right: 0; top: 112px; height: 118px; background: #fff; border-bottom: 2px solid #ececec; display: flex; align-items: center; gap: 20px; padding: 0 28px; z-index: 5; }
-      .head svg { width: 40px; height: 40px; color: #0a84ff; flex: none; }
-      .av { width: 82px; height: 82px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; font: 900 25px/1 "Archivo"; font-stretch: 80%; flex: none; }
-      .who b { display: block; font: 600 33px/1.2 "Host Grotesk"; }
-      .who .st { position: relative; height: 32px; font-size: 26px; }
+      .sbar .bat { width: 46px; height: 22px; border-radius: 7px; border: 3px solid currentColor; position: relative; }
+      .sbar .bat::after { content: ""; position: absolute; inset: 3px 10px 3px 3px; background: currentColor; border-radius: 2px; }
+
+      /* ---------- Scene 1: the event page ---------- */
+      #web { background: #fff; z-index: 1; }
+      #web::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 700px; background: radial-gradient(90% 100% at 50% 0, rgba(240,26,62,.10), rgba(240,26,62,0) 70%); }
+      #web .pg { position: absolute; left: 0; right: 0; top: 84px; padding: 0 28px; }
+      #web .logo { height: 40px; width: auto; display: block; margin: 4px 0 12px; }
+      .cover { border-radius: 22px; overflow: hidden; aspect-ratio: 12 / 7; box-shadow: 0 24px 48px -28px rgba(140,11,34,.55); }
+      .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #web h1 { margin-top: 20px; font: 600 56px/1.04 "Host Grotesk"; letter-spacing: -.03em; color: var(--ink); }
+      #web h1 span { display: block; }
+      #web h1 .yr { color: var(--muted); }
+      .facts { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
+      .facts li { display: flex; align-items: center; gap: 16px; }
+      .facts strong { display: block; font: 600 23px/1.25 "Host Grotesk"; color: var(--ink); }
+      .facts small { display: block; font-size: 21px; color: var(--muted); }
+      .cal, .tile { width: 58px; height: 58px; flex: none; border-radius: 14px; border: 1.5px solid var(--hair); background: #fff; }
+      .cal { display: flex; flex-direction: column; overflow: hidden; text-align: center; }
+      .cal b { font: 600 13px/20px "Host Grotesk"; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--red); }
+      .cal i { flex: 1; display: grid; place-items: center; font: 600 23px/1 "Host Grotesk"; font-style: normal; color: var(--ink); }
+      .tile { display: grid; place-items: center; color: var(--red); }
+      .tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+      .reg { margin-top: 20px; padding: 18px 20px 20px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1.5px var(--hair), 0 18px 40px -26px rgba(26,16,20,.35); }
+      .reg p { font-size: 21px; color: var(--muted); }
+      .reg p b { color: var(--ink); font-weight: 600; }
+      .seatmap { display: block; width: 430px; height: auto; margin: 10px auto 14px; }
+      .seatmap .stg { fill: none; stroke: #ebe3e2; stroke-width: 8; stroke-linecap: round; }
+      .seatmap circle { fill: #fff; stroke: #c6cddd; stroke-width: 1.2; }
+      .cta { position: relative; height: 72px; border-radius: 18px; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 25px/1 "Host Grotesk"; overflow: hidden; }
+      .cta svg { width: 28px; height: 28px; fill: currentColor; }
+
+      /* ---------- Scene 2: WhatsApp ---------- */
+      #chat { z-index: 2; background: #fff; }
+      .head { position: absolute; left: 0; right: 0; top: 84px; height: 104px; background: #fff; border-bottom: 2px solid #ececec; display: flex; align-items: center; gap: 18px; padding: 0 24px; z-index: 5; }
+      .head > svg { width: 36px; height: 36px; color: #0a84ff; flex: none; }
+      .av { width: 72px; height: 72px; border-radius: 50%; background: var(--red) url(assets/am-light.png) center / 78% auto no-repeat; flex: none; }
+      .who b { display: block; font: 600 29px/1.2 "Host Grotesk"; }
+      .who .st { position: relative; height: 28px; font-size: 22px; }
       .who .st span { position: absolute; left: 0; top: 2px; white-space: nowrap; color: #8a8f98; }
       .who .st .typ { color: #1fa855; opacity: 0; }
 
-      /* chat body */
-      .body { position: absolute; left: 0; right: 0; top: 230px; bottom: 150px; overflow: hidden; background: var(--wa-bg); background-image: radial-gradient(rgba(7,15,36,.06) 2.2px, transparent 3px); background-size: 34px 34px; }
-      #feed { position: absolute; left: 0; right: 0; top: 0; padding: 26px 28px 40px; display: flex; flex-direction: column; gap: 14px; }
-      .day { align-self: center; font-size: 24px; color: #54656f; background: #fff; padding: 8px 22px; border-radius: 14px; }
-      .msg { position: relative; display: flex; flex-direction: column; gap: 6px; }
+      .body { position: absolute; left: 0; right: 0; top: 188px; bottom: 132px; overflow: hidden; background: var(--wa-bg); background-image: radial-gradient(rgba(26,16,20,.05) 2px, transparent 2.8px); background-size: 30px 30px; }
+      #feed { position: absolute; left: 0; right: 0; top: 0; padding: 22px 24px 40px; display: flex; flex-direction: column; gap: 12px; }
+      .day { align-self: center; font-size: 20px; color: #54656f; background: #fff; padding: 7px 18px; border-radius: 12px; box-shadow: 0 1px .5px rgba(11,20,26,.1); }
+      .msg { position: relative; display: flex; flex-direction: column; gap: 5px; }
       .msg.out { align-items: flex-end; }
-      .bub { position: relative; max-width: 560px; padding: 16px 22px 40px; border-radius: 22px; background: #fff; font-size: 30px; line-height: 1.36; box-shadow: 0 2px 1px rgba(11,20,26,.12); white-space: pre-line; }
-      .in .bub { width: 560px; }
-      .out .bub { background: var(--out); padding-right: 22px; min-width: 200px; }
-      .bub time { position: absolute; right: 18px; bottom: 9px; font-size: 21px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-      .ticks { width: 32px; height: 20px; position: relative; }
-      .ticks svg { position: absolute; inset: 0; width: 32px; height: 20px; }
-      .ticks .b { color: #53bdeb; opacity: 0; }
+      .bub { position: relative; max-width: 520px; padding: 13px 18px 34px; border-radius: 20px; background: #fff; font-size: 25px; line-height: 1.36; box-shadow: 0 2px 1px rgba(11,20,26,.12); white-space: pre-line; }
+      .in .bub { width: 520px; }
+      .in .bub.fit { width: auto; }
+      .out .bub { background: var(--out); min-width: 170px; }
+      .bub b { font-weight: 600; }
+      .bub time { position: absolute; right: 15px; bottom: 7px; font-size: 18px; color: var(--wmuted); display: flex; align-items: center; gap: 5px; }
+      .ticks { width: 27px; height: 17px; position: relative; color: #53bdeb; }
+      .ticks svg { position: absolute; inset: 0; width: 27px; height: 17px; }
       .ticks .g { color: #8696a0; }
-      .btns { display: grid; gap: 6px; width: 560px; }
-      .btn { position: relative; height: 78px; border-radius: 22px; background: #fff; display: grid; place-items: center; font: 500 30px/1 "Host Grotesk"; color: var(--link); box-shadow: 0 2px 1px rgba(11,20,26,.12); overflow: hidden; }
-      .btn.list { border-top: 2px solid #eef0f1; border-radius: 0 0 22px 22px; margin-top: -8px; box-shadow: 0 2px 1px rgba(11,20,26,.12); }
-      .btn .ic { display: inline-flex; align-items: center; gap: 12px; }
-      .btn .ic svg { width: 30px; height: 30px; }
-      .typing { position: absolute; left: 0; top: 0; width: 120px; height: 66px; border-radius: 22px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 1px rgba(11,20,26,.12); opacity: 0; }
-      .typing i { width: 13px; height: 13px; border-radius: 50%; background: #9aa3a9; }
-      .bub.img { width: 470px; padding: 7px 7px 40px; }
-      .bub.img img { display: block; width: 456px; border-radius: 16px; }
-      .bub.img p { padding: 12px 12px 0; }
+      .btns { display: grid; gap: 5px; width: 520px; }
+      .btn { position: relative; height: 66px; border-radius: 20px; background: #fff; display: grid; place-items: center; font: 500 25px/1 "Host Grotesk"; color: var(--link); box-shadow: 0 2px 1px rgba(11,20,26,.12); overflow: hidden; }
+      .btn.list { width: 520px; border-top: 2px solid #eef0f1; border-radius: 0 0 20px 20px; margin-top: -7px; }
+      .btn .ic { display: inline-flex; align-items: center; gap: 10px; }
+      .btn .ic svg { width: 26px; height: 26px; }
+      .typing { position: absolute; left: 0; top: 0; width: 104px; height: 56px; border-radius: 20px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 9px; box-shadow: 0 2px 1px rgba(11,20,26,.12); opacity: 0; }
+      .typing i { width: 11px; height: 11px; border-radius: 50%; background: #9aa3a9; }
+      .bub.img { width: 400px; padding: 6px 6px 34px; }
+      .bub.img img { display: block; width: 388px; height: 539px; border-radius: 14px; }
+      .bub.img p { padding: 10px 10px 0; }
+      .link { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #f1f4f6; color: var(--link); font-weight: 500; }
+      .link svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+      /* voice note */
+      .vn { display: flex; align-items: center; gap: 14px; width: 380px; padding: 12px 16px 30px; }
+      .vn .pl { width: 0; height: 0; border-left: 22px solid #54656f; border-top: 13px solid transparent; border-bottom: 13px solid transparent; flex: none; margin-left: 4px; }
+      .vn .wave { flex: 1; height: 40px; display: flex; align-items: center; gap: 3px; }
+      .vn .wave i { flex: 1; border-radius: 2px; background: #8fa59a; }
+      .vn .me { width: 52px; height: 52px; border-radius: 50%; background: #b9c7d3 center / cover; flex: none; display: grid; place-items: center; font: 600 20px/1 "Host Grotesk"; color: #fff; }
+      .vn .dur { position: absolute; left: 86px; bottom: 7px; font-size: 18px; color: var(--wmuted); }
 
-      /* tap marker */
-      .tap { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(7,15,36,.22); border: 3px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none; z-index: 3; }
-      .ripple { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: rgba(10,124,191,.18); opacity: 0; }
-      .send .ripple { background: rgba(255,255,255,.35); }
+      /* tap feedback inside a target */
+      .rp { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(10,124,191,.2); opacity: 0; pointer-events: none; }
+      .cta .rp, .send .rp { background: rgba(255,255,255,.4); }
 
       /* input bar */
-      .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #f6f6f6; border-top: 2px solid #ececec; display: flex; align-items: flex-start; gap: 16px; padding: 18px 22px 0; z-index: 4; }
-      .field { position: relative; flex: 1; height: 80px; border-radius: 40px; background: #fff; border: 2px solid #e4e4e4; display: flex; align-items: center; padding: 0 30px; font-size: 31px; }
-      .field .ph { position: absolute; left: 30px; color: #7d838a; }
-      .h { opacity: 0; }
-      .field .tx { position: absolute; left: 30px; white-space: nowrap; }
+      .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 132px; background: #f6f6f6; border-top: 2px solid #ececec; display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px 0; z-index: 4; }
+      .field { position: relative; flex: 1; height: 70px; border-radius: 35px; background: #fff; border: 2px solid #e4e4e4; display: flex; align-items: center; padding: 0 26px; font-size: 26px; overflow: hidden; }
+      .field .ph { position: absolute; left: 26px; color: #7d838a; }
+      .field .tx { position: absolute; left: 26px; white-space: pre; }
       .field .tx span { opacity: 0; }
-      .send { position: relative; width: 80px; height: 80px; border-radius: 50%; background: #1daa61; display: grid; place-items: center; color: #fff; flex: none; }
-      .send svg { position: absolute; width: 38px; height: 38px; }
-      .send .arrow { opacity: 0; }
-      .home { position: absolute; left: 50%; bottom: 14px; width: 260px; height: 10px; margin-left: -130px; border-radius: 99px; background: #111; z-index: 7; }
+      .rec { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: #fff; opacity: 0; }
+      .rec .dot { width: 16px; height: 16px; border-radius: 50%; background: #f15c6d; }
+      .rec .tm { position: relative; width: 60px; height: 30px; }
+      .rec .tm span { position: absolute; left: 0; top: 0; opacity: 0; }
+      .rec .cn { margin-left: auto; color: #8a8f98; font-size: 22px; }
+      .send { position: relative; width: 70px; height: 70px; border-radius: 50%; background: #1daa61; display: grid; place-items: center; color: #fff; flex: none; overflow: hidden; }
+      .send svg { position: absolute; width: 33px; height: 33px; }
+      .home { position: absolute; left: 50%; bottom: 10px; width: 230px; height: 9px; margin-left: -115px; border-radius: 99px; background: #111; z-index: 7; }
 
       /* role sheet */
-      .dim { position: absolute; inset: 0; background: rgba(7,15,36,.42); opacity: 0; z-index: 8; }
-      .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: #fff; border-radius: 40px 40px 0 0; z-index: 9; padding: 26px 0 0; }
-      .grab { width: 90px; height: 9px; border-radius: 99px; background: #d9dadc; margin: 0 auto 22px; }
-      .sheet h3 { text-align: center; font: 600 34px/1 "Host Grotesk"; padding-bottom: 26px; border-bottom: 2px solid #eef0f1; }
-      .row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 108px; padding: 0 44px; border-bottom: 2px solid #f1f2f3; font-size: 32px; overflow: hidden; }
-      .radio { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #b8bec4; }
-      .radio i { position: absolute; inset: 7px; border-radius: 50%; background: #1daa61; opacity: 0; }
+      .dim { position: absolute; inset: 0; background: rgba(26,16,20,.42); opacity: 0; z-index: 8; }
+      .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 790px; background: #fff; border-radius: 36px 36px 0 0; z-index: 9; padding: 22px 0 0; }
+      .grab { width: 80px; height: 8px; border-radius: 99px; background: #d9dadc; margin: 0 auto 20px; }
+      .sheet h3 { text-align: center; font: 600 29px/1 "Host Grotesk"; padding-bottom: 22px; border-bottom: 2px solid #eef0f1; }
+      .row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 96px; padding: 0 40px; border-bottom: 2px solid #f1f2f3; font-size: 27px; overflow: hidden; }
+      .radio { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #b8bec4; }
+      .radio i { position: absolute; inset: 6px; border-radius: 50%; background: #1daa61; opacity: 0; }
 
-      /* reminder notification */
-      .note { position: absolute; left: 22px; right: 22px; top: 24px; z-index: 10; background: #f4f4f6; border-radius: 44px; padding: 26px 30px 30px; display: flex; gap: 22px; box-shadow: 0 24px 60px -16px rgba(7,15,36,.45), 0 0 0 2px rgba(7,15,36,.04); }
-      .note .app { width: 74px; height: 74px; border-radius: 18px; background: #25d366; display: grid; place-items: center; flex: none; }
-      .note .app svg { width: 48px; height: 48px; fill: #fff; }
-      .note b { display: flex; justify-content: space-between; font: 600 28px/1.2 "Host Grotesk"; }
-      .note b small { font: 400 24px/1.2 "Host Grotesk"; color: #8a8f98; }
-      .note p { margin-top: 6px; font-size: 28px; line-height: 1.32; color: #23272e; }
-      .note .acts { display: flex; gap: 10px; margin-top: 18px; }
-      .note .acts span { flex: 1; text-align: center; padding: 14px 0; border-radius: 20px; background: #fff; font: 500 25px/1 "Host Grotesk"; color: var(--link); }
+      /* notification */
+      .note { position: absolute; left: 18px; right: 18px; top: 20px; z-index: 10; background: rgba(244,244,246,.98); border-radius: 38px; padding: 22px 26px 26px; display: flex; gap: 20px; box-shadow: 0 24px 60px -16px rgba(26,16,20,.45), 0 0 0 2px rgba(26,16,20,.04); overflow: hidden; }
+      .note .app { width: 64px; height: 64px; border-radius: 16px; background: #25d366; display: grid; place-items: center; flex: none; }
+      .note .app svg { width: 42px; height: 42px; fill: #fff; }
+      .note b { display: flex; justify-content: space-between; font: 600 24px/1.2 "Host Grotesk"; }
+      .note b small { font: 400 21px/1.2 "Host Grotesk"; color: #8a8f98; }
+      .note p { margin-top: 5px; font-size: 24px; line-height: 1.32; color: #23272e; }
 
-      /* door scene */
-      #door { position: absolute; inset: 0; z-index: 20; }
-      #tview { position: absolute; inset: 0; background: #f3f3f0; }
-      #tview .sbar { color: #111b21; }
-      #tview h4 { position: absolute; top: 168px; left: 0; right: 0; text-align: center; font: 500 30px/1.2 "Host Grotesk"; color: #5f6577; }
-      #tview img { position: absolute; left: 60px; top: 244px; width: 600px; border-radius: 30px; }
-      .brk { position: absolute; left: 216px; top: 614px; width: 288px; height: 288px; }
-      .brk i { position: absolute; width: 64px; height: 64px; border: 9px solid var(--lime); }
-      .brk i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
-      .brk i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
-      .brk i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
-      .brk i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
-      .laser { position: absolute; left: 226px; top: 626px; width: 268px; height: 8px; border-radius: 99px; background: var(--lime); box-shadow: 0 0 24px 6px rgba(200,219,45,.75); opacity: 0; }
-      .flash { position: absolute; inset: 0; background: var(--lime); opacity: 0; }
+      /* the finger */
+      #finger { position: absolute; left: 0; top: 0; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: rgba(26,16,20,.26); border: 3px solid rgba(255,255,255,.95); box-shadow: 0 10px 24px -6px rgba(26,16,20,.45); z-index: 60; opacity: 0; }
+      #finger i { position: absolute; inset: -3px; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); opacity: 0; }
+
+      /* ---------- Scene 3: organiser dashboard ---------- */
+      #dash { z-index: 30; background: #fff; }
+      #dash .top { position: absolute; left: 0; right: 0; top: 84px; height: 90px; display: flex; align-items: center; gap: 16px; padding: 0 28px; border-bottom: 1.5px solid var(--hair); }
+      #dash .top img { height: 44px; width: auto; }
+      #dash .top span { font: 600 26px/1 "Host Grotesk"; color: var(--ink); }
+      #dash .top em { margin-left: auto; font: 500 19px/1 "Host Grotesk"; font-style: normal; color: #1a7a43; background: var(--mint); padding: 9px 14px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }
+      #dash .top em i { width: 9px; height: 9px; border-radius: 50%; background: #1fa855; }
+      .tabs { position: absolute; left: 28px; right: 0; top: 196px; display: flex; gap: 8px; }
+      .tabs span { font: 500 20px/1 "Host Grotesk"; padding: 12px 18px; border-radius: 99px; background: var(--grey); color: var(--ink); white-space: nowrap; }
+      .tabs span.on { background: var(--ink); color: #fff; }
+      .stats { position: absolute; left: 28px; right: 28px; top: 270px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .stats div { border-radius: 20px; padding: 18px 20px; background: var(--grey); }
+      .stats small { display: block; font-size: 19px; color: var(--muted); }
+      .stats b { position: relative; display: block; height: 52px; margin-top: 6px; font: 600 46px/52px "Host Grotesk"; letter-spacing: -.02em; color: var(--ink); }
+      .stats b span { position: absolute; left: 0; top: 0; }
+      .stats .s1 { background: var(--red); } .stats .s1 small { color: rgba(255,255,255,.8); } .stats .s1 b { color: #fff; }
+      .gcard { position: absolute; left: 28px; right: 28px; top: 446px; border-radius: 22px; padding: 22px 24px; background: #fff; box-shadow: 0 0 0 2px var(--red), 0 20px 40px -24px rgba(240,26,62,.5); }
+      .gcard .nm { display: flex; align-items: center; justify-content: space-between; font: 600 28px/1.2 "Host Grotesk"; color: var(--ink); }
+      .gcard .nm small { font: 500 18px/1 "Host Grotesk"; color: var(--red); background: var(--tint); padding: 8px 12px; border-radius: 99px; }
+      .gcard dl { display: grid; grid-template-columns: 110px 1fr; gap: 10px 14px; margin-top: 16px; font-size: 21px; }
+      .gcard dt { color: var(--muted); }
+      .gcard dd { color: var(--ink); }
+      .gcard dd .pill { display: inline-block; font-size: 18px; font-weight: 500; color: #1a7a43; background: var(--mint); padding: 5px 12px; border-radius: 99px; }
+      .act { position: absolute; left: 28px; right: 28px; top: 790px; }
+      .act h4 { font: 600 22px/1 "Host Grotesk"; color: var(--ink); margin-bottom: 8px; }
+      .act li { list-style: none; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1.5px solid var(--hair); font-size: 20px; line-height: 1.35; color: var(--ink); }
+      .act li time { flex: none; width: 58px; color: var(--muted); }
+      .act li q { color: var(--muted); }
+
+      /* ---------- Scene 4: at the door ---------- */
+      #door { z-index: 40; }
+      #tview { position: absolute; inset: 0; background: #f6f1f0; }
+      #tview h4 { position: absolute; top: 120px; left: 0; right: 0; text-align: center; font: 500 26px/1.2 "Host Grotesk"; color: var(--muted); }
+      #tview img { position: absolute; left: 90px; top: 180px; width: 540px; height: 750px; border-radius: 26px; box-shadow: 0 30px 60px -30px rgba(26,16,20,.4); }
+      .brk { position: absolute; left: 228px; top: 496px; width: 264px; height: 264px; }
+      .brk i { position: absolute; width: 58px; height: 58px; border: 8px solid var(--red); }
+      .brk i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 16px 0 0 0; }
+      .brk i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0; }
+      .brk i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 16px; }
+      .brk i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 16px 0; }
+      .laser { position: absolute; left: 238px; top: 506px; width: 244px; height: 7px; border-radius: 99px; background: var(--red); box-shadow: 0 0 22px 6px rgba(240,26,62,.55); opacity: 0; }
+      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
       #dres { position: absolute; inset: 0; background: var(--ink); color: #fff; text-align: center; overflow: hidden; }
-      #dres .sbar { color: #fff; }
-      #dres .glow { position: absolute; left: 50%; top: 560px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,219,45,.22), transparent); }
-      #dres .lbl { position: absolute; top: 190px; left: 0; right: 0; font: 600 24px/1 "Host Grotesk"; letter-spacing: .22em; color: #8d96b0; }
-      .ok { position: absolute; left: 210px; top: 410px; width: 300px; height: 300px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; }
-      .ok svg { width: 150px; height: 150px; }
-      .ok path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; }
-      #dres h2 { position: absolute; top: 800px; left: 0; right: 0; font: 900 104px/1 "Archivo"; font-stretch: 82%; letter-spacing: -.01em; }
-      #dres .nm { position: absolute; top: 940px; left: 0; right: 0; font: 500 36px/1.2 "Host Grotesk"; color: #e6e9f2; }
-      #dres .wl { position: absolute; top: 996px; left: 0; right: 0; font: 400 30px/1.2 "Host Grotesk"; color: #8d96b0; }
-      #dres .chip { position: absolute; left: 50%; top: 1120px; transform: translateX(-50%); }
-      .pillrow { position: absolute; left: 0; right: 0; top: 1110px; display: flex; justify-content: center; gap: 14px; }
-      .pillrow span { font: 600 24px/1 "Host Grotesk"; letter-spacing: .06em; text-transform: uppercase; padding: 16px 24px; border-radius: 99px; background: rgba(255,255,255,.08); color: #c9cfdf; }
-      .pillrow span b { color: var(--lime); font-weight: 600; }
+      #dres .glow { position: absolute; left: 50%; top: 470px; width: 820px; height: 820px; margin: -410px 0 0 -410px; border-radius: 50%; background: radial-gradient(closest-side, rgba(212,240,221,.2), transparent); }
+      #dres .lbl { position: absolute; top: 150px; left: 0; right: 0; font: 500 22px/1 "Host Grotesk"; color: #a99ca1; }
+      .ok { position: absolute; left: 230px; top: 330px; width: 260px; height: 260px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; }
+      .ok svg { width: 130px; height: 130px; }
+      .ok path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; }
+      #dres h2 { position: absolute; top: 660px; left: 0; right: 0; font: 600 78px/1 "Host Grotesk"; letter-spacing: -.03em; }
+      #dres .nm { position: absolute; top: 770px; left: 0; right: 0; font: 500 30px/1.2 "Host Grotesk"; color: #f1e9eb; }
+      #dres .wl { position: absolute; top: 818px; left: 0; right: 0; font: 400 26px/1.2 "Host Grotesk"; color: #a99ca1; }
+      .pillrow { position: absolute; left: 0; right: 0; top: 920px; display: flex; justify-content: center; gap: 12px; }
+      .pillrow span { font: 500 21px/1 "Host Grotesk"; padding: 14px 20px; border-radius: 99px; background: rgba(255,255,255,.08); color: #d9cfd2; }
+      .pillrow span b { color: var(--mint); font-weight: 600; letter-spacing: .08em; }
+
+      /* ---------- Scene 5: end card ---------- */
+      #end { z-index: 50; background: radial-gradient(900px 800px at 80% 25%, #ff3d5a 0%, #f01a3e 45%, #a10c28 100%); color: #fff; text-align: center; }
+      #end img { position: absolute; left: 50%; top: 330px; width: 380px; height: auto; margin-left: -190px; }
+      #end h2 { position: absolute; left: 0; right: 0; top: 640px; font: 600 52px/1.1 "Host Grotesk"; letter-spacing: -.03em; }
+      #end .sub { position: absolute; left: 0; right: 0; top: 712px; font: 400 28px/1.3 "Host Grotesk"; color: rgba(255,255,255,.85); }
+      #end .go { position: absolute; left: 50%; top: 800px; height: 80px; padding: 0 34px; transform: translateX(-50%); border-radius: 20px; background: #fff; color: var(--red); display: flex; align-items: center; gap: 12px; font: 600 27px/1 "Host Grotesk"; white-space: nowrap; }
+      #end .go svg { width: 32px; height: 32px; fill: currentColor; }
+      #end .disc { position: absolute; left: 60px; right: 60px; bottom: 60px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.7); }
     </style>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute">
       <symbol id="tk" viewBox="0 0 32 20"><path d="M2 10.5l5 5L17 4.5M12 15.5l1.5 0L28 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></symbol>
+      <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.81.83-3.01-.2-.31a8.2 8.2 0 1 1 6.94 3.84zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     </svg>
 
-    <div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="720" data-height="1548">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47" data-width="1080" data-height="1920">
+      <div id="ui" data-layout-allow-overflow data-layout-allow-overlap>
 
-      <!-- Scene 1: the WhatsApp conversation -->
-      <div id="chat" class="clip" data-start="0" data-duration="16.9" data-track-index="0" data-layout-allow-overlap>
-        <div class="sbar"><div class="t"><span id="t1">18:02</span><span id="t2" style="opacity:0">10:00</span></div><div class="bat"></div></div>
-        <div class="head">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          <div class="av">MBN</div>
-          <div class="who"><b>Music Business Network</b><div class="st"><span id="acct">Business account</span><span id="typ" class="typ">typing…</span></div></div>
-        </div>
-
-        <div class="body" data-layout-allow-overflow>
-          <div id="feed" data-layout-allow-overflow>
-            <span class="day" id="m0">Today</span>
-            <div class="msg out h" id="m1"><div class="bub">RSVP MBN30<time>18:02 <span class="ticks"><svg class="g" id="tg"><use href="#tk"/></svg><svg class="b" id="tb"><use href="#tk"/></svg></span></time></div></div>
-            <div class="msg in" id="m2"><div class="typing" id="d2"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b2" data-layout-allow-overlap>Hi Thandi, thank you for your interest in the Music Business Network.
-
-<b>Music Business Network 30th Edition</b>
-Thursday 28 Jan 2027
-Artistry, Sandton
-Doors 18:00 · Programme 19:00
-
-Entry is free and seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
-              <div class="btns h" id="k2"><div class="btn" id="yes">Reserve my seat<span class="ripple"></span><span class="tap"></span></div><div class="btn">Not this time</div></div>
+        <!-- 1. The event page: tap Reserve on WhatsApp -->
+        <div id="web" class="scene clip" data-start="0" data-duration="2.9" data-track-index="0">
+          <div class="sbar"><div class="t"><span>10:42</span></div><div class="bat"></div></div>
+          <div class="pg">
+            <img class="logo" src="assets/am-red.png" alt="">
+            <div class="cover"><img id="cov" src="assets/am-hero.jpg" alt=""></div>
+            <h1><span>Afri-MasterClass</span><span class="yr">2027</span></h1>
+            <ul class="facts">
+              <li><span class="cal"><b>Mar</b><i>31</i></span><span><strong>Wednesday 31 March 2027</strong><small>Time to be confirmed</small></span></li>
+              <li><span class="tile"><svg><use href="#pin"/></svg></span><span><strong>Venue to be confirmed</strong><small>Announced soon</small></span></li>
+            </ul>
+            <div class="reg">
+              <p><b>Limited seats</b></p>
+              <svg class="seatmap" viewBox="20 6 300 174"><path class="stg" d="M90.92960634356564 10.066497980814177A398 398 0 0 0 249.07039365643436 10.066497980814177"/><circle cx="32.4" cy="29.5" r="4.1"/><circle cx="42.9" cy="32.9" r="4.1"/><circle cx="53.5" cy="36.0" r="4.1"/><circle cx="64.1" cy="38.8" r="4.1"/><circle cx="74.8" cy="41.4" r="4.1"/><circle cx="85.5" cy="43.7" r="4.1"/><circle cx="96.4" cy="45.7" r="4.1"/><circle cx="115.1" cy="48.5" r="4.1"/><circle cx="126.1" cy="49.8" r="4.1"/><circle cx="137.0" cy="50.7" r="4.1"/><circle cx="148.0" cy="51.4" r="4.1"/><circle cx="159.0" cy="51.9" r="4.1"/><circle cx="170.0" cy="52.0" r="4.1"/><circle cx="181.0" cy="51.9" r="4.1"/><circle cx="192.0" cy="51.4" r="4.1"/><circle cx="203.0" cy="50.7" r="4.1"/><circle cx="213.9" cy="49.8" r="4.1"/><circle cx="224.9" cy="48.5" r="4.1"/><circle cx="243.6" cy="45.7" r="4.1"/><circle cx="254.5" cy="43.7" r="4.1"/><circle cx="265.2" cy="41.4" r="4.1"/><circle cx="275.9" cy="38.8" r="4.1"/><circle cx="286.5" cy="36.0" r="4.1"/><circle cx="297.1" cy="32.9" r="4.1"/><circle cx="307.6" cy="29.5" r="4.1"/><circle cx="32.3" cy="44.2" r="4.1"/><circle cx="42.8" cy="47.5" r="4.1"/><circle cx="53.4" cy="50.5" r="4.1"/><circle cx="64.0" cy="53.2" r="4.1"/><circle cx="74.7" cy="55.7" r="4.1"/><circle cx="85.5" cy="57.9" r="4.1"/><circle cx="96.3" cy="59.9" r="4.1"/><circle cx="115.1" cy="62.6" r="4.1"/><circle cx="126.1" cy="63.8" r="4.1"/><circle cx="137.0" cy="64.8" r="4.1"/><circle cx="148.0" cy="65.5" r="4.1"/><circle cx="159.0" cy="65.9" r="4.1"/><circle cx="170.0" cy="66.0" r="4.1"/><circle cx="181.0" cy="65.9" r="4.1"/><circle cx="192.0" cy="65.5" r="4.1"/><circle cx="203.0" cy="64.8" r="4.1"/><circle cx="213.9" cy="63.8" r="4.1"/><circle cx="224.9" cy="62.6" r="4.1"/><circle cx="243.7" cy="59.9" r="4.1"/><circle cx="254.5" cy="57.9" r="4.1"/><circle cx="265.3" cy="55.7" r="4.1"/><circle cx="276.0" cy="53.2" r="4.1"/><circle cx="286.6" cy="50.5" r="4.1"/><circle cx="297.2" cy="47.5" r="4.1"/><circle cx="307.7" cy="44.2" r="4.1"/><circle cx="32.2" cy="58.9" r="4.1"/><circle cx="42.7" cy="62.0" r="4.1"/><circle cx="53.3" cy="64.9" r="4.1"/><circle cx="64.0" cy="67.6" r="4.1"/><circle cx="74.7" cy="70.0" r="4.1"/><circle cx="85.5" cy="72.2" r="4.1"/><circle cx="96.3" cy="74.1" r="4.1"/><circle cx="115.1" cy="76.7" r="4.1"/><circle cx="126.1" cy="77.9" r="4.1"/><circle cx="137.0" cy="78.8" r="4.1"/><circle cx="148.0" cy="79.5" r="4.1"/><circle cx="159.0" cy="79.9" r="4.1"/><circle cx="170.0" cy="80.0" r="4.1"/><circle cx="181.0" cy="79.9" r="4.1"/><circle cx="192.0" cy="79.5" r="4.1"/><circle cx="203.0" cy="78.8" r="4.1"/><circle cx="213.9" cy="77.9" r="4.1"/><circle cx="224.9" cy="76.7" r="4.1"/><circle cx="243.7" cy="74.1" r="4.1"/><circle cx="254.5" cy="72.2" r="4.1"/><circle cx="265.3" cy="70.0" r="4.1"/><circle cx="276.0" cy="67.6" r="4.1"/><circle cx="286.7" cy="64.9" r="4.1"/><circle cx="297.3" cy="62.0" r="4.1"/><circle cx="307.8" cy="58.9" r="4.1"/><circle cx="32.0" cy="73.5" r="4.1"/><circle cx="42.6" cy="76.6" r="4.1"/><circle cx="53.2" cy="79.4" r="4.1"/><circle cx="63.9" cy="82.0" r="4.1"/><circle cx="74.7" cy="84.3" r="4.1"/><circle cx="85.5" cy="86.4" r="4.1"/><circle cx="96.3" cy="88.2" r="4.1"/><circle cx="115.1" cy="90.8" r="4.1"/><circle cx="126.1" cy="92.0" r="4.1"/><circle cx="137.0" cy="92.9" r="4.1"/><circle cx="148.0" cy="93.5" r="4.1"/><circle cx="159.0" cy="93.9" r="4.1"/><circle cx="170.0" cy="94.0" r="4.1"/><circle cx="181.0" cy="93.9" r="4.1"/><circle cx="192.0" cy="93.5" r="4.1"/><circle cx="203.0" cy="92.9" r="4.1"/><circle cx="213.9" cy="92.0" r="4.1"/><circle cx="224.9" cy="90.8" r="4.1"/><circle cx="243.7" cy="88.2" r="4.1"/><circle cx="254.5" cy="86.4" r="4.1"/><circle cx="265.3" cy="84.3" r="4.1"/><circle cx="276.1" cy="82.0" r="4.1"/><circle cx="286.8" cy="79.4" r="4.1"/><circle cx="297.4" cy="76.6" r="4.1"/><circle cx="308.0" cy="73.5" r="4.1"/><circle cx="31.9" cy="88.1" r="4.1"/><circle cx="42.5" cy="91.0" r="4.1"/><circle cx="53.1" cy="93.8" r="4.1"/><circle cx="63.9" cy="96.3" r="4.1"/><circle cx="74.6" cy="98.6" r="4.1"/><circle cx="85.4" cy="100.6" r="4.1"/><circle cx="96.3" cy="102.4" r="4.1"/><circle cx="115.1" cy="104.9" r="4.1"/><circle cx="126.1" cy="106.0" r="4.1"/><circle cx="137.0" cy="106.9" r="4.1"/><circle cx="148.0" cy="107.5" r="4.1"/><circle cx="159.0" cy="107.9" r="4.1"/><circle cx="170.0" cy="108.0" r="4.1"/><circle cx="181.0" cy="107.9" r="4.1"/><circle cx="192.0" cy="107.5" r="4.1"/><circle cx="203.0" cy="106.9" r="4.1"/><circle cx="213.9" cy="106.0" r="4.1"/><circle cx="224.9" cy="104.9" r="4.1"/><circle cx="243.7" cy="102.4" r="4.1"/><circle cx="254.6" cy="100.6" r="4.1"/><circle cx="265.4" cy="98.6" r="4.1"/><circle cx="276.1" cy="96.3" r="4.1"/><circle cx="286.9" cy="93.8" r="4.1"/><circle cx="297.5" cy="91.0" r="4.1"/><circle cx="308.1" cy="88.1" r="4.1"/><circle cx="31.8" cy="102.6" r="4.1"/><circle cx="42.4" cy="105.5" r="4.1"/><circle cx="53.1" cy="108.2" r="4.1"/><circle cx="63.8" cy="110.6" r="4.1"/><circle cx="74.6" cy="112.8" r="4.1"/><circle cx="85.4" cy="114.8" r="4.1"/><circle cx="96.3" cy="116.6" r="4.1"/><circle cx="115.1" cy="119.0" r="4.1"/><circle cx="126.1" cy="120.1" r="4.1"/><circle cx="137.0" cy="120.9" r="4.1"/><circle cx="148.0" cy="121.5" r="4.1"/><circle cx="159.0" cy="121.9" r="4.1"/><circle cx="170.0" cy="122.0" r="4.1"/><circle cx="181.0" cy="121.9" r="4.1"/><circle cx="192.0" cy="121.5" r="4.1"/><circle cx="203.0" cy="120.9" r="4.1"/><circle cx="213.9" cy="120.1" r="4.1"/><circle cx="224.9" cy="119.0" r="4.1"/><circle cx="243.7" cy="116.6" r="4.1"/><circle cx="254.6" cy="114.8" r="4.1"/><circle cx="265.4" cy="112.8" r="4.1"/><circle cx="276.2" cy="110.6" r="4.1"/><circle cx="286.9" cy="108.2" r="4.1"/><circle cx="297.6" cy="105.5" r="4.1"/><circle cx="308.2" cy="102.6" r="4.1"/><circle cx="31.7" cy="117.1" r="4.1"/><circle cx="42.3" cy="120.0" r="4.1"/><circle cx="53.0" cy="122.6" r="4.1"/><circle cx="63.8" cy="124.9" r="4.1"/><circle cx="74.6" cy="127.1" r="4.1"/><circle cx="85.4" cy="129.0" r="4.1"/><circle cx="96.3" cy="130.7" r="4.1"/><circle cx="115.1" cy="133.1" r="4.1"/><circle cx="126.1" cy="134.1" r="4.1"/><circle cx="137.0" cy="134.9" r="4.1"/><circle cx="148.0" cy="135.5" r="4.1"/><circle cx="159.0" cy="135.9" r="4.1"/><circle cx="170.0" cy="136.0" r="4.1"/><circle cx="181.0" cy="135.9" r="4.1"/><circle cx="192.0" cy="135.5" r="4.1"/><circle cx="203.0" cy="134.9" r="4.1"/><circle cx="213.9" cy="134.1" r="4.1"/><circle cx="224.9" cy="133.1" r="4.1"/><circle cx="243.7" cy="130.7" r="4.1"/><circle cx="254.6" cy="129.0" r="4.1"/><circle cx="265.4" cy="127.1" r="4.1"/><circle cx="276.2" cy="124.9" r="4.1"/><circle cx="287.0" cy="122.6" r="4.1"/><circle cx="297.7" cy="120.0" r="4.1"/><circle cx="308.3" cy="117.1" r="4.1"/><circle cx="31.6" cy="131.6" r="4.1"/><circle cx="42.3" cy="134.4" r="4.1"/><circle cx="53.0" cy="136.9" r="4.1"/><circle cx="63.7" cy="139.2" r="4.1"/><circle cx="74.5" cy="141.3" r="4.1"/><circle cx="85.4" cy="143.2" r="4.1"/><circle cx="96.2" cy="144.8" r="4.1"/><circle cx="115.1" cy="147.1" r="4.1"/><circle cx="126.1" cy="148.2" r="4.1"/><circle cx="137.0" cy="149.0" r="4.1"/><circle cx="148.0" cy="149.5" r="4.1"/><circle cx="159.0" cy="149.9" r="4.1"/><circle cx="170.0" cy="150.0" r="4.1"/><circle cx="181.0" cy="149.9" r="4.1"/><circle cx="192.0" cy="149.5" r="4.1"/><circle cx="203.0" cy="149.0" r="4.1"/><circle cx="213.9" cy="148.2" r="4.1"/><circle cx="224.9" cy="147.1" r="4.1"/><circle cx="243.8" cy="144.8" r="4.1"/><circle cx="254.6" cy="143.2" r="4.1"/><circle cx="265.5" cy="141.3" r="4.1"/><circle cx="276.3" cy="139.2" r="4.1"/><circle cx="287.0" cy="136.9" r="4.1"/><circle cx="297.7" cy="134.4" r="4.1"/><circle cx="308.4" cy="131.6" r="4.1"/><circle cx="31.5" cy="146.1" r="4.1"/><circle cx="42.2" cy="148.8" r="4.1"/><circle cx="52.9" cy="151.3" r="4.1"/><circle cx="63.7" cy="153.5" r="4.1"/><circle cx="74.5" cy="155.6" r="4.1"/><circle cx="85.3" cy="157.4" r="4.1"/><circle cx="96.2" cy="159.0" r="4.1"/><circle cx="115.1" cy="161.2" r="4.1"/><circle cx="126.0" cy="162.2" r="4.1"/><circle cx="137.0" cy="163.0" r="4.1"/><circle cx="148.0" cy="163.6" r="4.1"/><circle cx="159.0" cy="163.9" r="4.1"/><circle cx="170.0" cy="164.0" r="4.1"/><circle cx="181.0" cy="163.9" r="4.1"/><circle cx="192.0" cy="163.6" r="4.1"/><circle cx="203.0" cy="163.0" r="4.1"/><circle cx="214.0" cy="162.2" r="4.1"/><circle cx="224.9" cy="161.2" r="4.1"/><circle cx="243.8" cy="159.0" r="4.1"/><circle cx="254.7" cy="157.4" r="4.1"/><circle cx="265.5" cy="155.6" r="4.1"/><circle cx="276.3" cy="153.5" r="4.1"/><circle cx="287.1" cy="151.3" r="4.1"/><circle cx="297.8" cy="148.8" r="4.1"/><circle cx="308.5" cy="146.1" r="4.1"/><circle cx="31.5" cy="160.5" r="4.1"/><circle cx="42.1" cy="163.2" r="4.1"/><circle cx="52.9" cy="165.6" r="4.1"/><circle cx="63.7" cy="167.8" r="4.1"/><circle cx="74.5" cy="169.8" r="4.1"/><circle cx="85.3" cy="171.5" r="4.1"/><circle cx="96.2" cy="173.1" r="4.1"/><circle cx="115.1" cy="175.3" r="4.1"/><circle cx="126.0" cy="176.3" r="4.1"/><circle cx="137.0" cy="177.0" r="4.1"/><circle cx="148.0" cy="177.6" r="4.1"/><circle cx="159.0" cy="177.9" r="4.1"/><circle cx="170.0" cy="178.0" r="4.1"/><circle cx="181.0" cy="177.9" r="4.1"/><circle cx="192.0" cy="177.6" r="4.1"/><circle cx="203.0" cy="177.0" r="4.1"/><circle cx="214.0" cy="176.3" r="4.1"/><circle cx="224.9" cy="175.3" r="4.1"/><circle cx="243.8" cy="173.1" r="4.1"/><circle cx="254.7" cy="171.5" r="4.1"/><circle cx="265.5" cy="169.8" r="4.1"/><circle cx="276.3" cy="167.8" r="4.1"/><circle cx="287.1" cy="165.6" r="4.1"/><circle cx="297.9" cy="163.2" r="4.1"/><circle cx="308.5" cy="160.5" r="4.1"/></svg>
+              <div class="cta" id="cta"><svg><use href="#wa"/></svg>Reserve on WhatsApp<span class="rp"></span></div>
             </div>
-            <div class="msg out h" id="m3"><div class="bub">Reserve my seat<time>18:02 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
-            <div class="msg in" id="m4"><div class="typing" id="d4"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b4">Wonderful. Which of these best describes your work in music?<time>18:02</time></div>
-              <div class="btn list h" id="k4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Select your role</span><span class="ripple"></span><span class="tap"></span></div>
-            </div>
-            <div class="msg out h" id="m5"><div class="bub">Artist<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
-            <div class="msg in" id="m6"><div class="typing" id="d6"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b6">Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.<time>18:03</time></div>
-              <div class="btns h" id="k6"><div class="btn" id="skip">Skip<span class="ripple"></span><span class="tap"></span></div></div>
-            </div>
-            <div class="msg out h" id="m7"><div class="bub">thandi@example.com<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
-            <div class="msg in" id="m8"><div class="typing" id="d8"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b8">May we let you know about future Music Business Network events?<time>18:03</time></div>
-              <div class="btns h" id="k8"><div class="btn" id="opt">Yes, keep me posted<span class="ripple"></span><span class="tap"></span></div><div class="btn">No, thank you</div></div>
-            </div>
-            <div class="msg out h" id="m9"><div class="bub">Yes, keep me posted<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
-            <div class="msg in" id="m10"><div class="typing" id="d10"><i></i><i></i><i></i></div>
-              <div class="bub img h" id="b10"><img src="assets/ticket.png" alt=""><p>Your ticket for the MBN 30th Edition. Please present it at the door.</p><time>18:03</time></div>
-            </div>
-            <div class="msg in h" id="m11"><div class="bub">Your seat is confirmed, Thandi. A copy has been sent to your inbox.<time>18:03</time></div></div>
           </div>
         </div>
 
-        <div class="bar">
-          <div class="field"><span class="ph" id="ph">Message</span><span class="tx" id="tx"><span>R</span><span>S</span><span>V</span><span>P</span><span>&nbsp;</span><span>M</span><span>B</span><span>N</span><span>3</span><span>0</span></span><span class="tx" id="tx2"><span>t</span><span>h</span><span>a</span><span>n</span><span>d</span><span>i</span><span>@</span><span>e</span><span>x</span><span>a</span><span>m</span><span>p</span><span>l</span><span>e</span><span>.</span><span>c</span><span>o</span><span>m</span></span></div>
-          <div class="send" id="send">
-            <svg class="mic" id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
-            <svg class="arrow" id="arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
-            <span class="ripple"></span><span class="tap"></span>
+        <!-- 2. The WhatsApp conversation -->
+        <div id="chat" class="scene clip" data-start="0" data-duration="39.8" data-track-index="1">
+          <div class="sbar"><div class="t"><span id="t1">10:42</span><span id="t2" style="opacity:0">09:00</span></div><div class="bat"></div></div>
+          <div class="head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            <div class="av"></div>
+            <div class="who"><b>Afri-MasterClass</b><div class="st"><span id="acct">Business account</span><span id="typ" class="typ">typing…</span></div></div>
+          </div>
+
+          <div class="body" data-layout-allow-overflow>
+            <div id="feed" data-layout-allow-overflow>
+              <span class="day">Today</span>
+              <div class="msg out" id="m1"><div class="bub">RSVP AM27<time>10:42 <span class="ticks"><svg class="g" id="tg"><use href="#tk"/></svg><svg id="tb" style="opacity:0"><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m2"><div class="typing" id="d2"><i></i><i></i><i></i></div>
+                <div class="bub" id="b2">Hi Thandi, thank you for your interest in Afri-MasterClass.
+
+<b>Afri-MasterClass 2027</b>
+Wednesday 31 March 2027
+Venue and time to be confirmed
+
+Seats are limited. Would you like to reserve a seat?<time>10:42</time></div>
+                <div class="btns" id="k2"><div class="btn">Reserve my seat</div><div class="btn">Not this time</div></div>
+              </div>
+              <div class="msg out" id="m3"><div class="bub">What's it about?<time>10:42 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m4"><div class="typing" id="d4"><i></i><i></i><i></i></div>
+                <div class="bub" id="b4">It brings the creative industry, business, AI and brand building into one room, to shape the future of Africa's creative and business economy.<time>10:43</time></div>
+              </div>
+              <div class="msg in" id="m4b">
+                <div class="bub" id="b4b">Would you like to reserve a seat?<time>10:43</time></div>
+                <div class="btns" id="k4"><div class="btn" id="yes">Reserve my seat<span class="rp"></span></div><div class="btn">Not this time</div></div>
+              </div>
+              <div class="msg out" id="m5"><div class="bub">Reserve my seat<time>10:43 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m6"><div class="typing" id="d6"><i></i><i></i><i></i></div>
+                <div class="bub" id="b6">Wonderful. Which of these best describes your work?<time>10:43</time></div>
+                <div class="btn list" id="k6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Select your role</span><span class="rp"></span></div>
+              </div>
+              <div class="msg out" id="m7"><div class="bub">Creative / Artist<time>10:43 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m8"><div class="typing" id="d8"><i></i><i></i><i></i></div>
+                <div class="bub" id="b8">Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.<time>10:43</time></div>
+                <div class="btns" id="k8"><div class="btn">Skip</div></div>
+              </div>
+              <div class="msg out" id="m9"><div class="bub">thandi@example.com<time>10:43 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m10"><div class="typing" id="d10"><i></i><i></i><i></i></div>
+                <div class="bub" id="b10">May we let you know about future Afri-MasterClass events? You can opt out at any time by replying STOP.<time>10:43</time></div>
+                <div class="btns" id="k10"><div class="btn" id="opt">Yes, keep me posted<span class="rp"></span></div><div class="btn">No, thank you</div></div>
+              </div>
+              <div class="msg out" id="m11"><div class="bub">Yes, keep me posted<time>10:43 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m12"><div class="typing" id="d12"><i></i><i></i><i></i></div>
+                <div class="bub img" id="b12"><img src="assets/ticket.png" alt=""><p>Your ticket for Afri-MasterClass 2027. Please present it at the door.</p><time>10:43</time></div>
+              </div>
+              <div class="msg in" id="m13"><div class="bub" id="b13">Your seat is confirmed, Thandi.
+A copy has been sent to thandi@example.com.
+
+We look forward to seeing you.<time>10:43</time></div></div>
+              <div class="msg out" id="m14"><div class="bub vn"><span class="me">T</span><span class="pl"></span><span class="wave"><i style="height:8px"></i><i style="height:23px"></i><i style="height:24px"></i><i style="height:23px"></i><i style="height:22px"></i><i style="height:18px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:33px"></i><i style="height:27px"></i><i style="height:25px"></i><i style="height:14px"></i><i style="height:17px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:27px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:31px"></i><i style="height:23px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:20px"></i><i style="height:29px"></i><i style="height:31px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:27px"></i><i style="height:22px"></i><i style="height:22px"></i><i style="height:21px"></i></span><span class="dur">0:03</span><time>10:44 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m15"><div class="typing" id="d15"><i></i><i></i><i></i></div>
+                <div class="bub" id="b15">Every guest needs their own seat, so your friend can reserve theirs by sending RSVP to this number.<time>10:44</time></div>
+              </div>
+              <span class="day" id="day2">Tuesday 30 March</span>
+              <div class="msg in" id="m16">
+                <div class="bub" id="b16">A reminder that Afri-MasterClass 2027 takes place tomorrow.
+
+Venue and time to be confirmed
+
+Will you still be joining us?<time>09:00</time></div>
+                <div class="btns" id="k16"><div class="btn" id="there">I'll be there<span class="rp"></span></div><div class="btn">Event details</div><div class="btn">I can't attend</div></div>
+              </div>
+              <div class="msg out" id="m17"><div class="bub">I'll be there<time>09:01 <span class="ticks"><svg><use href="#tk"/></svg></span></time></div></div>
+              <div class="msg in" id="m18"><div class="typing" id="d18"><i></i><i></i><i></i></div>
+                <div class="bub" id="b18">Thank you, Thandi. Your ticket is ready here:<span class="link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>View ticket · K7Q2M</span><time>09:01</time></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar">
+            <div class="field" id="field">
+              <span class="ph" id="ph">Message</span>
+              <span class="tx" id="tx0"><span>R</span><span>S</span><span>V</span><span>P</span><span>&nbsp;</span><span>A</span><span>M</span><span>2</span><span>7</span></span>
+              <span class="tx" id="tx1"><span>W</span><span>h</span><span>a</span><span>t</span><span>'</span><span>s</span><span>&nbsp;</span><span>i</span><span>t</span><span>&nbsp;</span><span>a</span><span>b</span><span>o</span><span>u</span><span>t</span><span>?</span></span>
+              <span class="tx" id="tx2"><span>t</span><span>h</span><span>a</span><span>n</span><span>d</span><span>i</span><span>@</span><span>e</span><span>x</span><span>a</span><span>m</span><span>p</span><span>l</span><span>e</span><span>.</span><span>c</span><span>o</span><span>m</span></span>
+              <div class="rec" id="rec"><span class="dot" id="rdot"></span><span class="tm"><span>0:00</span><span>0:01</span><span>0:02</span><span>0:03</span></span><span class="cn">&lsaquo; Slide to cancel</span></div>
+            </div>
+            <div class="send" id="send">
+              <svg id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+              <svg id="arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+              <span class="rp"></span>
+            </div>
+          </div>
+          <div class="home"></div>
+
+          <div class="dim" id="dim"></div>
+          <div class="sheet" id="sheet" data-layout-allow-overflow>
+            <div class="grab"></div>
+            <h3>Select your role</h3>
+            <div class="row" id="role">Creative / Artist<span class="radio"><i id="rad"></i></span><span class="rp"></span></div>
+            <div class="row">Business owner<span class="radio"></span></div>
+            <div class="row">Corporate / Brand<span class="radio"></span></div>
+            <div class="row">Tech / AI<span class="radio"></span></div>
+            <div class="row">Student<span class="radio"></span></div>
+            <div class="row">Other<span class="radio"></span></div>
+          </div>
+
+          <div class="note" id="note" data-layout-allow-overflow>
+            <div class="app"><svg><use href="#wa"/></svg></div>
+            <div style="flex:1">
+              <b>Afri-MasterClass <small>now</small></b>
+              <p>A reminder that Afri-MasterClass 2027 takes place tomorrow. Will you still be joining us?</p>
+            </div>
+            <span class="rp"></span>
           </div>
         </div>
-        <div class="home"></div>
 
-        <div class="dim" id="dim"></div>
-        <div class="sheet" id="sheet" data-layout-allow-overflow>
-          <div class="grab"></div>
-          <h3>Select your role</h3>
-          <div class="row" id="artist">Artist<span class="radio"><i id="rad"></i></span><span class="ripple"></span><span class="tap"></span></div>
-          <div class="row">Manager<span class="radio"></span></div>
-          <div class="row">Producer / Songwriter<span class="radio"></span></div>
-          <div class="row">Student<span class="radio"></span></div>
-          <div class="row">Label / Brand<span class="radio"></span></div>
-          <div class="row">Other<span class="radio"></span></div>
+        <!-- 3. Meanwhile, the organisers see every detail -->
+        <div id="dash" class="scene clip" data-start="29.6" data-duration="4.4" data-track-index="2">
+          <div class="sbar"><div class="t"><span>10:44</span></div><div class="bat"></div></div>
+          <div class="top"><img src="assets/am-red.png" alt=""><span>Dashboard</span><em><i></i>Live</em></div>
+          <div class="tabs"><span class="on">Guests</span><span>Mailing list</span><span>Questions</span><span>Activity</span></div>
+          <div class="stats">
+            <div class="s1"><small>Going</small><b><span id="g0">0</span><span id="g1" style="opacity:0">1</span></b></div>
+            <div><small>Seats left</small><b><span id="l0">250</span><span id="l1" style="opacity:0">249</span></b></div>
+          </div>
+          <div class="gcard" id="gcard">
+            <div class="nm">Thandi Mokoena<small>New</small></div>
+            <dl>
+              <dt>Role</dt><dd>Creative / Artist</dd>
+              <dt>Phone</dt><dd>+27 82 555 0147</dd>
+              <dt>Email</dt><dd>thandi@example.com</dd>
+              <dt>Updates</dt><dd><span class="pill">Mailing list</span></dd>
+              <dt>Ticket</dt><dd>K7Q2M</dd>
+            </dl>
+          </div>
+          <ul class="act">
+            <h4>Activity</h4>
+            <li id="a1"><time>10:42</time><span>Thandi asked <q>What's it about?</q></span></li>
+            <li id="a2"><time>10:43</time><span>Thandi confirmed · Creative / Artist</span></li>
+            <li id="a3"><time>10:43</time><span>Thandi joined the mailing list</span></li>
+            <li id="a4"><time>10:44</time><span>Thandi asked by voice note <q>Can I bring a friend?</q></span></li>
+          </ul>
         </div>
 
-        <div class="note" id="note" data-layout-allow-overflow>
-          <div class="app"><svg><use href="#wa"/></svg></div>
-          <div style="flex:1">
-            <b>Music Business Network <small>now</small></b>
-            <p>A reminder that the MBN 30th Edition takes place tomorrow. Will you still be joining us?</p>
-            <div class="acts"><span>I'll be there</span><span>Get directions</span></div>
+        <!-- 4. At the door -->
+        <div id="door" class="scene clip" data-start="39.3" data-duration="4.7" data-track-index="3">
+          <div id="tview">
+            <h4>Show this at the door</h4>
+            <img src="assets/ticket.png" alt="">
+            <div class="brk" id="brk"><i></i><i></i><i></i><i></i></div>
+            <div class="laser" id="laser"></div>
+          </div>
+          <div class="flash" id="flash"></div>
+          <div id="dres">
+            <div class="glow" data-layout-allow-overflow></div>
+            <div class="lbl">Door · Afri-MasterClass 2027</div>
+            <div class="ok" id="ok"><svg viewBox="0 0 24 24"><path id="chk" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="h2">Checked in</h2>
+            <div class="nm" id="nm">Thandi Mokoena · Creative / Artist</div>
+            <div class="wl" id="wl">Welcome to Afri-MasterClass 2027</div>
+            <div class="pillrow" id="pr"><span>Ticket <b>K7Q2M</b></span></div>
           </div>
         </div>
+
+        <!-- 5. End card -->
+        <div id="end" class="scene clip" data-start="43.4" data-duration="3.6" data-track-index="4">
+          <img id="elogo" src="assets/am-light.png" alt="">
+          <h2 id="eh">Wednesday 31 March 2027</h2>
+          <div class="sub" id="es">Seats are limited</div>
+          <div class="go" id="ego"><svg><use href="#wa"/></svg>Reserve on WhatsApp</div>
+          <p class="disc" id="edisc">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Afri-MasterClass or its partners.</p>
+        </div>
+
+        <div id="finger"><i></i></div>
       </div>
 
-      <!-- Scene 2: at the door -->
-      <div id="door" class="clip" data-start="16.6" data-duration="3.8" data-track-index="1" data-layout-allow-overlap>
-        <div id="tview">
-          <div class="sbar"><div class="t"><span>17:56</span></div><div class="bat"></div></div>
-          <h4>Show this at the door</h4>
-          <img src="assets/ticket.png" alt="">
-          <div class="brk" id="brk"><i></i><i></i><i></i><i></i></div>
-          <div class="laser" id="laser"></div>
-        </div>
-        <div class="flash" id="flash"></div>
-        <div id="dres">
-          <div class="glow" data-layout-allow-overflow></div>
-          <div class="sbar"><div class="t"><span>17:56</span></div><div class="bat"></div></div>
-          <div class="lbl">DOOR · MBN 30TH EDITION</div>
-          <div class="ok" id="ok"><svg viewBox="0 0 24 24"><path id="chk" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2 id="h2">CHECKED IN</h2>
-          <div class="nm" id="nm">Thandi Mokoena · Artist</div>
-          <div class="wl" id="wl">Welcome to the room</div>
-          <div class="pillrow" id="pr"><span>Ticket <b>K7Q2M</b></span><span>Doors 18:00</span></div>
-        </div>
-      </div>
+      <audio id="sfx1" class="clip" data-start="1.75" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx2" class="clip" data-start="2.2" data-duration="0.73" data-track-index="11" data-volume="0.3" src="assets/sfx/swipe.mp3"></audio>
+      <audio id="sfx3" class="clip" data-start="3.2" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx4" class="clip" data-start="3.4" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx5" class="clip" data-start="4.6" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx6" class="clip" data-start="7" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx7" class="clip" data-start="8.4" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx8" class="clip" data-start="8.6" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx9" class="clip" data-start="9.7" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx10" class="clip" data-start="10.5" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx11" class="clip" data-start="12.4" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx12" class="clip" data-start="12.65" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx13" class="clip" data-start="13.55" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx14" class="clip" data-start="14.4" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx15" class="clip" data-start="15.4" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx16" class="clip" data-start="16.15" data-duration="0.62" data-track-index="10" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx17" class="clip" data-start="16.95" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx18" class="clip" data-start="17.8" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx19" class="clip" data-start="19" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx20" class="clip" data-start="19.2" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx21" class="clip" data-start="20" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx22" class="clip" data-start="21.2" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx23" class="clip" data-start="21.45" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx24" class="clip" data-start="22.35" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx25" class="clip" data-start="23.1" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx26" class="clip" data-start="24.9" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx27" class="clip" data-start="27.05" data-duration="0.62" data-track-index="10" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx28" class="clip" data-start="28.05" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx29" class="clip" data-start="29.6" data-duration="0.73" data-track-index="10" data-volume="0.3" src="assets/sfx/swipe.mp3"></audio>
+      <audio id="sfx30" class="clip" data-start="33.4" data-duration="0.73" data-track-index="10" data-volume="0.3" src="assets/sfx/swipe.mp3"></audio>
+      <audio id="sfx31" class="clip" data-start="33.9" data-duration="1.04" data-track-index="11" data-volume="0.55" src="assets/sfx/notif.mp3"></audio>
+      <audio id="sfx32" class="clip" data-start="34.95" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx33" class="clip" data-start="35.5" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx34" class="clip" data-start="37" data-duration="0.52" data-track-index="10" data-volume="0.5" src="assets/sfx/tap.mp3"></audio>
+      <audio id="sfx35" class="clip" data-start="37.25" data-duration="0.62" data-track-index="11" data-volume="0.3" src="assets/sfx/send.mp3"></audio>
+      <audio id="sfx36" class="clip" data-start="37.9" data-duration="0.62" data-track-index="10" data-volume="0.35" src="assets/sfx/recv.mp3"></audio>
+      <audio id="sfx37" class="clip" data-start="39.3" data-duration="0.73" data-track-index="10" data-volume="0.3" src="assets/sfx/swipe.mp3"></audio>
+      <audio id="sfx38" class="clip" data-start="40.75" data-duration="1.04" data-track-index="10" data-volume="0.6" src="assets/sfx/scan.mp3"></audio>
+      <audio id="sfx39" class="clip" data-start="43.4" data-duration="0.73" data-track-index="10" data-volume="0.3" src="assets/sfx/swipe.mp3"></audio>
     </div>
 
     <script>
-      const tl = gsap.timeline({ paused: true });
-      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, at);
-      const popOut = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, x: 20, scale: 0.9, transformOrigin: "100% 100%" }, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, at);
-      const typing = (dots, at, dur) => {
-        tl.fromTo(dots, { opacity: 0, scale: 0.8, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, at);
-        tl.fromTo(`${dots} i`, { y: 0 }, { y: -9, duration: 0.18, ease: "sine.inOut", stagger: { each: 0.09, yoyo: true, repeat: Math.max(1, Math.round(dur / 0.18)) } }, at + 0.05);
-        tl.to(dots, { opacity: 0, duration: 0.1 }, at + dur);
-        tl.to("#typ", { opacity: 1, duration: 0.12 }, at); tl.to("#acct", { opacity: 0, duration: 0.12 }, at);
-        tl.to("#typ", { opacity: 0, duration: 0.12 }, at + dur); tl.to("#acct", { opacity: 1, duration: 0.12 }, at + dur);
-      };
-      const tap = (btn, at) => {
-        tl.fromTo(`${btn} .tap`, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at);
-        tl.fromTo(`${btn} .tap`, { scale: 1 }, { scale: 0.82, duration: 0.08, ease: "power1.in", immediateRender: false }, at + 0.2);
-        tl.fromTo(`${btn} .ripple`, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 7, duration: 0.5, ease: "power2.out", immediateRender: false }, at + 0.24);
-        tl.to(`${btn} .tap`, { opacity: 0, scale: 1.2, duration: 0.18 }, at + 0.34);
-      };
-      const typeIn = (txt, at, each, sendAt) => {
-        tl.to("#ph", { opacity: 0, duration: 0.05 }, at - 0.05);
-        tl.to(`${txt} span`, { opacity: 1, duration: 0.01, stagger: each }, at);
-        tl.to("#mic", { opacity: 0, duration: 0.12 }, at); tl.to("#arrow", { opacity: 1, duration: 0.12 }, at);
-        tap("#send", sendAt);
-        tl.to(`${txt} span`, { opacity: 0, duration: 0.05 }, sendAt + 0.3);
-        tl.to("#ph", { opacity: 1, duration: 0.1 }, sendAt + 0.33);
-        tl.to("#arrow", { opacity: 0, duration: 0.1 }, sendAt + 0.33); tl.to("#mic", { opacity: 1, duration: 0.1 }, sendAt + 0.33);
-      };
-      const scroll = (y, at) => tl.to("#feed", { y, duration: 0.5, ease: "power3.inOut" }, at);
+      const T = {"fIn":0.7,"tapWeb":1.75,"toChat":2.2,"tapSend1":3.2,"typ2":3.85,"tapField1":7,"type1":7.15,"tapSend2":8.4,"typ4":8.85,"b4b":10.5,"tapYes":12.4,"typ6":13,"tapList":14.4,"sheetUp":14.6,"tapRole":15.4,"sheetDown":15.75,"m7":16.15,"typ8":16.45,"tapField2":17.8,"type2":17.95,"tapSend3":19,"typ10":19.5,"tapOpt":21.2,"typ12":21.75,"b13":23.1,"holdMic":24.9,"release":26.9,"typ15":27.3,"dashIn":29.6,"dashOut":33.4,"notif":33.9,"tapNotif":34.95,"rem":35.4,"tapRem":37,"typ18":37.45,"door":39.3,"scan":40.75,"end":43.4,"dur":47};
+      window.__timelines = window.__timelines || {};
+      document.fonts.ready.then(() => {
+        const S = 1.5, ui = document.getElementById("ui"), U = ui.getBoundingClientRect();
+        const $ = (s) => document.querySelector(s);
+        // Measure everything before any tween moves it (positions are in 720 x 1280 phone space).
+        const box = (s) => { const r = $(s).getBoundingClientRect(); return { x: (r.left - U.left) / S + r.width / S / 2, y: (r.top - U.top) / S + r.height / S / 2, bottom: (r.bottom - U.top) / S }; };
+        const M = {};
+        ["#cta", "#send", "#field", "#yes", "#k6", "#role", "#opt", "#there", "#note",
+         "#m1", "#m2", "#m3", "#m4", "#m4b", "#m5", "#m6", "#m7", "#m8", "#m9", "#m10", "#m11", "#m12", "#m13", "#m14", "#m15", "#m16", "#m17", "#m18"].forEach((s) => (M[s] = box(s)));
+        const BODY_BOTTOM = 1280 - 132 - 26;
 
-      // 1. type RSVP MBN30 and send (0 - 2)
-      tl.fromTo("#feed", { y: 0 }, { y: 0, duration: 0.01 }, 0);
-      typeIn("#tx", 0.4, 0.085, 1.32);
-      popOut("#m1", 1.62);
-      tl.to("#tb", { opacity: 1, duration: 0.15 }, 2.1); tl.to("#tg", { opacity: 0, duration: 0.15 }, 2.1);
+        const tl = gsap.timeline({ paused: true });
+        let sy = 0; // current scroll of the chat feed
 
-      // 2. greeting with buttons (2 - 5)
-      typing("#d2", 2.05, 0.55);
-      pop("#b2", 2.62); pop("#k2", 2.8);
-      tap("#yes", 4.6);
-      popOut("#m3", 5.0);
+        // ----- helpers -----
+        const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 22, scale: 0.94, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, at);
+        const popOut = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 26, x: 18, scale: 0.92, transformOrigin: "100% 100%" }, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, at);
+        const hide = (sels) => tl.set(sels, { opacity: 0 }, 0);
+        const typing = (dots, at, dur) => {
+          tl.fromTo(dots, { opacity: 0, scale: 0.8, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, at);
+          const n = Math.max(2, Math.floor(dur / 0.18));
+          tl.fromTo(`${dots} i`, { y: 0 }, { y: -8, duration: 0.18, ease: "sine.inOut", stagger: { each: 0.09, yoyo: true, repeat: n - 1 } }, at + 0.05);
+          tl.to(dots, { opacity: 0, duration: 0.1 }, at + dur);
+          tl.to("#typ", { opacity: 1, duration: 0.12 }, at); tl.to("#acct", { opacity: 0, duration: 0.12 }, at);
+          tl.to("#typ", { opacity: 0, duration: 0.12 }, at + dur); tl.to("#acct", { opacity: 1, duration: 0.12 }, at + dur);
+        };
+        const scrollTo = (sel, at) => {
+          const target = Math.min(0, BODY_BOTTOM - M[sel].bottom);
+          if (target < sy) { tl.to("#feed", { y: target, duration: 0.5, ease: "power3.inOut" }, at); sy = target; }
+        };
+        // The finger: glide to a point, then press
+        const inFeed = (sel) => ({ x: M[sel].x, y: M[sel].y + sy });
+        const fingerTo = (p, at, dur = 0.55) => tl.to("#finger", { x: p.x, y: p.y, duration: dur, ease: "power2.inOut" }, at);
+        const press = (target, at) => {
+          tl.to("#finger", { scale: 0.8, duration: 0.09, ease: "power2.in" }, at);
+          tl.to("#finger", { scale: 1, duration: 0.2, ease: "power2.out" }, at + 0.11);
+          tl.fromTo("#finger i", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.9, duration: 0.45, ease: "power2.out" }, at + 0.06);
+          if (target) {
+            tl.fromTo(`${target} .rp`, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 8, duration: 0.55, ease: "power2.out" }, at + 0.05);
+            tl.to(target, { scale: 0.97, duration: 0.08 }, at); tl.to(target, { scale: 1, duration: 0.2 }, at + 0.1);
+          }
+        };
+        const typeIn = (tx, at, each, n) => {
+          tl.to("#ph", { opacity: 0, duration: 0.05 }, at - 0.05);
+          tl.to(`${tx} span`, { opacity: 1, duration: 0.01, stagger: each }, at);
+          tl.to("#mic", { opacity: 0, duration: 0.12 }, at); tl.to("#arrow", { opacity: 1, duration: 0.12 }, at);
+        };
+        const sent = (tx, at) => {
+          tl.to(`${tx} span`, { opacity: 0, duration: 0.05 }, at);
+          tl.to("#ph", { opacity: 1, duration: 0.1 }, at + 0.03);
+          tl.to("#arrow", { opacity: 0, duration: 0.1 }, at + 0.03); tl.to("#mic", { opacity: 1, duration: 0.1 }, at + 0.03);
+        };
 
-      // 3. role question, list sheet, Artist (5 - 8.5)
-      scroll(-560, 5.1);
-      typing("#d4", 5.3, 0.45);
-      pop("#b4", 5.77); pop("#k4", 5.87);
-      tap("#k4", 6.5);
-      tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.8);
-      tl.fromTo("#sheet", { yPercent: 105 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, 6.8);
-      tap("#artist", 7.5);
-      tl.to("#rad", { opacity: 1, duration: 0.12 }, 7.75);
-      tl.to("#sheet", { yPercent: 105, duration: 0.38, ease: "power3.in" }, 8.05);
-      tl.to("#dim", { opacity: 0, duration: 0.3 }, 8.15);
-      popOut("#m5", 8.43);
+        // Start states
+        hide(["#m1", "#b2", "#k2", "#m3", "#b4", "#b4b", "#k4", "#m5", "#b6", "#k6", "#m7", "#b8", "#k8", "#m9", "#b10", "#k10", "#m11", "#b12", "#m13", "#m14", "#b15", "#day2", "#b16", "#k16", "#m17", "#b18", "#arrow"]);
+        tl.set("#feed", { y: 0 }, 0);
+        tl.set("#sheet", { yPercent: 105 }, 0);
+        tl.set("#note", { yPercent: -160 }, 0);
+        tl.set("#finger", { x: 520, y: 1400, opacity: 0, scale: 1 }, 0);
 
-      // 4. email (8.5 - 10.7)
-      scroll(-980, 8.5);
-      typing("#d6", 8.6, 0.35);
-      pop("#b6", 8.97); pop("#k6", 9.07);
-      typeIn("#tx2", 9.6, 0.035, 10.3);
-      popOut("#m7", 10.6);
+        // ===== 1. Event page =====
+        tl.fromTo("#web .pg", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.05);
+        tl.fromTo("#cov", { scale: 1.08 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0);
+        tl.to("#finger", { opacity: 1, duration: 0.25 }, T.fIn);
+        fingerTo(M["#cta"], T.fIn, 0.8);
+        press("#cta", T.tapWeb);
+        // WhatsApp opens over the page
+        tl.to("#web", { xPercent: -28, duration: 0.55, ease: "power3.inOut" }, T.toChat);
+        tl.fromTo("#chat", { xPercent: 100 }, { xPercent: 0, duration: 0.55, ease: "power3.inOut" }, T.toChat);
 
-      // 5. opt in (10.7 - 12.35)
-      scroll(-1330, 10.7);
-      typing("#d8", 10.8, 0.3);
-      pop("#b8", 11.12); pop("#k8", 11.22);
-      tap("#opt", 11.9);
-      popOut("#m9", 12.27);
+        // ===== 2. Chat =====
+        // wa.me opens with the message already typed: the guest just taps send
+        tl.set("#ph", { opacity: 0 }, 0); tl.set("#tx0 span", { opacity: 1 }, 0); tl.set("#arrow", { opacity: 1 }, T.toChat); tl.set("#mic", { opacity: 0 }, 0);
+        fingerTo(M["#send"], T.tapSend1 - 0.6, 0.5);
+        press("#send", T.tapSend1);
+        sent("#tx0", T.tapSend1 + 0.15);
+        popOut("#m1", T.tapSend1 + 0.2);
+        tl.to("#tb", { opacity: 1, duration: 0.15 }, T.tapSend1 + 0.7); tl.to("#tg", { opacity: 0, duration: 0.15 }, T.tapSend1 + 0.7);
+        fingerTo({ x: 600, y: 1080 }, T.tapSend1 + 0.35, 0.6);
 
-      // 6. the ticket arrives (12.35 - 14.6)
-      scroll(-1980, 12.35);
-      typing("#d10", 12.4, 0.35);
-      tl.fromTo("#b10", { opacity: 0, y: 80, scale: 0.86, rotation: -3, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 12.77);
-      pop("#m11", 13.35);
+        typing("#d2", T.typ2, 0.75);
+        pop("#b2", T.typ2 + 0.75); pop("#k2", T.typ2 + 0.88);
 
-      // 7. reminder the day before (14.6 - 16.6)
-      tl.to("#t1", { opacity: 0, duration: 0.15 }, 14.6); tl.to("#t2", { opacity: 1, duration: 0.15 }, 14.6);
-      tl.fromTo("#note", { yPercent: -150 }, { yPercent: 0, duration: 0.55, ease: "back.out(1.3)" }, 14.65);
-      tl.to("#note", { yPercent: -150, duration: 0.4, ease: "power3.in" }, 16.3);
+        // The guest asks a question instead of tapping
+        scrollTo("#m3", T.tapField1 - 0.6);
+        fingerTo(M["#field"], T.tapField1 - 0.5, 0.45);
+        press(null, T.tapField1);
+        typeIn("#tx1", T.type1, 0.055);
+        fingerTo(M["#send"], T.tapSend2 - 0.45, 0.4);
+        press("#send", T.tapSend2);
+        sent("#tx1", T.tapSend2 + 0.15);
+        popOut("#m3", T.tapSend2 + 0.2);
+        fingerTo({ x: 600, y: 1060 }, T.tapSend2 + 0.35, 0.6);
 
-      // Scene 2: show the ticket, scan, checked in (16.6 - 20.4)
-      tl.fromTo("#tview", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 16.6);
-      tl.fromTo("#tview img", { y: 60 }, { y: 0, duration: 0.45, ease: "power3.out" }, 16.6);
-      tl.fromTo("#brk", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 16.95);
-      tl.fromTo("#laser", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.08 }, 17.2);
-      tl.to("#laser", { y: 262, duration: 0.38, ease: "sine.inOut" }, 17.22);
-      tl.to("#laser", { y: 0, duration: 0.34, ease: "sine.inOut" }, 17.6);
-      tl.to("#laser", { opacity: 0, duration: 0.05 }, 17.92);
-      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.9, duration: 0.06 }, 17.9);
-      tl.to("#flash", { opacity: 0, duration: 0.25 }, 18.0);
-      tl.fromTo("#dres", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power4.out" }, 17.92);
-      tl.fromTo("#ok", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 18.2);
-      tl.fromTo("#chk", { strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 18.45);
-      tl.fromTo(["#h2", "#nm", "#wl", "#pr"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.07 }, 18.4);
+        scrollTo("#m4", T.typ4 + 0.6);
+        typing("#d4", T.typ4, 0.85);
+        pop("#b4", T.typ4 + 0.85);
+        scrollTo("#m4b", T.b4b - 0.15);
+        pop("#b4b", T.b4b); pop("#k4", T.b4b + 0.12);
 
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+        fingerTo(inFeed("#yes"), T.tapYes - 0.6, 0.55);
+        press("#yes", T.tapYes);
+        popOut("#m5", T.tapYes + 0.25);
+        scrollTo("#m5", T.tapYes + 0.25);
+
+        fingerTo({ x: 600, y: 1060 }, T.tapYes + 0.4, 0.5);
+        scrollTo("#m6", T.typ6 + 0.4);
+        typing("#d6", T.typ6, 0.55);
+        pop("#b6", T.typ6 + 0.55); pop("#k6", T.typ6 + 0.65);
+        fingerTo(inFeed("#k6"), T.tapList - 0.55, 0.5);
+        press("#k6", T.tapList);
+        tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.sheetUp);
+        tl.to("#sheet", { yPercent: 0, duration: 0.45, ease: "power3.out" }, T.sheetUp);
+        fingerTo(M["#role"], T.tapRole - 0.55, 0.5);
+        press("#role", T.tapRole);
+        tl.fromTo("#rad", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, T.tapRole + 0.1);
+        tl.to("#sheet", { yPercent: 105, duration: 0.38, ease: "power3.in" }, T.sheetDown);
+        tl.to("#dim", { opacity: 0, duration: 0.3 }, T.sheetDown + 0.1);
+        fingerTo({ x: 600, y: 1060 }, T.sheetDown, 0.5);
+        scrollTo("#m7", T.m7);
+        popOut("#m7", T.m7);
+
+        scrollTo("#m8", T.typ8 + 0.3);
+        typing("#d8", T.typ8, 0.5);
+        pop("#b8", T.typ8 + 0.5); pop("#k8", T.typ8 + 0.6);
+        fingerTo(M["#field"], T.tapField2 - 0.5, 0.45);
+        press(null, T.tapField2);
+        typeIn("#tx2", T.type2, 0.04);
+        fingerTo(M["#send"], T.tapSend3 - 0.45, 0.4);
+        press("#send", T.tapSend3);
+        sent("#tx2", T.tapSend3 + 0.15);
+        scrollTo("#m9", T.tapSend3 + 0.15);
+        popOut("#m9", T.tapSend3 + 0.2);
+        fingerTo({ x: 600, y: 1060 }, T.tapSend3 + 0.35, 0.6);
+
+        scrollTo("#m10", T.typ10 + 0.3);
+        typing("#d10", T.typ10, 0.5);
+        pop("#b10", T.typ10 + 0.5); pop("#k10", T.typ10 + 0.6);
+        fingerTo(inFeed("#opt"), T.tapOpt - 0.6, 0.55);
+        press("#opt", T.tapOpt);
+        scrollTo("#m11", T.tapOpt + 0.25);
+        popOut("#m11", T.tapOpt + 0.25);
+        tl.to("#finger", { opacity: 0, duration: 0.3 }, T.tapOpt + 0.5);
+
+        // The ticket arrives
+        scrollTo("#m12", T.typ12 + 0.55);
+        typing("#d12", T.typ12, 0.6);
+        tl.fromTo("#b12", { opacity: 0, y: 70, scale: 0.86, rotation: -3, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, T.typ12 + 0.6);
+        scrollTo("#m13", T.b13 - 0.1);
+        pop("#m13", T.b13);
+
+        // A voice note: press and hold the mic
+        tl.set("#finger", { x: 680, y: 1100 }, T.holdMic - 0.8);
+        tl.to("#finger", { opacity: 1, duration: 0.25 }, T.holdMic - 0.8);
+        fingerTo(M["#send"], T.holdMic - 0.6, 0.5);
+        tl.to("#finger", { scale: 0.8, duration: 0.12 }, T.holdMic);
+        tl.to("#send", { scale: 1.35, duration: 0.25, ease: "back.out(2)" }, T.holdMic);
+        tl.to("#rec", { opacity: 1, duration: 0.15 }, T.holdMic);
+        tl.fromTo("#rdot", { opacity: 1 }, { opacity: 0.2, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, T.holdMic);
+        [0, 0.6, 1.2, 1.8].forEach((d, i) => {
+          tl.set(`.tm span:nth-child(${i + 1})`, { opacity: 1 }, T.holdMic + d);
+          if (i) tl.set(`.tm span:nth-child(${i})`, { opacity: 0 }, T.holdMic + d);
+        });
+        tl.to("#finger", { scale: 1, duration: 0.15 }, T.release);
+        tl.to("#send", { scale: 1, duration: 0.2 }, T.release);
+        tl.to("#rec", { opacity: 0, duration: 0.12 }, T.release);
+        tl.set(".tm span", { opacity: 0 }, T.release + 0.12);
+        scrollTo("#m14", T.release + 0.1);
+        popOut("#m14", T.release + 0.15);
+        tl.fromTo("#m14 .wave i", { scaleY: 0.2 }, { scaleY: 1, duration: 0.3, stagger: 0.012, ease: "power2.out" }, T.release + 0.2);
+        fingerTo({ x: 600, y: 1060 }, T.release + 0.2, 0.6);
+        tl.to("#finger", { opacity: 0, duration: 0.3 }, T.release + 0.6);
+        scrollTo("#m15", T.typ15 + 0.6);
+        typing("#d15", T.typ15, 0.75);
+        pop("#b15", T.typ15 + 0.75);
+
+        // ===== 3. Dashboard =====
+        tl.fromTo("#dash", { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "power3.inOut" }, T.dashIn);
+        tl.fromTo("#gcard", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, T.dashIn + 0.5);
+        tl.to("#g0", { opacity: 0, y: -20, duration: 0.2 }, T.dashIn + 0.6); tl.fromTo("#g1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, T.dashIn + 0.65);
+        tl.to("#l0", { opacity: 0, y: -20, duration: 0.2 }, T.dashIn + 0.6); tl.fromTo("#l1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, T.dashIn + 0.65);
+        tl.fromTo(["#a1", "#a2", "#a3", "#a4"], { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.32 }, T.dashIn + 1.0);
+        tl.to("#dash", { yPercent: 100, duration: 0.55, ease: "power3.inOut" }, T.dashOut);
+
+        // ===== Reminder, the day before =====
+        tl.to("#t1", { opacity: 0, duration: 0.1 }, T.dashOut); tl.to("#t2", { opacity: 1, duration: 0.1 }, T.dashOut);
+        tl.to("#note", { yPercent: 0, duration: 0.55, ease: "back.out(1.3)" }, T.notif);
+        tl.set("#finger", { x: 540, y: 520, scale: 1 }, T.notif + 0.3);
+        tl.to("#finger", { opacity: 1, duration: 0.25 }, T.notif + 0.4);
+        fingerTo(M["#note"], T.notif + 0.4, 0.5);
+        press("#note", T.tapNotif);
+        tl.to("#note", { yPercent: -160, duration: 0.4, ease: "power3.in" }, T.tapNotif + 0.25);
+        scrollTo("#m16", T.rem);
+        pop("#day2", T.rem); pop("#b16", T.rem + 0.1); pop("#k16", T.rem + 0.22);
+        fingerTo(inFeed("#there"), T.tapRem - 0.6, 0.55);
+        press("#there", T.tapRem);
+        scrollTo("#m17", T.tapRem + 0.25);
+        popOut("#m17", T.tapRem + 0.25);
+        tl.to("#finger", { opacity: 0, duration: 0.3 }, T.tapRem + 0.5);
+        scrollTo("#m18", T.typ18 + 0.45);
+        typing("#d18", T.typ18, 0.45);
+        pop("#b18", T.typ18 + 0.45);
+
+        // ===== 4. Door =====
+        tl.fromTo("#door", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.door);
+        tl.fromTo("#tview img", { y: 60, scale: 0.96 }, { y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, T.door);
+        tl.fromTo("#brk", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, T.door + 0.4);
+        tl.fromTo("#laser", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.08 }, T.door + 0.65);
+        tl.to("#laser", { y: 236, duration: 0.4, ease: "sine.inOut" }, T.door + 0.67);
+        tl.to("#laser", { y: 0, duration: 0.35, ease: "sine.inOut" }, T.door + 1.07);
+        tl.to("#laser", { opacity: 0, duration: 0.05 }, T.door + 1.4);
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.06 }, T.scan);
+        tl.to("#flash", { opacity: 0, duration: 0.3 }, T.scan + 0.08);
+        tl.fromTo("#dres", { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: "power4.out" }, T.scan);
+        tl.fromTo("#ok", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, T.scan + 0.3);
+        tl.fromTo("#chk", { strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, T.scan + 0.55);
+        tl.fromTo(["#h2", "#nm", "#wl", "#pr"], { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.08 }, T.scan + 0.5);
+
+        // ===== 5. End card =====
+        tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.5 }, T.end);
+        tl.fromTo("#elogo", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, T.end + 0.25);
+        tl.fromTo(["#eh", "#es", "#ego"], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.12 }, T.end + 0.55);
+        tl.fromTo("#edisc", { opacity: 0 }, { opacity: 1, duration: 0.6 }, T.end + 1.1);
+
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      });
     </script>
   </body>
 </html>
