@@ -3,27 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a3cc9">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>Music Business Network · 30th Edition · 28 Jan 2027</title>
 <meta name="description" content="Music Business Network, 30th Edition. Thursday 28 January 2027, Artistry JHB, Sandton. Free entry. RSVP on WhatsApp.">
 <meta property="og:title" content="Music Business Network · 30th Edition">
 <meta property="og:description" content="Thursday 28 January 2027 · Artistry, Sandton · Free entry. RSVP on WhatsApp.">
 <meta property="og:image" content="/assets/og.jpg">
-<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/photos/duo-speaker.jpg" as="image">
 <script>
-  // Motion is opt-in: the .mo class is only set when JS runs and the visitor allows motion.
-  // .fl is set once the display font is ready, so the hero never animates in a fallback font.
-  (function (d) {
-    var h = d.documentElement, done = function () { h.classList.add("fl"); };
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("mo");
-    if (d.fonts && d.fonts.load) Promise.race([d.fonts.load("900 1em Archivo"), new Promise(function (r) { setTimeout(r, 900); })]).then(done, done);
-    else done();
-  })(document);
+  // Motion is opt-in: .mo is only set when JS runs and the visitor allows motion.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");
 </script>
 <style>
-  @font-face { font-family: "Archivo"; src: url(/assets/fonts/archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -31,220 +25,154 @@
 
   /* ---------- Tokens ---------- */
   :root {
-    --ink: #070f24; --ink-2: #1b2338; --muted: #5f6577; --faint: #b6bccb; --hair: rgba(7,15,36,.12);
-    --lime: #c8db2d; --royal: #1a4ce6; --deep: #04217f;
-    --grey: #f1f3f8; --grey-2: #e4e8f1; --tint: #eef1f8;
-    --disp: "Archivo", "Arial Black", Impact, sans-serif;
-    --body: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --ease: cubic-bezier(.2,.8,.2,1);
-    --ripple: repeating-radial-gradient(circle at 78% 30%, rgba(255,255,255,0) 0 26px, rgba(255,255,255,.045) 27px 29px);
+    --ink: #0b1326; --ink-2: #2a3248; --muted: #646b7d; --faint: #b3b9c7; --hair: rgba(11,19,38,.1);
+    --lime: #c8db2d; --royal: #1a4ce6; --royal-2: #1440c4; --deep: #04217f;
+    --grey: #f2f4f8; --grey-2: #e5e9f1; --tint: #eef1f8;
+    --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.22,.8,.24,1);
     --blue: radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%);
-    --gap: 96px;
+    --gap: 88px;
   }
-  @media (min-width: 900px) { :root { --gap: 128px; } }
+  @media (min-width: 900px) { :root { --gap: 120px; } }
 
   /* ---------- Base ---------- */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
-  body { font-family: var(--body); color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { position: relative; font-family: var(--font); color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 760px; background: radial-gradient(90% 100% at 50% 0, rgba(26,76,230,.13), rgba(26,76,230,0) 70%); pointer-events: none; }
   a { color: inherit; text-decoration: none; }
   img, video { display: block; max-width: 100%; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--royal); outline-offset: 3px; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
-  .narrow { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  @media (min-width: 900px) { .wrap { padding: 0 40px; } .narrow { padding: 0 32px; } }
-  .blue { background: var(--ripple), var(--blue); color: #fff; }
-  .sh { font: 400 clamp(28px, 3.2vw, 40px)/1.12 var(--body); letter-spacing: -.018em; }
-  .disp { font-family: var(--disp); font-weight: 900; font-stretch: 76%; text-transform: uppercase; line-height: .86; letter-spacing: -.005em; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 900px) { .wrap { padding: 0 32px; } }
+  .blue { background: var(--blue); color: #fff; }
+  h1, h2 { font-weight: 600; letter-spacing: -.03em; }
+  .sh { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
 
-  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: #fff; font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: transform .15s ease; }
-  .pill:hover { transform: translateY(-2px); }
-  .pill:active { transform: translateY(1px); }
-  .pill.lg { height: 56px; padding: 0 30px; font-size: 13px; }
-  .pill.lime { background: var(--lime); color: var(--ink); }
-  .pill.royal { background: var(--royal); }
-  .pill.block { display: flex; width: 100%; }
-  .pill svg { width: 19px; height: 19px; fill: currentColor; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 14px; background: var(--ink); color: #fff; font: 600 16px/1 var(--font); white-space: nowrap; transition: background .2s ease, transform .2s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--royal); }
+  .btn.primary:hover { background: var(--royal-2); }
+  .btn.soft { background: var(--grey); color: var(--ink); }
+  .btn.soft:hover { background: var(--grey-2); }
+  .btn.block { display: flex; width: 100%; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn svg.i { fill: none; }
 
-  /* ---------- Motion ----------
-     [data-rv]     fades up once, when it scrolls into view.
-     [data-io]     only gets .in when it scrolls into view (the element's own styles say what that does).
-     [data-scroll] gets --e (0 to 1 while it enters the viewport) and --x (0 to 1 while it leaves at the top).
-     Every scroll-linked style falls back to its resting state, so no JS or reduced motion shows the finished page. */
-  .mo [data-rv] { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--dl, 0s); }
+  /* ---------- Motion: fades only, nothing is tied to the scroll position ----------
+     [data-rv] fades up once when it scrolls into view. [data-io] only gets .in (its own styles say what that does).
+     .up fades up once on load. Without JS or with reduced motion, everything is simply shown. */
+  .mo [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--dl, 0s); }
   .mo [data-rv].in { opacity: 1; transform: none; }
+  .mo .up { animation: up .8s var(--ease) both; animation-delay: var(--dl, 0s); }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } }
 
-  /* ---------- Hero ---------- */
-  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ripple), var(--blue); color: #fff; padding-bottom: 48px; }
-  .h-photo { position: absolute; z-index: -1; left: 34vw; top: calc(16px + 25vw); width: 84vw; height: auto; aspect-ratio: 715 / 742; object-fit: cover;
-    -webkit-mask-image: radial-gradient(60% 58% at 50% 52%, #000 40%, transparent 100%); mask-image: radial-gradient(60% 58% at 50% 52%, #000 40%, transparent 100%);
-    transform: translateY(calc(var(--x, 0) * 80px)); }
-  .nav { display: flex; align-items: center; height: 64px; }
-  .nav img { height: 26px; width: auto; }
-  .h-in { padding-top: 22px; }
-  .h-title { font-family: var(--disp); font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: 15.4vw; line-height: .84; letter-spacing: -.01em; }
-  .ln { display: block; overflow: hidden; padding-top: .04em; margin-top: -.04em; }
-  .ln > span { display: block; }
-  .h-ed { margin-top: 18px; color: var(--lime); }
-  .h-num { display: flex; align-items: flex-start; }
-  .h-num b { font: 900 34vw/.74 var(--disp); font-stretch: 68%; letter-spacing: -.04em; }
-  .h-num sup { font: 900 8.6vw/1 var(--disp); font-stretch: 72%; text-transform: uppercase; margin-left: .06em; color: #fff; }
-  .h-edtxt { display: block; margin-top: 8px; font: 800 5.4vw/1 var(--disp); text-transform: uppercase; letter-spacing: .16em; color: #fff; }
-  .h-when { margin-top: 28px; font-size: 16px; color: rgba(255,255,255,.9); }
-  .h-cta { margin-top: 16px; }
-  .h-cta .pill { width: 100%; }
+  /* ---------- Nav ---------- */
+  .nav { display: flex; align-items: center; height: 68px; }
+  .nav img { height: 28px; width: auto; }
 
-  .mo .ln > span { animation: rise .9s var(--ease) both; animation-delay: calc(.1s + var(--i) * .08s); }
-  @keyframes rise { from { transform: translateY(108%); } }
-  .mo .an { animation: fup .8s var(--ease) both; animation-delay: var(--dl, 0s); }
-  @keyframes fup { from { opacity: 0; transform: translateY(14px); } }
-  .mo .h-photo { animation: fade 1.4s ease both .2s; }
-  @keyframes fade { from { opacity: 0; } }
-  .mo:not(.fl) .hero * { animation-play-state: paused !important; }
+  /* ---------- Event (hero): cover photo, details, reserve card ---------- */
+  .ev { display: grid; gap: 26px; padding-top: 8px; }
+  .cover { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--deep); box-shadow: 0 24px 48px -28px rgba(4,33,127,.55); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 45%; }
+  .ev h1 { font-size: clamp(32px, 8.6vw, 52px); line-height: 1.04; }
+  .ev h1 span { display: block; color: var(--muted); }
+  .facts { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
+  .facts li > * { display: flex; align-items: center; gap: 14px; }
+  .facts strong { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .facts small { display: block; font-size: 15px; color: var(--muted); line-height: 1.3; }
+  .cal, .tile { width: 46px; height: 46px; flex: none; border-radius: 12px; border: 1px solid var(--hair); background: #fff; }
+  .cal { display: flex; flex-direction: column; overflow: hidden; text-align: center; }
+  .cal b { font-size: 10px; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--royal); }
+  .cal i { flex: 1; display: grid; place-items: center; font-style: normal; font-size: 18px; font-weight: 600; line-height: 1; }
+  .tile { display: grid; place-items: center; color: var(--royal); }
+  .facts a:hover strong { color: var(--royal); }
 
-  @media (min-width: 560px) {
-    .h-title { font-size: 12vw; }
-    .h-num b { font-size: 26vw; } .h-num sup { font-size: 6.6vw; } .h-edtxt { font-size: 4vw; }
-    .h-photo { left: auto; right: -4vw; top: 70px; width: 64vw; }
-    .h-cta .pill { width: auto; }
-  }
-  @media (min-width: 900px) {
-    .hero { min-height: min(86svh, 820px); padding-bottom: 72px; display: flex; flex-direction: column; }
-    .hero > .wrap { width: 100%; }
-    .h-photo { right: 0; top: 0; width: 56%; height: 100%; aspect-ratio: auto; object-position: 50% 42%;
-      -webkit-mask-image: radial-gradient(58% 62% at 52% 52%, #000 40%, transparent 100%); mask-image: radial-gradient(58% 62% at 52% 52%, #000 40%, transparent 100%); }
-    .nav { height: 88px; }
-    .nav img { height: 32px; }
-    .h-in { flex: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; column-gap: 40px; padding-top: 3vh; }
-    .h-title { grid-column: 1; align-self: center; font-size: clamp(76px, 8vw, 128px); }
-    .h-ed { grid-column: 2; grid-row: 1 / 3; align-self: end; margin: 0; }
-    .h-num b { font-size: clamp(150px, 14vw, 230px); }
-    .h-num sup { font-size: clamp(40px, 3.6vw, 60px); }
-    .h-edtxt { font-size: clamp(22px, 1.9vw, 30px); }
-    .h-foot { grid-column: 1; }
-  }
-
-  /* ---------- Ticket ---------- */
-  .event { background: var(--tint); padding: 56px 0 var(--gap); }
-  .tkt { max-width: 520px; margin: 0 auto; filter: drop-shadow(0 30px 36px rgba(4,33,127,.18)) drop-shadow(0 2px 3px rgba(7,15,36,.08));
-    transform: perspective(1400px) translateY(calc((1 - var(--e, 1)) * 40px)) rotateX(calc((1 - var(--e, 1)) * 14deg)); transform-origin: 50% 100%; }
-  .t-top { --pad: 22px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 26px var(--pad) 0; border-radius: 26px 26px 0 0; background: var(--ripple), var(--blue); color: #fff;
-    -webkit-mask: radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
-    mask: radial-gradient(circle 15px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat; }
-  .t-wm { position: absolute; right: -6px; top: 14px; font: 900 clamp(130px, 40vw, 190px)/.78 var(--disp); font-stretch: 66%; letter-spacing: -.05em; color: var(--lime); pointer-events: none; }
-  .t-title { position: relative; max-width: 60%; font-size: clamp(31px, 9vw, 40px); }
-  .t-ed { position: relative; margin-top: 12px; font-size: 15px; color: rgba(255,255,255,.85); }
-  .t-facts { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; list-style: none; margin: 30px calc(var(--pad) * -1) 0; padding: 16px var(--pad) 20px; border-top: 1px solid rgba(255,255,255,.22); font: 800 21px/1 var(--disp); font-stretch: 86%; text-transform: uppercase; }
-  .t-facts .l { color: var(--lime); }
-  .t-bot { position: relative; padding: 24px 22px 14px; border-radius: 0 0 26px 26px; background: #fff;
-    -webkit-mask: radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
-    mask: radial-gradient(circle 15px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat; }
-  .t-bot::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; border-top: 2px dashed #c9d0e2; }
-  .seats { font-weight: 600; font-size: 16px; }
-  .seatmap { display: block; width: 100%; height: auto; margin-top: 12px; }
+  .reg { margin-top: 26px; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -26px rgba(11,19,38,.35); }
+  .seats { font-size: 15px; color: var(--muted); }
+  .seats b { color: var(--ink); font-weight: 600; }
+  .seatmap { display: block; width: 100%; max-width: 380px; height: auto; margin: 12px auto 16px; }
   .seatmap .stg { fill: none; stroke: var(--grey-2); stroke-width: 8; stroke-linecap: round; }
-  .st { fill: #fff; stroke: #c3cadd; stroke-width: 1.2; }
+  .st { fill: #fff; stroke: #c6cddd; stroke-width: 1.2; transition: fill .6s ease, stroke .6s ease; }
   .st.tk { fill: var(--royal); stroke: var(--royal); }
-  .mo .seatmap .st { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .5s var(--ease) var(--d), fill .4s ease calc(var(--d) + .2s), stroke .4s ease calc(var(--d) + .2s); }
-  .mo .seatmap.in .st { transform: none; }
-  .t-bot .pill { margin-top: 20px; }
-  .t-bot .pill svg { color: var(--lime); }
-  .links { list-style: none; margin-top: 8px; }
-  .links li + li { border-top: 1px solid var(--hair); }
-  .links li > * { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 0; font-weight: 500; font-size: 15px; text-align: left; }
-  .links .tile { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--grey); color: var(--royal); }
-  .links .go { margin-left: auto; width: 18px; height: 18px; color: var(--muted); transition: transform .2s ease; }
-  .links li > :hover .go { transform: translateX(3px); color: var(--ink); }
+  .reg .btn + .btn { margin-top: 8px; }
+
   @media (min-width: 900px) {
-    .tkt { max-width: 940px; display: grid; grid-template-columns: 1fr 1.06fr; }
-    .t-top { --pad: 32px; padding-top: 32px; border-radius: 26px 0 0 26px;
-      -webkit-mask: radial-gradient(circle 15px at 100% 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
-      mask: radial-gradient(circle 15px at 100% 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at 100% 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
-    .t-wm { top: auto; bottom: 74px; font-size: 230px; }
-    .t-title { font-size: 46px; }
-    .t-facts { margin-top: auto; padding-bottom: 28px; font-size: 24px; }
-    .t-bot { padding: 30px 32px 18px; border-radius: 0 26px 26px 0;
-      -webkit-mask: radial-gradient(circle 15px at 0 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at 0 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
-      mask: radial-gradient(circle 15px at 0 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 15px at 0 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
-    .t-bot::before { left: -1px; right: auto; top: 24px; bottom: 24px; border-top: 0; border-left: 2px dashed #c9d0e2; }
+    .nav { height: 84px; }
+    .ev { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 16px; }
+    .cover { aspect-ratio: 1; }
+    .facts { margin-top: 28px; }
+    .reg { margin-top: 30px; padding: 22px; }
   }
 
-  /* ---------- About: the words light up as it scrolls through ---------- */
+  /* ---------- About ---------- */
   .about { padding-top: var(--gap); }
-  .about p { max-width: 24em; font: 500 clamp(23px, 3.3vw, 38px)/1.28 var(--body); letter-spacing: -.02em; }
-  .about .w { opacity: clamp(.16, calc((var(--e, 1) - .1) / .7 * var(--n) - var(--i)), 1); }
+  .about p { max-width: 30em; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.42; letter-spacing: -.015em; color: var(--ink-2); }
 
   /* ---------- Split sections (video, line-up) ---------- */
-  .split { display: grid; gap: 32px; align-items: center; padding-top: var(--gap); }
-  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 88px; } .split.rev > :first-child { order: 2; } }
-  .stage { position: relative; overflow: hidden; border-radius: 6px; display: flex; justify-content: center; align-items: center; padding: 40px 0; min-height: 500px; }
+  .split { display: grid; gap: 28px; align-items: center; padding-top: var(--gap); }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } .split.rev > :first-child { order: 2; } }
+  .stage { position: relative; overflow: hidden; border-radius: 20px; display: flex; justify-content: center; align-items: center; padding: 36px 0; min-height: 480px; }
   .stage.soft { background: var(--tint); }
-  .stage.soft::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 60%, rgba(26,76,230,0) 0 26px, rgba(26,76,230,.05) 27px 29px); }
 
-  /* Phone with the RSVP video */
-  .phone { position: relative; z-index: 1; width: 262px; height: 564px; flex: none; border-radius: 46px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 44px 70px -30px rgba(2,10,40,.7);
-    transform: translateY(calc((1 - var(--e, 1)) * 60px)); }
-  .phone::before { content: ""; position: absolute; top: 19px; left: 50%; width: 80px; height: 24px; margin-left: -40px; border-radius: 99px; background: #000; z-index: 3; }
-  .screen { height: 100%; border-radius: 37px; overflow: hidden; background: #efe7de; }
+  .phone { position: relative; z-index: 1; width: 250px; height: 538px; flex: none; border-radius: 44px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 40px 60px -30px rgba(2,10,40,.7); }
+  .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 76px; height: 22px; margin-left: -38px; border-radius: 99px; background: #000; z-index: 3; }
+  .screen { height: 100%; border-radius: 36px; overflow: hidden; background: #efe7de; }
   .screen video { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 900px) { .phone { width: 290px; height: 624px; border-radius: 50px; padding: 10px; } .phone::before { top: 21px; width: 88px; height: 26px; margin-left: -44px; } .screen { border-radius: 40px; } }
-  .steps { list-style: none; margin-top: 22px; display: grid; gap: 2px; }
-  .steps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 9px 0 11px; position: relative; text-align: left; font: 400 clamp(19px, 2vw, 24px)/1.25 var(--body); letter-spacing: -.01em; color: var(--faint); transition: color .3s ease; }
-  .steps button svg { width: 22px; height: 22px; stroke-width: 1.4; }
+  @media (min-width: 900px) { .phone { width: 280px; height: 602px; border-radius: 48px; padding: 10px; } .phone::before { top: 20px; width: 84px; height: 24px; margin-left: -42px; } .screen { border-radius: 39px; } }
+  .steps { list-style: none; margin-top: 18px; display: grid; gap: 2px; }
+  .steps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 0 12px; position: relative; text-align: left; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; color: var(--faint); transition: color .3s ease; }
+  .steps button svg { width: 22px; height: 22px; stroke-width: 1.5; }
   .steps button::after { content: ""; position: absolute; left: 36px; right: 0; bottom: 0; height: 2px; border-radius: 2px; opacity: 0; transition: opacity .3s ease;
     background: linear-gradient(var(--royal), var(--royal)) left / calc(var(--sp, 0) * 100%) 100% no-repeat, var(--grey-2); }
   .steps .on button { color: var(--ink); }
   .steps .on button::after { opacity: 1; }
 
-  /* Line-up: the photos deal into a fan as the stage scrolls in */
   .fan { position: absolute; inset: 0; }
-  .fan img { --c: clamp(0, calc(var(--e, 1) * 1.8 - var(--i) * .15), 1); position: absolute; left: 50%; top: 18%; width: 42%; max-width: 220px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 5px solid #fff; box-shadow: 0 22px 36px -18px rgba(7,15,36,.5);
-    transform: translateX(-50%) translateY(calc((1 - var(--c)) * 90%)) rotate(calc(var(--r) * var(--c) + (1 - var(--c)) * 14deg)) translateX(calc(var(--x) * var(--c)));
-    opacity: calc(.2 + var(--c) * .8); }
-  .split .pill { margin-top: 26px; }
+  .fan img { position: absolute; left: 50%; top: 20%; width: 40%; max-width: 210px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 5px solid #fff; box-shadow: 0 20px 32px -18px rgba(11,19,38,.45);
+    transform: translateX(-50%) translateX(var(--x)) rotate(var(--r)); }
+  .split .btn { margin-top: 22px; }
 
-  /* ---------- Past editions marquee ---------- */
+  /* ---------- Past editions: a slow CSS loop, paused on hover ---------- */
   .past { padding-top: var(--gap); }
-  .past h2 { margin-bottom: 28px; }
-  .mq { overflow: hidden; padding: 12px 0; }
-  .mq .trk { display: flex; gap: 16px; width: max-content; padding-right: 16px; will-change: transform; }
-  .mq figure { flex: none; width: 190px; padding: 5px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(7,15,36,.06), 0 16px 30px -20px rgba(7,15,36,.4); }
-  .mq img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+  .past h2 { margin-bottom: 24px; }
+  .mq { overflow: hidden; padding: 8px 0; }
+  .mq .trk { display: flex; gap: 14px; width: max-content; padding-right: 14px; }
+  .mo .mq .trk { animation: mq 70s linear infinite; }
+  .mq:hover .trk { animation-play-state: paused; }
+  @keyframes mq { to { transform: translate3d(-50%, 0, 0); } }
+  .mq img { width: 200px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
   html:not(.mo) .mq { overflow-x: auto; }
-  @media (min-width: 900px) { .mq figure { width: 240px; } }
+  @media (min-width: 900px) { .mq img { width: 240px; } }
 
   /* ---------- Partners ---------- */
   .partners { padding-top: var(--gap); }
-  .logos { margin-top: 28px; border-radius: 6px; padding: 44px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 40px; }
+  .logos { margin-top: 24px; border-radius: 20px; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px 40px; }
   .logos img { width: auto; height: var(--h); }
-  .mo .logos img { opacity: 0; transform: translateY(12px); transition: .7s var(--ease); transition-delay: calc(var(--k) * .08s); }
-  .mo .logos.in img { opacity: 1; transform: none; }
-  @media (min-width: 900px) { .logos { padding: 56px 40px; gap: 40px 64px; } }
+  @media (min-width: 900px) { .logos { padding: 52px 40px; gap: 40px 60px; } }
 
   /* ---------- Venue ---------- */
-  .venue { display: grid; gap: 30px; padding-top: var(--gap); align-items: start; }
+  .venue { display: grid; gap: 28px; padding-top: var(--gap); align-items: start; }
   @media (min-width: 900px) { .venue { grid-template-columns: 1fr 1fr; gap: 56px; } }
-  .vname { font-size: clamp(48px, 6vw, 72px); }
-  .addr { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 17px; color: var(--ink-2); }
+  .addr { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 17px; color: var(--ink-2); }
   .copy { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--grey); position: relative; }
   .copy svg { width: 17px; height: 17px; }
   .copy[data-done]::after { content: "Copied"; position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font-size: 11px; font-weight: 600; background: var(--ink); color: #fff; padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
-  .venue .pill { margin-top: 22px; }
-  .vinfo { list-style: none; margin-top: 28px; border-top: 1px solid var(--hair); }
+  .venue .btn { margin-top: 20px; }
+  .vinfo { list-style: none; margin-top: 26px; border-top: 1px solid var(--hair); }
   .vinfo li { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--hair); font-size: 16px; }
   .vinfo li span { margin-left: auto; color: var(--muted); }
-  .map { position: relative; border-radius: 6px; aspect-ratio: 1; overflow: hidden; background: #e8ecf6; }
+  .map { position: relative; border-radius: 20px; aspect-ratio: 1; overflow: hidden; background: #e8ecf6; }
   .map svg { width: 100%; height: 100%; display: block; }
   .pin { position: absolute; left: 52%; top: 46%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
-  .pin span { background: var(--ink); color: #fff; font: 600 13px/1 var(--body); padding: 10px 14px; border-radius: 99px; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(7,15,36,.5); }
+  .pin span { background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; padding: 10px 14px; border-radius: 99px; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(11,19,38,.5); }
   .pin i { width: 18px; height: 18px; border-radius: 50%; background: var(--lime); border: 4px solid var(--ink); margin-top: 8px; }
-  .mo .pin { opacity: 0; }
-  .mo .map.in .pin { animation: drop .8s cubic-bezier(.3,1.4,.5,1) .2s both; }
-  @keyframes drop { from { opacity: 0; transform: translate(-50%, -180%); } to { opacity: 1; transform: translate(-50%, -100%); } }
+  .mo .pin { opacity: 0; transform: translate(-50%, -130%); transition: opacity .6s ease .2s, transform .8s var(--ease) .2s; }
+  .mo .map.in .pin { opacity: 1; transform: translate(-50%, -100%); }
 
   /* ---------- FAQ ---------- */
   .faq { padding-top: var(--gap); }
@@ -252,32 +180,32 @@
   @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 56px; } }
   details { border-bottom: 1px solid var(--hair); }
   details:first-child { border-top: 1px solid var(--hair); }
-  summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 18px; font-weight: 500; cursor: pointer; }
+  summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0; font-size: 17px; font-weight: 500; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
-  summary svg { width: 22px; height: 22px; transition: transform .25s ease; }
+  summary svg { width: 22px; height: 22px; color: var(--muted); transition: transform .25s ease; }
   details[open] summary svg { transform: rotate(180deg); }
-  details p { padding: 0 36px 22px 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  details p { padding: 0 36px 20px 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 
   /* ---------- Closing ---------- */
   .end { padding: var(--gap) 20px; text-align: center; }
-  .end h2 { font-size: clamp(48px, 13vw, 120px); }
-  .end .pill { margin-top: 30px; }
+  .end h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; }
+  .end .btn { margin-top: 24px; }
 
   /* ---------- Footer ---------- */
-  footer { background: var(--ink); color: #fff; padding: 56px 0 calc(36px + env(safe-area-inset-bottom)); }
+  footer { background: var(--ink); color: #fff; padding: 52px 0 calc(34px + env(safe-area-inset-bottom)); }
   .f-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px; }
-  .f-top img { height: 40px; width: auto; }
+  .f-top img { height: 36px; width: auto; }
   .f-links { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 26px; }
   .f-links a, .f-links button { font-size: 15px; color: #e6e9f2; }
   .f-links a:hover, .f-links button:hover { color: var(--lime); }
-  .f-bot { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); max-width: 680px; font-size: 13px; line-height: 1.6; color: #8189a2; }
+  .f-bot { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); max-width: 680px; font-size: 13px; line-height: 1.6; color: #8189a2; }
   @media (max-width: 899px) { footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
 
   /* ---------- Mobile reserve bar ---------- */
-  .dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 18px; background: rgba(10,60,201,.95); color: #fff; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 36px -12px rgba(4,33,127,.6); transform: translateY(140%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
-  .dock.on { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+  .dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 18px; background: rgba(255,255,255,.92); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--hair), 0 16px 36px -14px rgba(11,19,38,.35); transform: translateY(140%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; }
+  .dock.on { transform: none; visibility: visible; transition: transform .4s var(--ease); }
   .dock b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dock .pill { height: 42px; }
+  .dock .btn { height: 44px; padding: 0 18px; font-size: 15px; }
   @media (min-width: 900px) { .dock { display: none; } }
 </style>
 </head>
@@ -291,7 +219,6 @@
   <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19.5l1.5-4.6A7.5 7.5 0 1 1 20 11.5z"/></symbol>
   <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   <symbol id="door" viewBox="0 0 24 24"><path d="M5 20.5h14M7 20.5V4.5h10v16M13.5 12.5h.01"/></symbol>
@@ -299,50 +226,34 @@
   <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
 </svg>
 
-<section class="hero" data-scroll>
-  <img class="h-photo" src="/assets/photos/duo-speaker.jpg" alt="" width="715" height="742">
-  <header class="nav wrap an">
-    <a href="/"><img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138"></a>
-  </header>
-  <div class="h-in wrap">
-    <h1 class="h-title"><span class="ln"><span style="--i:0">Music</span></span><span class="ln"><span style="--i:1">Business</span></span><span class="ln"><span style="--i:2">Network</span></span></h1>
-    <p class="h-ed an" style="--dl:.4s"><span class="h-num" aria-hidden="true"><b>30</b><sup>th</sup></span><span class="h-edtxt"><span class="vh">30th </span>Edition</span></p>
-    <div class="h-foot an" style="--dl:.6s">
-      <p class="h-when">Thu 28 Jan 2027 · Artistry, Sandton</p>
-      <div class="h-cta"><a class="pill lime lg" href="https://wa.me/15551886548?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a></div>
-    </div>
-  </div>
-</section>
+<header class="nav wrap">
+  <a href="/"><img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138"></a>
+</header>
 
 <main>
-  <section class="event" id="event" aria-label="Event">
-    <div class="narrow">
-      <article class="tkt" data-scroll>
-        <div class="t-top">
-          <span class="t-wm" aria-hidden="true">30</span>
-          <h2 class="t-title disp">Music Business Network</h2>
-          <p class="t-ed">30th Edition</p>
-          <ul class="t-facts"><li>Thu 28 Jan</li><li>18:00</li><li class="l">Free</li></ul>
-        </div>
-        <div class="t-bot" id="rsvp">
-          <p class="seats" id="seats">250 seats</p>
-          <svg class="seatmap" id="seatmap" viewBox="20 6 300 174" role="img" aria-label="Seating plan"></svg>
-          <a class="pill lg block" href="https://wa.me/15551886548?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
-          <ul class="links">
-            <li><a href="https://www.google.com/maps/search/?api=1&query=Artistry+JHB+Sandton" target="_blank" rel="noopener"><span class="tile"><svg class="i"><use href="#pin"/></svg></span>Artistry JHB, Sandton<svg class="i go"><use href="#arrow"/></svg></a></li>
-            <li><button type="button" data-ics><span class="tile"><svg class="i"><use href="#cal"/></svg></span>Add to calendar<svg class="i go"><use href="#arrow"/></svg></button></li>
-          </ul>
-        </div>
-      </article>
+  <section class="ev wrap" id="event">
+    <div class="cover up"><img src="/assets/photos/duo-speaker.jpg" alt="A speaker at a past Music Business Network" width="715" height="742"></div>
+    <div>
+      <h1 class="up" style="--dl:.08s">Music Business Network <span>30th Edition</span></h1>
+      <ul class="facts up" style="--dl:.16s">
+        <li><div><span class="cal" aria-hidden="true"><b>Jan</b><i>28</i></span><span><strong>Thursday 28 January</strong><small>From 18:00</small></span></div></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Artistry+JHB+Sandton" target="_blank" rel="noopener"><span class="tile"><svg class="i"><use href="#pin"/></svg></span><span><strong>Artistry JHB</strong><small>Sandown, Sandton</small></span></a></li>
+      </ul>
+      <div class="reg up" id="rsvp" style="--dl:.24s">
+        <p class="seats" id="seats"><b>Free</b> · 250 seats</p>
+        <svg class="seatmap" id="seatmap" viewBox="20 6 300 174" role="img" aria-label="Seating plan"></svg>
+        <a class="btn primary block" id="cta" href="https://wa.me/15551886548?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
+        <button class="btn soft block" type="button" data-ics><svg class="i"><use href="#cal"/></svg>Add to calendar</button>
+      </div>
     </div>
   </section>
 
-  <section class="about narrow" id="about" aria-label="About">
-    <p id="statement" data-scroll>Music Business Network is the monthly session of the Music Business Academy, the Johannesburg industry initiative founded by Gift Mdlalose. It brings accomplished practitioners into the room with artists, managers, students and emerging professionals for an evening of practical, direct conversation.</p>
+  <section class="about wrap" aria-label="About">
+    <p data-rv>Music Business Network is the monthly session of the Music Business Academy, the Johannesburg industry initiative founded by Gift Mdlalose. It brings accomplished practitioners into the room with artists, managers, students and emerging professionals for an evening of practical, direct conversation.</p>
   </section>
 
-  <section class="split narrow" id="how">
-    <div class="stage blue" data-scroll>
+  <section class="split wrap" id="how">
+    <div class="stage blue" data-rv>
       <div class="phone">
         <div class="screen">
           <video id="vid" src="/assets/video/rsvp-flow.mp4" poster="/assets/video/rsvp-flow.jpg" muted playsinline loop preload="metadata" aria-label="The WhatsApp RSVP flow, from reserving a seat to checking in at the door"></video>
@@ -360,57 +271,57 @@
     </div>
   </section>
 
-  <section class="split rev narrow">
-    <div class="stage soft" data-scroll aria-hidden="true">
+  <section class="split rev wrap">
+    <div class="stage soft" data-rv aria-hidden="true">
       <div class="fan">
-        <img src="/assets/photos/panel-6.jpg" alt="" style="--r:-14deg;--x:-58%;--i:0">
-        <img src="/assets/photos/panel-7.jpg" alt="" style="--r:13deg;--x:56%;--i:1">
-        <img src="/assets/photos/panel-3.jpg" alt="" style="--r:-6deg;--x:-26%;--i:2">
-        <img src="/assets/photos/panel-2.jpg" alt="" style="--r:6deg;--x:26%;--i:3">
-        <img src="/assets/photos/panel-4.jpg" alt="" style="--r:0deg;--x:0%;--i:4">
+        <img src="/assets/photos/panel-6.jpg" alt="" loading="lazy" decoding="async" style="--r:-12deg;--x:-56%">
+        <img src="/assets/photos/panel-7.jpg" alt="" loading="lazy" decoding="async" style="--r:12deg;--x:56%">
+        <img src="/assets/photos/panel-3.jpg" alt="" loading="lazy" decoding="async" style="--r:-5deg;--x:-26%">
+        <img src="/assets/photos/panel-2.jpg" alt="" loading="lazy" decoding="async" style="--r:5deg;--x:26%">
+        <img src="/assets/photos/panel-4.jpg" alt="" loading="lazy" decoding="async" style="--r:0deg;--x:0%">
       </div>
     </div>
     <div data-rv>
       <h2 class="sh">Line-up coming soon</h2>
-      <a class="pill" href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Follow on Instagram</a>
+      <a class="btn" href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Follow on Instagram</a>
     </div>
   </section>
 
   <section class="past">
-    <h2 class="sh narrow" data-rv>Past editions</h2>
-    <div class="mq"><div class="trk" data-marquee=".5">
-      <figure><img src="/assets/photos/room-1.jpg" alt="Guest at a past edition"></figure>
-      <figure><img src="/assets/photos/panel-1.jpg" alt="Panel at a past edition"></figure>
-      <figure><img src="/assets/photos/room-4.jpg" alt="Guests in the audience"></figure>
-      <figure><img src="/assets/photos/panel-5.jpg" alt="Guest at a past edition"></figure>
-      <figure><img src="/assets/photos/room-3.jpg" alt="Guests networking"></figure>
-      <figure><img src="/assets/photos/panel-6.jpg" alt="Speaker at a past edition"></figure>
-      <figure><img src="/assets/photos/room-5.jpg" alt="Guest at a past edition"></figure>
-      <figure><img src="/assets/photos/panel-3.jpg" alt="Panel at a past edition"></figure>
-      <figure><img src="/assets/photos/room-2.jpg" alt="Guest at a past edition"></figure>
-      <figure><img src="/assets/photos/panel-7.jpg" alt="Speaker at a past edition"></figure>
-      <figure><img src="/assets/photos/room-6.jpg" alt="Guests in the audience"></figure>
-      <figure><img src="/assets/photos/panel-2.jpg" alt="Panel at a past edition"></figure>
+    <h2 class="sh wrap" data-rv>Past editions</h2>
+    <div class="mq"><div class="trk" id="trk">
+      <img src="/assets/photos/room-1.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-1.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/room-4.jpg" alt="Guests in the audience" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-5.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/room-3.jpg" alt="Guests networking" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-6.jpg" alt="Speaker at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/room-5.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-3.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/room-2.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-7.jpg" alt="Speaker at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/room-6.jpg" alt="Guests in the audience" loading="lazy" decoding="async">
+      <img src="/assets/photos/panel-2.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
     </div></div>
   </section>
 
-  <section class="partners narrow">
+  <section class="partners wrap">
     <h2 class="sh" data-rv>Partners</h2>
-    <div class="logos blue" data-io>
-      <img style="--k:0;--h:40px" src="/assets/logos/w-samro.png" alt="SAMRO">
-      <img style="--k:1;--h:22px" src="/assets/logos/w-national-university.png" alt="National University">
-      <img style="--k:2;--h:16px" src="/assets/logos/w-artistry.png" alt="Artistry">
-      <img style="--k:3;--h:36px" src="/assets/logos/w-fnb.png" alt="FNB">
-      <img style="--k:4;--h:36px" src="/assets/logos/w-joburg.png" alt="City of Joburg">
-      <img style="--k:5;--h:36px" src="/assets/logos/w-arts-alive.png" alt="Arts Alive Joburg">
+    <div class="logos blue" data-rv>
+      <img style="--h:40px" src="/assets/logos/w-samro.png" alt="SAMRO" loading="lazy">
+      <img style="--h:22px" src="/assets/logos/w-national-university.png" alt="National University" loading="lazy">
+      <img style="--h:16px" src="/assets/logos/w-artistry.png" alt="Artistry" loading="lazy">
+      <img style="--h:36px" src="/assets/logos/w-fnb.png" alt="FNB" loading="lazy">
+      <img style="--h:36px" src="/assets/logos/w-joburg.png" alt="City of Joburg" loading="lazy">
+      <img style="--h:36px" src="/assets/logos/w-arts-alive.png" alt="Arts Alive Joburg" loading="lazy">
     </div>
   </section>
 
-  <section class="venue narrow" id="venue">
+  <section class="venue wrap" id="venue">
     <div data-rv>
-      <h2 class="vname disp">Artistry JHB</h2>
+      <h2 class="sh">Artistry JHB</h2>
       <p class="addr">Fredman Drive, Sandown, Sandton <button class="copy" id="copy" type="button" aria-label="Copy address"><svg class="i"><use href="#copy"/></svg></button></p>
-      <a class="pill" href="https://www.google.com/maps/dir/?api=1&destination=Artistry+JHB+Sandton" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Artistry+JHB+Sandton" target="_blank" rel="noopener">Get directions</a>
       <ul class="vinfo">
         <li><svg class="i"><use href="#door"/></svg>Doors open<span>18:00</span></li>
         <li><svg class="i"><use href="#mic"/></svg>Programme starts<span>19:00</span></li>
@@ -432,10 +343,10 @@
     </div>
   </section>
 
-  <section class="faq narrow" id="faq">
+  <section class="faq wrap" id="faq">
     <div class="faq-grid">
       <h2 class="sh" data-rv>FAQ</h2>
-      <div data-rv style="--dl:.1s">
+      <div data-rv style="--dl:.08s">
         <details open><summary>Is it really free?<svg class="i"><use href="#chev"/></svg></summary><p>Yes. Entry is free, but seats are limited, so an RSVP is required.</p></details>
         <details><summary>Do I need to download anything?<svg class="i"><use href="#chev"/></svg></summary><p>No. You RSVP in WhatsApp, which you already have. There is no form to fill in and no app to install.</p></details>
         <details><summary>How do I get my ticket?<svg class="i"><use href="#chev"/></svg></summary><p>As soon as you confirm, your ticket arrives in the WhatsApp chat, with a copy by email if you share your address. Show the QR code at the door.</p></details>
@@ -447,15 +358,15 @@
   </section>
 
   <section class="end" data-rv>
-    <h2 class="disp">Thu 28 Jan<br>Artistry JHB</h2>
-    <a class="pill royal lg" href="https://wa.me/15551886548?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
+    <h2>Thursday 28 January</h2>
+    <a class="btn primary" id="cta2" href="https://wa.me/15551886548?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138">
+      <img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138" loading="lazy">
       <ul class="f-links">
         <li><a href="https://wa.me/15551886548?text=RSVP%20MBN30">Reserve a seat</a></li>
         <li><button type="button" data-ics>Add to calendar</button></li>
@@ -471,8 +382,8 @@
 </footer>
 
 <div class="dock" id="dock">
-  <b>Thu 28 Jan · Artistry</b>
-  <a class="pill lime" href="https://wa.me/15551886548?text=RSVP%20MBN30">Reserve</a>
+  <b>Thu 28 Jan · Free</b>
+  <a class="btn primary" href="https://wa.me/15551886548?text=RSVP%20MBN30">Reserve</a>
 </div>
 
 <script>
@@ -480,10 +391,15 @@
   const motion = document.documentElement.classList.contains("mo");
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 
-  /* Mobile reserve bar: shows once the ticket has scrolled past */
-  const dock = $("#dock"), rsvp = $("#rsvp");
-  const toggleDock = () => dock.classList.toggle("on", rsvp.getBoundingClientRect().bottom < 0);
-  addEventListener("scroll", toggleDock, { passive: true }); toggleDock();
+  /* Mobile reserve bar: shows once the visitor has scrolled a little and neither reserve button is on screen */
+  (() => {
+    const dock = $("#dock"), seen = new Set();
+    let scrolled = false;
+    const update = () => dock.classList.toggle("on", scrolled && seen.size === 0);
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); update(); });
+    io.observe($("#cta")); io.observe($("#cta2"));
+    addEventListener("scroll", () => { const s = scrollY > 160; if (s !== scrolled) { scrolled = s; update(); } }, { passive: true });
+  })();
 
   /* Seat map: 10 curved rows of 25 seats in three blocks. Seats fill front and centre first. */
   const NS = "http://www.w3.org/2000/svg", map = $("#seatmap"), seats = [];
@@ -502,7 +418,6 @@
         c.setAttribute("cx", (CX + R * Math.sin(a)).toFixed(2));
         c.setAttribute("cy", (CY + R * Math.cos(a)).toFixed(2));
         c.setAttribute("r", 4.1); c.setAttribute("class", "st");
-        c.style.setProperty("--d", (r * .07 + Math.abs(k - 12) * .012).toFixed(3) + "s");
         map.append(c); seats.push({ c, score: r + Math.abs(k - 12) * .2 + rnd() * 4 });
       }
     }
@@ -512,7 +427,7 @@
   /* Live seat count */
   fetch("/api/going").then(r => r.json()).then(d => {
     if (d.going == null) return;
-    $("#seats").textContent = d.left + " of " + d.capacity + " seats left";
+    $("#seats").innerHTML = `<b>Free</b> · ${d.left} of ${d.capacity} seats left`;
     seats.forEach((s, i) => s.c.classList.toggle("tk", i < d.going));
   }).catch(() => {});
 
@@ -536,13 +451,6 @@
       b.dataset.done = ""; setTimeout(() => delete b.dataset.done, 1600);
     });
   });
-
-  /* About: wrap each word so CSS can light them up in order */
-  (() => {
-    const el = $("#statement"), words = el.textContent.trim().split(/\s+/);
-    el.style.setProperty("--n", words.length);
-    el.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
-  })();
 
   /* Video steps follow playback; tapping a step jumps to it.
      SEG must match the scene times in mbn-live/video/rsvp-flow/index.html. */
@@ -570,49 +478,14 @@
     }, { threshold: [0, .15] }).observe(vid);
   })();
 
-  /* Duplicate marquee content so the loop is seamless */
-  $$("[data-marquee]").forEach(t => t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')));
+  /* Past editions: repeat the photos once so the CSS loop is seamless */
+  if (motion) { const t = $("#trk"); t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')); }
 
-  /* Add .in to [data-rv], [data-io] and the seat map as they scroll into view */
+  /* Fade sections in as they scroll into view */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .2, rootMargin: "0px 0px -6% 0px" });
-  $$("[data-rv], [data-io], #seatmap").forEach(el => motion ? io.observe(el) : el.classList.add("in"));
-
-  /* Scroll-linked motion: --e and --x on [data-scroll], and the marquee, which drifts
-     and runs faster (and backwards) with scroll speed and direction. */
-  if (motion) {
-    const els = $$("[data-scroll]"), last = new WeakMap();
-    const tracks = $$("[data-marquee]").map(el => ({ el, speed: +el.dataset.marquee, x: 0, w: 0 }));
-    let vh = innerHeight, lastY = scrollY, vel = 0, dir = 1, dirty = true;
-    const measure = () => { vh = innerHeight; tracks.forEach(t => t.w = t.el.scrollWidth / 2); dirty = true; };
-    measure();
-    addEventListener("load", measure); addEventListener("resize", measure);
-    addEventListener("scroll", () => dirty = true, { passive: true });
-    const set = (el, prop, v) => { const m = last.get(el) || {}; if (m[prop] !== v) { m[prop] = v; last.set(el, m); el.style.setProperty(prop, v); } };
-    (function tick() {
-      const y = scrollY, d = y - lastY; lastY = y;
-      vel += (d - vel) * .12;
-      if (Math.abs(d) > .5) dir = d > 0 ? 1 : -1;
-      if (dirty) {
-        dirty = false;
-        const rects = els.map(el => el.getBoundingClientRect());
-        els.forEach((el, i) => {
-          const r = rects[i];
-          set(el, "--e", clamp01((vh - r.top) / (vh * .8)).toFixed(4));
-          set(el, "--x", clamp01(-r.top / r.height).toFixed(4));
-        });
-      }
-      const boost = 1 + Math.min(Math.abs(vel) * .08, 4);
-      tracks.forEach(t => {
-        if (!t.w) return;
-        t.x -= t.speed * boost * dir;
-        if (t.x <= -t.w) t.x += t.w; else if (t.x > 0) t.x -= t.w;
-        t.el.style.transform = `translate3d(${t.x.toFixed(2)}px,0,0)`;
-      });
-      requestAnimationFrame(tick);
-    })();
-  }
+  }), { threshold: .15, rootMargin: "0px 0px -5% 0px" });
+  $$("[data-rv], [data-io]").forEach(el => motion ? io.observe(el) : el.classList.add("in"));
 </script>
 </body>
 </html>

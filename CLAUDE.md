@@ -30,12 +30,16 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 - `video/rsvp-flow/`: HyperFrames source for `public/assets/video/rsvp-flow.mp4`. Its README has the render steps.
 - `design/`: the poster and preview renders. This folder isn't served.
 
-### Landing page hooks (`public/index.html`)
+### Landing page look and motion (`public/index.html`)
 
-- `<html>` gets `.mo` when JS runs and motion is allowed. Put motion styles under `.mo`.
-- `[data-rv]` fades up once. `[data-io]` gets `.in` when it scrolls into view.
-- `[data-scroll]` gets two variables: `--e`, which goes 0 to 1 as the element enters, and `--x`, which goes 0 to 1 as it leaves. Always give a fallback, for example `var(--e,1)`.
-- `[data-marquee="<speed>"]` is a marquee that reacts to scroll speed.
+- Layout follows a Luma-style event page: cover photo, then title, date and venue, then one reserve card with the seat map.
+- One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
+- Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
+  - `.up`, which fades up once on load;
+  - `[data-rv]`, which fades up once when it scrolls into view;
+  - `[data-io]`, which only gets `.in` when it scrolls into view;
+  - the CSS photo loop in "Past editions".
+- `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
 - `SEG` (the video step times) must match the scene times in `video/rsvp-flow/index.html`.
 
 ### Event details live in three places
@@ -43,7 +47,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 Change them together:
 
 1. `lib/config.js` `EVENT`. This feeds WhatsApp, the tickets and the dashboard.
-2. `public/index.html`: the title and meta tags, the hero, the ticket, the end section, the dock and `ics()`.
+2. `public/index.html`: the title and meta tags, the event section, the end section, the dock and `ics()`.
 3. The `video/rsvp-flow` scenes. Re-render the video after changing them.
 
 ### Deploy and check
