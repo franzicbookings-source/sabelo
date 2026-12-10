@@ -1,24 +1,24 @@
-// Event details for the demo. Change these to match the real next edition.
+// Event details for the demo. Change these to match the real edition.
+// Venue and time are not announced yet: fill in venue, venueShort, details and mapsUrl when they are.
 export const EVENT = {
-  code: "MBN30",
-  name: "Music Business Network 30th Edition",
-  short: "MBN 30th Edition",
-  dateLong: "Thu 28 Jan 2027",
-  dateShort: "28 JAN",
-  arrive: "6pm",
-  starts: "7pm",
-  venue: "Artistry JHB, Fredman Drive, Sandown, Sandton",
-  venueShort: "Artistry, Sandton",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Artistry+JHB+Sandton",
-  capacity: 250,
+  code: "AM27",
+  name: "Afri-MasterClass 2027",
+  short: "Afri-MasterClass 2027",
+  dateLong: "Wednesday 31 March 2027",
+  dateShort: "31 MAR",
+  venue: "Venue to be confirmed",
+  venueShort: "Venue to be confirmed",
+  details: "Venue and time to be confirmed",
+  mapsUrl: "",
+  capacity: 250, // demo seat count, not an announced figure
 };
 
 export const ROLES = [
-  { id: "artist", title: "Artist" },
-  { id: "manager", title: "Manager" },
-  { id: "producer", title: "Producer / Songwriter" },
+  { id: "creative", title: "Creative / Artist" },
+  { id: "business", title: "Business owner" },
+  { id: "brand", title: "Corporate / Brand" },
+  { id: "tech", title: "Tech / AI" },
   { id: "student", title: "Student" },
-  { id: "label", title: "Label / Brand" },
   { id: "other", title: "Other" },
 ];
 

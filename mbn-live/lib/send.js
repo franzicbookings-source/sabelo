@@ -65,7 +65,7 @@ export async function email({ to, subject, html }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.resend()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: "MBN RSVP Demo <onboarding@resend.dev>", to: [to], subject, html }),
+    body: JSON.stringify({ from: "Afri-MasterClass RSVP Demo <onboarding@resend.dev>", to: [to], subject, html }),
   });
   if (!r.ok) console.error("Email send failed", r.status, await r.text());
   return r.ok;

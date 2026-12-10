@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   const { code: raw, pin } = req.body || {};
   if (String(pin) !== env.pin()) return res.status(401).json({ result: "pin" });
-  const code = String(raw || "").toUpperCase().replace(/^MBN30-/, "").replace(/[^A-Z0-9]/g, "");
+  const code = String(raw || "").toUpperCase().replace(/^[A-Z]+\d*-/, "").replace(/[^A-Z0-9]/g, "");
   const g = code ? await findByCode(code) : null;
   if (!g) return res.json({ result: "invalid" });
   if (g.state === "released") return res.json({ result: "released", name: g.name });

@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Networking matches · MBN 30th Edition</title>
+<title>Networking matches · Afri-MasterClass 2027</title>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");</script>
 <style>
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
   :root {
-    --ink: #0b1326; --muted: #646b7d; --faint: #9aa1b2; --hair: rgba(11,19,38,.1);
-    --royal: #1a4ce6; --royal-2: #1440c4; --tint: #eef1f8; --grey: #f2f4f8;
+    --ink: #1a1014; --muted: #75666b; --faint: #a8999d; --hair: rgba(26,16,20,.1);
+    --royal: #f01a3e; --royal-2: #d3112f; --tint: #fbeef0; --grey: #f6f1f0;
     --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --ease: cubic-bezier(.22,.8,.24,1);
-    --blue: radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%);
+    --blue: radial-gradient(900px 800px at 80% 25%, #ff3d5a 0%, #f01a3e 45%, #a10c28 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -27,14 +27,14 @@
   @media (min-width: 900px) { .wrap { padding: 0 32px; } }
 
   .top { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .top img { height: 26px; width: auto; }
+  .top img { height: 36px; width: auto; }
   .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 13px; font-weight: 500; background: var(--tint); color: var(--royal); }
 
-  .lay { display: grid; gap: 28px; padding-top: 8px; padding-bottom: 40px; }
-  @media (min-width: 900px) { .lay { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; padding-top: 24px; } }
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 8px; padding-bottom: 40px; }
+  @media (min-width: 900px) { .lay { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; padding-top: 24px; } }
   h1 { font-size: clamp(32px, 8vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
   .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; margin-top: 22px; border-radius: 14px; background: var(--grey); font-weight: 600; font-size: 15px; }
-  .btn:hover { background: #e5e9f1; }
+  .btn:hover { background: #ebe3e2; }
 
   .stage { border-radius: 20px; background: var(--blue); display: flex; justify-content: center; padding: 32px 16px; }
   .phone { width: 300px; max-width: 100%; height: 620px; border-radius: 46px; background: #0d0d10; padding: 10px; box-shadow: inset 0 0 0 2px #46474c, 0 40px 60px -30px rgba(2,10,40,.7); }
@@ -44,7 +44,7 @@
   .head b { font-size: 14px; font-weight: 600; display: block; }
   .head small { font-size: 11px; color: var(--muted); }
   .chat { flex: 1; overflow: hidden; justify-content: flex-end; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.38; }
-  .m { max-width: 86%; padding: 7px 10px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.08); white-space: pre-line; }
+  .m { max-width: 86%; overflow-wrap: anywhere; padding: 7px 10px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.08); white-space: pre-line; }
   .m.me { align-self: flex-end; background: #d9fdd3; }
   .m small { display: block; text-align: right; font-size: 10px; color: var(--faint); margin-top: 2px; }
   .m .acts { display: grid; margin: 8px -10px -7px; border-top: 1px solid rgba(0,0,0,.08); }
@@ -60,7 +60,7 @@
 </head>
 <body>
 <header class="top wrap">
-  <a href="/"><img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138"></a>
+  <a href="/"><img src="/assets/logos/am-red.png" alt="Afri-MasterClass" width="362" height="225"></a>
   <span class="pill">Preview</span>
 </header>
 
@@ -72,27 +72,27 @@
 
   <div class="stage" aria-label="Example WhatsApp conversation">
     <div class="phone"><div class="screen">
-      <div class="head"><i aria-hidden="true">MBN</i><span><b>Music Business Network</b><small>Example conversation</small></span></div>
+      <div class="head"><i aria-hidden="true">AM</i><span><b>Afri-MasterClass</b><small>Example conversation</small></span></div>
       <div class="chat">
-        <div class="m" style="--d:.1s">One more thing, Thabo. Who would you most like to meet at MBN?<div class="acts"><span>Choose</span></div><small>18:02</small></div>
-        <div class="m me" style="--d:.4s">A manager<small>18:02</small></div>
+        <div class="m" style="--d:.1s">One more thing, Thabo. Who would you most like to meet at Afri-MasterClass?<div class="acts"><span>Choose</span></div><small>18:02</small></div>
+        <div class="m me" style="--d:.4s">An investor or brand<small>18:02</small></div>
         <div class="m" style="--d:.7s">Noted. On the day, we'll send you three people worth finding. We only share guests who say yes to this.<small>18:02</small></div>
-        <div class="day" style="--d:1s">Thursday 28 January</div>
+        <div class="day" style="--d:1s">Wednesday 31 March</div>
         <div class="m" style="--d:1.3s"><b>Three people worth finding tonight</b>
 
-1. Lerato M. · Manager
-Looking for producers for her artists
+1. Lerato M. · Corporate / Brand
+Looking for creatives for a 2027 campaign
 
-2. Sizwe K. · Label / Brand
-Signing new talent this year
+2. Sizwe K. · Business owner
+Investing in creative start-ups
 
-3. Ayanda N. · Producer
-Also wants to meet managers<div class="acts"><span>Show their photos</span><span>Not tonight</span></div><small>16:00</small></div>
+3. Ayanda N. · Tech / AI
+Building AI tools for brands<div class="acts"><span>Show their photos</span><span>Not tonight</span></div><small>16:00</small></div>
       </div>
     </div></div>
   </div>
 </main>
 
-<footer class="wrap">Example guests. Concept demo by Ntombii Communications. Not affiliated with or endorsed by Music Business Academy or its partners.</footer>
+<footer class="wrap">Example guests. Concept demo by Ntombii Communications. Not affiliated with or endorsed by Afri-MasterClass or its partners.</footer>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Dashboard · MBN 30th Edition</title>
+<title>Dashboard · Afri-MasterClass 2027</title>
 <link rel="preload" href="/assets/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");</script>
 <style>
@@ -14,13 +14,13 @@
   @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
   :root {
-    --ink: #0b1326; --ink-2: #2a3248; --muted: #646b7d; --faint: #9aa1b2; --hair: rgba(11,19,38,.1);
-    --lime: #c8db2d; --royal: #1a4ce6; --royal-2: #1440c4; --deep: #04217f;
-    --grey: #f2f4f8; --grey-2: #e5e9f1; --tint: #eef1f8;
+    --ink: #1a1014; --ink-2: #3a2a2f; --muted: #75666b; --faint: #a8999d; --hair: rgba(26,16,20,.1);
+    --lime: #d4f0dd; --royal: #f01a3e; --royal-2: #d3112f; --deep: #8c0b22;
+    --grey: #f6f1f0; --grey-2: #ebe3e2; --tint: #fbeef0;
     --ok: #15803d; --ok-bg: #e7f5ec; --warn: #a15c07; --warn-bg: #fdf2e1; --bad: #b42318; --bad-bg: #fdecea;
     --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --ease: cubic-bezier(.22,.8,.24,1);
-    --blue: radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%);
+    --blue: radial-gradient(900px 800px at 80% 25%, #ff3d5a 0%, #f01a3e 45%, #a10c28 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -42,7 +42,7 @@
   /* ---------- PIN gate ---------- */
   .gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: #fff; }
   .gate form { width: 100%; max-width: 320px; display: grid; gap: 12px; text-align: center; }
-  .gate img { height: 40px; width: auto; margin: 0 auto 16px; }
+  .gate img { height: 56px; width: auto; margin: 0 auto 16px; }
   .gate h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
   .field { height: 50px; width: 100%; padding: 0 16px; border-radius: 12px; border: 1px solid var(--grey-2); background: var(--grey); font-size: 18px; text-align: center; letter-spacing: .2em; }
   .field:focus { outline: none; border-color: var(--royal); background: #fff; }
@@ -52,7 +52,7 @@
 
   /* ---------- Top bar ---------- */
   .top { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .top img { height: 26px; width: auto; }
+  .top img { height: 36px; width: auto; }
   .live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a55a; }
   .mo .live::before { animation: pulse 2.4s ease-out infinite; }
@@ -96,7 +96,7 @@
   .tabs { display: flex; gap: 4px; margin-top: 28px; padding: 4px; border-radius: 14px; background: var(--grey); overflow-x: auto; scrollbar-width: none; scroll-margin-top: 12px; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs button { flex: 1 0 auto; height: 40px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: background .2s ease, color .2s ease; }
-  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11,19,38,.08), 0 0 0 1px var(--hair); }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(26,16,20,.08), 0 0 0 1px var(--hair); }
   @media (max-width: 430px) { .tabs button { padding: 0 8px; font-size: 14px; } .tabs em { margin-left: 4px; } }
   .tabs em { font-style: normal; color: var(--faint); margin-left: 6px; font-variant-numeric: tabular-nums; }
   .pane { padding-top: 16px; }
@@ -202,7 +202,7 @@
 
 <div class="gate" id="gate">
   <form id="pinForm">
-    <img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138">
+    <img src="/assets/logos/am-red.png" alt="Afri-MasterClass" width="362" height="225">
     <h1>Dashboard</h1>
     <input class="field" id="pin" placeholder="PIN" aria-label="PIN" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required>
     <button class="btn primary" type="submit">Continue</button>
@@ -211,14 +211,14 @@
 </div>
 
 <header class="top wrap">
-  <a href="/"><img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138"></a>
+  <a href="/"><img src="/assets/logos/am-red.png" alt="Afri-MasterClass" width="362" height="225"></a>
   <span class="live" id="live">Live</span>
 </header>
 
 <main class="wrap">
   <section class="hero" aria-label="Seats">
     <div>
-      <h1 id="sub">30th Edition</h1>
+      <h1 id="sub">Afri-MasterClass 2027</h1>
       <div class="big"><b id="nGoing">0</b><span>going</span></div>
       <p class="left" id="nLeft">&nbsp;</p>
       <div class="bar" aria-hidden="true"><i class="in" id="barIn"></i><i class="cf" id="barCf"></i></div>
@@ -288,7 +288,7 @@
       <button class="btn primary sm" type="submit">Ask</button>
     </form>
     <div class="chips sugg" id="sugg">
-      <button type="button">How many producers are coming?</button>
+      <button type="button">How many business owners are coming?</button>
       <button type="button">Who hasn't checked in yet?</button>
       <button type="button">How many shared an email?</button>
       <button type="button">What do guests keep asking?</button>
@@ -305,7 +305,7 @@
       <a href="/">Event page</a>
       <button type="button" id="signOut">Sign out</button>
     </div>
-    <p class="fine">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Music Business Academy or its partners.</p>
+    <p class="fine">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Afri-MasterClass or its partners.</p>
   </footer>
 </main>
 
@@ -437,7 +437,7 @@
     const openQ = s.questions.filter((q) => q.open).length;
     const mail = s.guests.filter((g) => g.optin);
 
-    $("#sub").textContent = `30th Edition · ${s.event.dateLong.replace(/ \d{4}$/, "")}`;
+    $("#sub").textContent = s.event.dateLong;
     $("#nGoing").textContent = going;
     $("#nLeft").textContent = `${Math.max(0, cap - going)} of ${cap} seats left`;
     $("#barIn").style.width = (inn / cap) * 100 + "%";

@@ -23,17 +23,16 @@ const model = (m) => (direct() ? "claude-opus-5-5" : m || CHAT_MODEL());
 
 // Facts the bot may use. Keep in step with lib/config.js and the FAQ in public/index.html.
 const FACTS = `
-Event: ${EVENT.name} (short: ${EVENT.short}), the monthly session of the Music Business Academy, a Johannesburg music industry initiative founded by Gift Mdlalose. Accomplished practitioners share the room with artists, managers, students and emerging professionals for an evening of practical, direct conversation and networking.
-Date: Thursday 28 January 2027. This date is a placeholder for the demo and may change.
-Time: arrival from 18:00, programme starts at 19:00.
-Venue: ${EVENT.venue}. Directions: ${EVENT.mapsUrl}. There is secure parking at the venue.
-Cost: free entry. Seats are limited (${EVENT.capacity}), so an RSVP is required.
+Event: ${EVENT.name}, the next edition of Afri-MasterClass, a pan-African platform for the creative, cultural and business economy. In 2027 it brings the creative industry, business, artificial intelligence (AI) and brand building into one room to explore ideas, challenge conventional thinking, unlock opportunities and shape the future of Africa's creative and business economy.
+Date: ${EVENT.dateLong}.
+Venue and time: not announced yet. Guests who reserve on WhatsApp hear first when they are confirmed.
+Cost: not announced yet. Seats are limited, so an RSVP is required.
 How to RSVP: in this WhatsApp chat. No form and no app. Send RSVP to start.
 Ticket: arrives in this chat as soon as the guest confirms, with a copy by email if they share an address. Show the QR code at the door.
 Bring a friend: every guest needs their own seat. They can reserve by messaging this number with RSVP.
-Can't make it: reply on the reminder with "I can't attend" and the seat goes to the next person waiting.
-Line-up: speakers have not been announced yet. Updates are on the Music Business Academy Instagram.
-This is a concept demo, not affiliated with or endorsed by Music Business Academy or its partners.`.trim();
+Can't make it: reply "I can't attend" and the seat goes to the next person waiting.
+Line-up: speakers have not been announced yet. Reply LINEUP to be told first.
+This is a concept demo, not affiliated with or endorsed by Afri-MasterClass or its partners.`.trim();
 
 const SYSTEM = `You are the WhatsApp assistant for an event RSVP. Answer the guest's message using only these facts:
 
@@ -42,7 +41,7 @@ ${FACTS}
 How to reply:
 - Reply in the language the guest used (for example English, isiZulu, Sesotho, isiXhosa, Setswana or Afrikaans).
 - Be warm, plain and short: one to three sentences. No emojis, no headings, no lists. WhatsApp *bold* is allowed but rarely needed.
-- Never invent details: no speaker names, prices, dress codes, food, times or rules beyond the facts. If the facts don't answer it, say you'll pass the question to the organisers, and set needs_organiser to true.
+- Never invent details: no speaker names, prices, venues, dress codes, food, times or rules beyond the facts. If the facts don't answer it, say you'll pass the question to the organisers, and set needs_organiser to true.
 - Don't claim to have done anything (reserved a seat, sent a ticket, changed a booking). The chat buttons do that.
 - If the message is a greeting or small talk, reply briefly and point to the next step.
 

@@ -1,10 +1,11 @@
 // QR code image for a ticket: /api/qr?c=CODE  (PNG, used in WhatsApp and email)
 import QRCode from "qrcode";
+import { EVENT } from "../lib/config.js";
 
 export default async function handler(req, res) {
   const code = String(req.query.c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
   if (!code) return res.status(400).send("missing code");
-  const png = await QRCode.toBuffer(`MBN30-${code}`, {
+  const png = await QRCode.toBuffer(`${EVENT.code}-${code}`, {
     width: 600,
     margin: 3,
     color: { dark: "#0e1424", light: "#ffffffff" },

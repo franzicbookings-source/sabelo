@@ -28,10 +28,10 @@ const h = (style, ...children) => ({
   props: { style: { display: "flex", ...style }, children: children.length === 1 ? children[0] : children },
 });
 
-const NAVY = "#0B1736", INK = "#0E1424", MUTED = "#5B6478", LINE = "#E4E6EB", LIME = "#C8DB2D", PAPER = "#F4F4F0";
+const RED = "#F01A3E", INK = "#1A1014", MUTED = "#6B5F63", LINE = "#EDE4E3", MINT = "#D4F0DD", PAPER = "#F7F3F0";
 
 export async function ticketPng(g) {
-  const qr = await QRCode.toDataURL(`MBN30-${g.code}`, { margin: 0, width: 560, color: { dark: INK, light: "#ffffff" } });
+  const qr = await QRCode.toDataURL(`${EVENT.code}-${g.code}`, { margin: 0, width: 560, color: { dark: INK, light: "#ffffff" } });
   const W = 1080, H = 1500;
 
   const label = (t) => h({ fontFamily: "Inter", fontWeight: 600, fontSize: 22, letterSpacing: 3, color: MUTED }, t.toUpperCase());
@@ -44,18 +44,18 @@ export async function ticketPng(g) {
       { flexDirection: "column", width: W - 120, height: H - 120, background: "#fff", borderRadius: 36, overflow: "hidden", border: `2px solid ${LINE}` },
       // header
       h(
-        { flexDirection: "column", background: NAVY, padding: "56px 64px 60px", color: "#fff" },
+        { flexDirection: "column", background: RED, padding: "56px 64px 60px", color: "#fff" },
         h(
           { justifyContent: "space-between", alignItems: "center" },
           h(
             { alignItems: "center" },
-            h({ width: 14, height: 14, borderRadius: 7, background: LIME, marginRight: 16 }),
-            h({ fontSize: 24, fontWeight: 600, letterSpacing: 4, color: "#C9D2E8" }, "MUSIC BUSINESS NETWORK")
+            h({ width: 14, height: 14, borderRadius: 7, background: MINT, marginRight: 16 }),
+            h({ fontSize: 24, fontWeight: 600, letterSpacing: 4, color: MINT }, "AFRI-MASTERCLASS")
           ),
-          h({ fontSize: 22, fontWeight: 600, letterSpacing: 3, color: NAVY, background: LIME, padding: "10px 18px", borderRadius: 8 }, "ADMIT ONE")
+          h({ fontSize: 22, fontWeight: 600, letterSpacing: 3, color: INK, background: MINT, padding: "10px 18px", borderRadius: 8 }, "ADMIT ONE")
         ),
-        h({ fontFamily: "Tight", fontWeight: 700, fontSize: 84, letterSpacing: -2, marginTop: 56, lineHeight: 1 }, "30th Edition"),
-        h({ fontSize: 30, color: "#AEB8D2", marginTop: 18 }, `${EVENT.dateLong.replace("Thu", "Thursday")} · ${EVENT.venueShort}`)
+        h({ fontFamily: "Tight", fontWeight: 700, fontSize: 84, letterSpacing: -2, marginTop: 56, lineHeight: 1 }, "2027 Edition"),
+        h({ fontSize: 30, color: "#FFE3E8", marginTop: 18 }, `${EVENT.dateLong}`)
       ),
       // guest + qr
       h(
@@ -69,9 +69,8 @@ export async function ticketPng(g) {
       // details
       h(
         { borderTop: `2px dashed ${LINE}` },
-        cell("Doors", "18:00", { borderRight: `2px solid ${LINE}` }),
-        cell("Programme", "19:00", { borderRight: `2px solid ${LINE}` }),
-        cell("Entry", "Free")
+        cell("Date", "31 Mar 2027", { borderRight: `2px solid ${LINE}` }),
+        cell("Venue", "To be confirmed")
       )
     )
   );

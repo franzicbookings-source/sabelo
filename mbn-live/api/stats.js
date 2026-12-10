@@ -26,13 +26,13 @@ export default async function handler(req, res) {
   const mailing = guests.filter((g) => g.optin);
 
   if (req.query.csv === "mailing") {
-    return csv(res, "mbn-mailing-list.csv", [
+    return csv(res, "afri-masterclass-mailing-list.csv", [
       ["name", "phone", "email", "role", "joined"],
       ...mailing.map((g) => [g.name, "+" + g.waId, g.email, g.role, g.confirmedAt || firstAt(g)]),
     ]);
   }
   if (req.query.csv) {
-    return csv(res, "mbn30-guest-list.csv", [
+    return csv(res, "afri-masterclass-guest-list.csv", [
       ["name", "phone", "role", "email", "status", "ticket", "checked_in", "mailing_list"],
       ...guests.map((g) => [g.name, "+" + g.waId, g.role, g.email, status(g), g.code, g.checkedInAt || "", g.optin ? "yes" : "no"]),
     ]);

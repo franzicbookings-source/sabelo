@@ -10,9 +10,9 @@ Read this at the start of every task.
 - Respect `prefers-reduced-motion`. The page must read fine with no JavaScript and no motion.
 - No emojis in the UI or the copy.
 
-## MBN RSVP demo (`mbn-live/`)
+## Afri-MasterClass RSVP demo (`mbn-live/`)
 
-This is a concept demo for Music Business Academy's Music Business Network event. Guests RSVP on WhatsApp, get a ticket by WhatsApp and email, and staff scan it at the door.
+This is a concept demo for Afri-MasterClass 2027 (31 March 2027, venue and time to be confirmed). Guests RSVP on WhatsApp, get a ticket by WhatsApp and email, and staff scan it at the door. The folder keeps its old name; it began as a demo for Music Business Network, which is in the git history.
 
 The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a separate, older app. Leave it alone unless asked.
 
@@ -23,27 +23,27 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `door.html` is the door scanner and uses `styles.css`.
   - `dashboard.html` is the organiser dashboard, self-contained in the landing page's look. Tabs: guests, mailing list (opted-in guests with full contact details, CSV export via `/api/stats?csv=mailing`), questions, activity and Ask. Ask is a preview: it answers common questions from the guest data, with no AI.
   - `matches.html` is a static preview of networking matches (example guests only).
-  - `assets/` holds fonts, photos, logos and the video.
+  - `assets/` holds fonts, the Afri-MasterClass logos (`logos/am-red.png` for light backgrounds, `logos/am-light.png` for dark), the cover and the share image.
 - `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
   - `flow.js` is the WhatsApp conversation.
   - `send.js` sends messages, `store.js` uses Vercel Blob for storage, and `ticketImage.js` draws the ticket.
   - `ai.js` answers free-typed questions and transcribes voice notes.
-- `video/rsvp-flow/`: HyperFrames source for `public/assets/video/rsvp-flow.mp4`. Its README has the render steps.
+- `video/rsvp-flow/`: HyperFrames source of the old Music Business Network RSVP video. It is not used on the page any more; rebrand and re-render it before bringing a video back.
 - `design/`: the poster and preview renders. This folder isn't served.
 
 ### Landing page look and motion (`public/index.html`)
 
-- Layout follows a Luma-style event page: cover photo, then title, date and venue, then one reserve card with the seat map.
+- Layout follows a Luma-style event page: cover (the Afri-MasterClass logo), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), the four 2027 topics with the line-up alert, FAQ and a closing reserve button.
+- Brand: red `#f01a3e`, mint `#d4f0dd`, ink `#1a1014`.
 - One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
 - Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
   - `.up`, which fades up once on load;
   - `[data-rv]`, which fades up once when it scrolls into view;
-  - `[data-io]`, which only gets `.in` when it scrolls into view;
-  - the CSS photo loop in "Past editions".
+  - `[data-io]`, which only gets `.in` when it scrolls into view (the topics grid);
+  - the CSS photo loop in "Past editions" (Afri-MasterClass photos in `assets/photos/am-*.jpg`).
 - `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
-- `SEG` (the video step times) must match the scene times in `video/rsvp-flow/index.html`.
 
 ### Guest data and consent
 
@@ -62,13 +62,12 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 - Check it live with `/api/ai-check?pin=PIN&q=...`. Add `&model=creator/name` to try a model, or `&stt=1` to test the voice model.
 - Keep the `FACTS` in `ai.js` in step with the event details and the FAQ. Never add speaker names there.
 
-### Event details live in three places
+### Event details live in two places
 
 Change them together:
 
 1. `lib/config.js` `EVENT`, plus the `FACTS` in `lib/ai.js`. These feed WhatsApp, the tickets and the dashboard.
 2. `public/index.html`: the title and meta tags, the event section, the end section, the dock and `ics()`.
-3. The `video/rsvp-flow` scenes. Re-render the video after changing them.
 
 ### Deploy and check
 
@@ -78,8 +77,8 @@ Change them together:
 
 ### Never
 
-- Don't remove `noindex` or the disclaimer: "concept demo, not affiliated with or endorsed by Music Business Academy or its partners".
-- Don't present the date (28 Jan 2027) as confirmed. It's a placeholder.
+- Don't remove `noindex` or the disclaimer: "concept demo, not affiliated with or endorsed by Afri-MasterClass or its partners".
+- Don't invent a venue or time. Both stay "to be confirmed" until announced. The 250 seat count is a demo figure, not an announced one.
 - Don't invent speakers, quotes or numbers. The line-up stays "coming soon" until real names are given.
 - Don't credit or mention any third-party events company.
 - Don't commit secrets or tokens.

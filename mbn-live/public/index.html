@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<title>Music Business Network · 30th Edition · 28 Jan 2027</title>
-<meta name="description" content="Music Business Network, 30th Edition. Thursday 28 January 2027, Artistry JHB, Sandton. Free entry. RSVP on WhatsApp.">
-<meta property="og:title" content="Music Business Network · 30th Edition">
-<meta property="og:description" content="Thursday 28 January 2027 · Artistry, Sandton · Free entry. RSVP on WhatsApp.">
+<title>Afri-MasterClass 2027 · 31 March 2027</title>
+<meta name="description" content="Afri-MasterClass 2027. Wednesday 31 March 2027, venue to be confirmed. Reserve your seat on WhatsApp.">
+<meta property="og:title" content="Afri-MasterClass 2027">
+<meta property="og:description" content="Wednesday 31 March 2027 · Venue to be confirmed. Reserve your seat on WhatsApp.">
 <meta property="og:image" content="/assets/og.jpg">
 <link rel="preload" href="/assets/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/photos/duo-speaker.jpg" as="image">
+<link rel="preload" href="/assets/am-cover.jpg" as="image">
 <script>
   // Motion is opt-in: .mo is only set when JS runs and the visitor allows motion.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");
@@ -25,12 +25,12 @@
 
   /* ---------- Tokens ---------- */
   :root {
-    --ink: #0b1326; --ink-2: #2a3248; --muted: #646b7d; --faint: #b3b9c7; --hair: rgba(11,19,38,.1);
-    --lime: #c8db2d; --royal: #1a4ce6; --royal-2: #1440c4; --deep: #04217f;
-    --grey: #f2f4f8; --grey-2: #e5e9f1; --tint: #eef1f8;
+    --ink: #1a1014; --ink-2: #3a2a2f; --muted: #75666b; --faint: #c3b6b9; --hair: rgba(26,16,20,.1);
+    --lime: #d4f0dd; --royal: #f01a3e; --royal-2: #d3112f; --deep: #8c0b22;
+    --grey: #f6f1f0; --grey-2: #ebe3e2; --tint: #fbeef0;
     --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --ease: cubic-bezier(.22,.8,.24,1);
-    --blue: radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%);
+    --blue: radial-gradient(900px 800px at 80% 25%, #ff3d5a 0%, #f01a3e 45%, #a10c28 100%);
     --gap: 88px;
   }
   @media (min-width: 900px) { :root { --gap: 120px; } }
@@ -40,7 +40,7 @@
   html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { position: relative; font-family: var(--font); color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  body::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 760px; background: radial-gradient(90% 100% at 50% 0, rgba(26,76,230,.13), rgba(26,76,230,0) 70%); pointer-events: none; }
+  body::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 760px; background: radial-gradient(90% 100% at 50% 0, rgba(240,26,62,.10), rgba(240,26,62,0) 70%); pointer-events: none; }
   a { color: inherit; text-decoration: none; }
   img, video { display: block; max-width: 100%; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -73,12 +73,12 @@
 
   /* ---------- Nav ---------- */
   .nav { display: flex; align-items: center; height: 68px; }
-  .nav img { height: 28px; width: auto; }
+  .nav img { height: 40px; width: auto; }
 
   /* ---------- Event (hero): cover photo, details, reserve card ---------- */
   .ev { display: grid; gap: 26px; padding-top: 8px; }
-  .cover { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--deep); box-shadow: 0 24px 48px -28px rgba(4,33,127,.55); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 45%; }
+  .cover { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--deep); box-shadow: 0 24px 48px -28px rgba(140,11,34,.55); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
   .ev h1 { font-size: clamp(32px, 8.6vw, 52px); line-height: 1.04; }
   .ev h1 span { display: block; color: var(--muted); }
   .facts { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
@@ -92,7 +92,7 @@
   .tile { display: grid; place-items: center; color: var(--royal); }
   .facts a:hover strong { color: var(--royal); }
 
-  .reg { margin-top: 26px; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -26px rgba(11,19,38,.35); }
+  .reg { margin-top: 26px; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -26px rgba(26,16,20,.35); }
   .seats { font-size: 15px; color: var(--muted); }
   .seats b { color: var(--ink); font-weight: 600; }
   .seatmap { display: block; width: 100%; max-width: 380px; height: auto; margin: 12px auto 16px; }
@@ -113,7 +113,7 @@
   .about { padding-top: var(--gap); }
   .about p { max-width: 30em; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.42; letter-spacing: -.015em; color: var(--ink-2); }
 
-  /* ---------- Split sections (video, line-up) ---------- */
+  /* ---------- Split sections (how it works, line-up) ---------- */
   .split { display: grid; gap: 28px; align-items: center; padding-top: var(--gap); }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } .split.rev > :first-child { order: 2; } }
   .stage { position: relative; overflow: hidden; border-radius: 20px; display: flex; justify-content: center; align-items: center; padding: 36px 0; min-height: 480px; }
@@ -121,28 +121,40 @@
   @media (min-width: 600px) { .stage.soft { aspect-ratio: 16 / 9; } }
   @media (min-width: 900px) { .stage.soft { aspect-ratio: 1; } }
 
-  .phone { position: relative; z-index: 1; width: 250px; height: 538px; flex: none; border-radius: 44px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 40px 60px -30px rgba(2,10,40,.7); }
+  .phone { position: relative; z-index: 1; width: 250px; height: 538px; flex: none; border-radius: 44px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 40px 60px -30px rgba(60,4,14,.7); }
   .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 76px; height: 22px; margin-left: -38px; border-radius: 99px; background: #000; z-index: 3; }
   .screen { height: 100%; border-radius: 36px; overflow: hidden; background: #efe7de; }
-  .screen video { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 900px) { .phone { width: 280px; height: 602px; border-radius: 48px; padding: 10px; } .phone::before { top: 20px; width: 84px; height: 24px; margin-left: -42px; } .screen { border-radius: 39px; } }
-  .steps { list-style: none; margin-top: 18px; display: grid; gap: 2px; }
-  .steps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 0 12px; position: relative; text-align: left; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; color: var(--faint); transition: color .3s ease; }
-  .steps button svg { width: 22px; height: 22px; stroke-width: 1.5; }
-  .steps button::after { content: ""; position: absolute; left: 36px; right: 0; bottom: 0; height: 2px; border-radius: 2px; opacity: 0; transition: opacity .3s ease;
-    background: linear-gradient(var(--royal), var(--royal)) left / calc(var(--sp, 0) * 100%) 100% no-repeat, var(--grey-2); }
-  .steps .on button { color: var(--ink); }
-  .steps .on button::after { opacity: 1; }
+  .steps { list-style: none; margin-top: 18px; border-top: 1px solid var(--hair); }
 
-  .fan { position: absolute; inset: 0; }
-  .fan img { position: absolute; left: 50%; top: 50%; width: 40%; max-width: 230px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 5px solid #fff; box-shadow: 0 20px 32px -18px rgba(11,19,38,.45);
-    transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--r)); }
   .split .btn { margin-top: 22px; }
-  .split .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .split .acts .btn { margin-top: 0; }
-  /* The photos start stacked and fan out once, when they scroll into view */
-  .mo .fan img { transition: transform 1s var(--ease); transition-delay: var(--fd, 0s); }
-  .mo .fan:not(.in) img { transform: translate(-50%, -50%) rotate(0deg); }
+
+  /* ---------- Phone chat (static) ---------- */
+  .wa { height: 100%; display: flex; flex-direction: column; font-size: 11.5px; line-height: 1.35; color: #111b21; }
+  .wa-h { background: #fff; padding: 46px 12px 9px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #e6dfd8; }
+  .wa-h i { width: 26px; height: 26px; border-radius: 50%; background: var(--royal) url(/assets/logos/am-light.png) center / 76% auto no-repeat; flex: none; }
+  .wa-h b { font-size: 12.5px; font-weight: 600; }
+  .wa-c { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 10px 9px 14px; }
+  .b { max-width: 84%; padding: 6px 8px; border-radius: 9px; background: #fff; align-self: flex-start; box-shadow: 0 1px .5px rgba(0,0,0,.12); }
+  .b.o { background: #d9fdd3; align-self: flex-end; }
+  .b strong { font-weight: 600; }
+  .bt { align-self: flex-start; width: 84%; margin-top: -4px; background: #fff; border-radius: 0 0 9px 9px; text-align: center; color: #027eb5; font-weight: 500; padding: 7px; border-top: 1px solid #eee; }
+  .tkt { align-self: flex-start; width: 84%; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px .5px rgba(0,0,0,.12); }
+  .tkt div { background: var(--royal); color: #fff; padding: 9px 10px; }
+  .tkt small { display: block; font-size: 9px; letter-spacing: .12em; color: var(--lime); font-weight: 600; }
+  .tkt b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.02em; margin-top: 2px; }
+  .tkt p { padding: 7px 10px; color: #5d5156; }
+  .steps li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; }
+  .steps li svg { width: 22px; height: 22px; stroke-width: 1.5; color: var(--royal); }
+
+  /* ---------- Topics: four tiles that fade up once, in turn, when they scroll into view ---------- */
+  .topics { position: absolute; inset: 0; padding: clamp(14px, 4vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vw, 14px); }
+  .card { border-radius: 16px; padding: clamp(12px, 2vw, 20px); display: flex; align-items: flex-end; font-weight: 600; font-size: clamp(15px, 2.2vw, 22px); line-height: 1.15; letter-spacing: -.02em; }
+  .card.c1 { background: var(--royal); color: #fff; } .card.c2 { background: var(--lime); color: var(--ink); }
+  .card.c3 { background: var(--ink); color: #fff; } .card.c4 { background: #fff; color: var(--ink); }
+  .mo .topics .card { transition: opacity .7s ease, transform .7s var(--ease); transition-delay: var(--fd, 0s); }
+  .mo .topics:not(.in) .card { opacity: 0; transform: translateY(14px); }
+
 
   /* ---------- Past editions: a slow CSS loop, paused on hover ---------- */
   .past { padding-top: var(--gap); }
@@ -152,36 +164,10 @@
   .mo .mq .trk { animation: mq 70s linear infinite; }
   .mq:hover .trk { animation-play-state: paused; }
   @keyframes mq { to { transform: translate3d(-50%, 0, 0); } }
-  .mq img { width: 200px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+  .mq img { height: 260px; width: auto; border-radius: 14px; }
   html:not(.mo) .mq { overflow-x: auto; }
-  @media (min-width: 900px) { .mq img { width: 240px; } }
+  @media (min-width: 900px) { .mq img { height: 320px; } }
 
-  /* ---------- Partners ---------- */
-  .partners { padding-top: var(--gap); }
-  .logos { margin-top: 24px; border-radius: 20px; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px 40px; }
-  .logos img { width: auto; height: var(--h); }
-  @media (min-width: 900px) { .logos { padding: 52px 40px; gap: 40px 60px; } }
-
-  /* ---------- Venue ---------- */
-  .venue { display: grid; gap: 28px; padding-top: var(--gap); align-items: start; }
-  @media (min-width: 900px) { .venue { grid-template-columns: 1fr 1fr; gap: 56px; } }
-  .addr { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 17px; color: var(--ink-2); }
-  .copy { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--grey); position: relative; }
-  .copy svg { width: 17px; height: 17px; }
-  .copy[data-done]::after { content: "Copied"; position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font-size: 11px; font-weight: 600; background: var(--ink); color: #fff; padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
-  .venue .btn { margin-top: 20px; }
-  .vinfo { list-style: none; margin-top: 26px; border-top: 1px solid var(--hair); }
-  .vinfo li { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--hair); font-size: 16px; }
-  .vinfo li span { margin-left: auto; color: var(--muted); }
-  .map { position: relative; border-radius: 20px; aspect-ratio: 1; overflow: hidden; background: #e8ecf6; }
-  .map svg { width: 100%; height: 100%; display: block; }
-  .pin { position: absolute; left: 52%; top: 46%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
-  .pin span { background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; padding: 10px 14px; border-radius: 99px; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(11,19,38,.5); }
-  .pin i { width: 18px; height: 18px; border-radius: 50%; background: var(--lime); border: 4px solid var(--ink); margin-top: 8px; }
-  .mo .pin { opacity: 0; transform: translate(-50%, -130%); transition: opacity .6s ease .2s, transform .8s var(--ease) .2s; }
-  .mo .map.in .pin { opacity: 1; transform: translate(-50%, -100%); }
-
-  /* ---------- FAQ ---------- */
   .faq { padding-top: var(--gap); }
   .faq-grid { display: grid; gap: 14px; }
   @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 56px; } }
@@ -209,7 +195,7 @@
   @media (max-width: 899px) { footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
 
   /* ---------- Mobile reserve bar ---------- */
-  .dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 18px; background: rgba(255,255,255,.92); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--hair), 0 16px 36px -14px rgba(11,19,38,.35); transform: translateY(140%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; }
+  .dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 18px; background: rgba(255,255,255,.92); color: var(--ink); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 0 1px var(--hair), 0 16px 36px -14px rgba(26,16,20,.35); transform: translateY(140%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; }
   .dock.on { transform: none; visibility: visible; transition: transform .4s var(--ease); }
   .dock b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dock .btn { height: 44px; padding: 0 18px; font-size: 15px; }
@@ -234,65 +220,71 @@
 </svg>
 
 <header class="nav wrap">
-  <a href="/"><img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138"></a>
+  <a href="/"><img src="/assets/logos/am-red.png" alt="Afri-MasterClass" width="362" height="225"></a>
 </header>
 
 <main>
   <section class="ev wrap" id="event">
-    <div class="cover up"><img src="/assets/photos/duo-speaker.jpg" alt="A speaker at a past Music Business Network" width="715" height="742"></div>
+    <div class="cover up"><img src="/assets/am-cover.jpg" alt="Afri-MasterClass" width="768" height="768"></div>
     <div>
-      <h1 class="up" style="--dl:.08s">Music Business Network <span>30th Edition</span></h1>
+      <h1 class="up" style="--dl:.08s">Afri-MasterClass <span>2027</span></h1>
       <ul class="facts up" style="--dl:.16s">
-        <li><div><span class="cal" aria-hidden="true"><b>Jan</b><i>28</i></span><span><strong>Thursday 28 January</strong><small>From 18:00</small></span></div></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&query=Artistry+JHB+Sandton" target="_blank" rel="noopener"><span class="tile"><svg class="i"><use href="#pin"/></svg></span><span><strong>Artistry JHB</strong><small>Sandown, Sandton</small></span></a></li>
+        <li><div><span class="cal" aria-hidden="true"><b>Mar</b><i>31</i></span><span><strong>Wednesday 31 March 2027</strong><small>Time to be confirmed</small></span></div></li>
+        <li><div><span class="tile"><svg class="i"><use href="#pin"/></svg></span><span><strong>Venue to be confirmed</strong><small>Announced soon</small></span></div></li>
       </ul>
       <div class="reg up" id="rsvp" style="--dl:.24s">
-        <p class="seats" id="seats"><b>Free</b> · 250 seats</p>
+        <p class="seats" id="seats"><b>Limited seats</b></p>
         <svg class="seatmap" id="seatmap" viewBox="20 6 300 174" role="img" aria-label="Seating plan"></svg>
-        <a class="btn primary block" id="cta" href="https://wa.me/27643204303?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
+        <a class="btn primary block" id="cta" href="https://wa.me/27643204303?text=RSVP%20AM27"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
         <button class="btn soft block" type="button" data-ics><svg class="i"><use href="#cal"/></svg>Add to calendar</button>
       </div>
     </div>
   </section>
 
   <section class="about wrap" aria-label="About">
-    <p data-rv>Music Business Network is the monthly session of the Music Business Academy, the Johannesburg industry initiative founded by Gift Mdlalose. It brings accomplished practitioners into the room with artists, managers, students and emerging professionals for an evening of practical, direct conversation.</p>
+    <p data-rv>In 2027, Afri-MasterClass goes deeper: beyond inspiration, into transformation, innovation and economic opportunity. The creative industry, business, artificial intelligence and brand building, in one room, to shape the future of Africa&rsquo;s creative and business economy.</p>
   </section>
 
   <section class="split wrap" id="how">
     <div class="stage blue" data-rv>
       <div class="phone">
-        <div class="screen">
-          <video id="vid" src="/assets/video/rsvp-flow.mp4" poster="/assets/video/rsvp-flow.jpg" muted playsinline loop preload="metadata" aria-label="The WhatsApp RSVP flow, from reserving a seat to checking in at the door"></video>
+        <div class="screen" role="img" aria-label="Reserving a seat on WhatsApp"><div class="wa" aria-hidden="true">
+          <div class="wa-h"><i></i><b>Afri-MasterClass</b></div>
+          <div class="wa-c">
+            <div class="b o">RSVP AM27</div>
+            <div class="b">Hi Thandi, thank you for your interest in <strong>Afri-MasterClass</strong>.<br><br><strong>Wednesday 31 March 2027</strong><br>Seats are limited. Would you like to reserve a seat?</div>
+            <div class="bt">Reserve my seat</div>
+            <div class="b o">Reserve my seat</div>
+            <div class="tkt"><div><small>ADMIT ONE</small><b>2027 Edition</b></div><p>Your seat is confirmed, Thandi.</p></div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
     <div data-rv>
       <h2 class="sh">How it works</h2>
-      <ol class="steps" id="steps">
-        <li class="on"><button type="button"><svg class="i"><use href="#chat"/></svg>Reserve in one message</button></li>
-        <li><button type="button"><svg class="i"><use href="#ticket"/></svg>Your ticket, in the chat</button></li>
-        <li><button type="button"><svg class="i"><use href="#bell"/></svg>A reminder the day before</button></li>
-        <li><button type="button"><svg class="i"><use href="#scan"/></svg>Scan in at the door</button></li>
+      <ol class="steps">
+        <li><svg class="i"><use href="#chat"/></svg>Reserve in one message</li>
+        <li><svg class="i"><use href="#ticket"/></svg>Your ticket, in the chat</li>
+        <li><svg class="i"><use href="#bell"/></svg>A reminder the day before</li>
+        <li><svg class="i"><use href="#scan"/></svg>Scan in at the door</li>
       </ol>
     </div>
   </section>
 
   <section class="split rev wrap">
     <div class="stage soft" data-rv aria-hidden="true">
-      <div class="fan" data-io>
-        <img src="/assets/photos/panel-6.jpg" alt="" loading="lazy" decoding="async" style="--r:-12deg;--x:-56%">
-        <img src="/assets/photos/panel-7.jpg" alt="" loading="lazy" decoding="async" style="--r:12deg;--x:56%">
-        <img src="/assets/photos/panel-3.jpg" alt="" loading="lazy" decoding="async" style="--r:-5deg;--x:-26%">
-        <img src="/assets/photos/panel-2.jpg" alt="" loading="lazy" decoding="async" style="--r:5deg;--x:26%">
-        <img src="/assets/photos/panel-4.jpg" alt="" loading="lazy" decoding="async" style="--r:0deg;--x:0%">
+      <div class="topics" data-io>
+        <div class="card c1">Creative industry</div>
+        <div class="card c3" style="--fd:.1s">Business</div>
+        <div class="card c2" style="--fd:.2s">Artificial intelligence</div>
+        <div class="card c4" style="--fd:.3s">Brand building</div>
       </div>
     </div>
     <div data-rv>
       <h2 class="sh">Line-up coming soon</h2>
       <div class="acts">
         <a class="btn primary" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
-        <a class="btn soft" href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
     </div>
   </section>
@@ -300,100 +292,54 @@
   <section class="past">
     <h2 class="sh wrap" data-rv>Past editions</h2>
     <div class="mq"><div class="trk" id="trk">
-      <img src="/assets/photos/room-1.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-1.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/room-4.jpg" alt="Guests in the audience" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-5.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/room-3.jpg" alt="Guests networking" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-6.jpg" alt="Speaker at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/room-5.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-3.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/room-2.jpg" alt="Guest at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-7.jpg" alt="Speaker at a past edition" loading="lazy" decoding="async">
-      <img src="/assets/photos/room-6.jpg" alt="Guests in the audience" loading="lazy" decoding="async">
-      <img src="/assets/photos/panel-2.jpg" alt="Panel at a past edition" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-1.jpg" alt="The Afri-MasterClass stage at a past edition" width="480" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-2.jpg" alt="A speaker at a past edition" width="480" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-3.jpg" alt="Guests in the audience" width="943" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-4.jpg" alt="A guest with a certificate" width="480" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-5.jpg" alt="A speaker at a past edition" width="480" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-6.jpg" alt="A speaker at a past edition" width="900" height="600" loading="lazy" decoding="async">
+      <img src="/assets/photos/am-7.jpg" alt="A panellist at a past edition" width="480" height="600" loading="lazy" decoding="async">
     </div></div>
-  </section>
-
-  <section class="partners wrap">
-    <h2 class="sh" data-rv>Partners</h2>
-    <div class="logos blue" data-rv>
-      <img style="--h:40px" src="/assets/logos/w-samro.png" alt="SAMRO" loading="lazy">
-      <img style="--h:22px" src="/assets/logos/w-national-university.png" alt="National University" loading="lazy">
-      <img style="--h:16px" src="/assets/logos/w-artistry.png" alt="Artistry" loading="lazy">
-      <img style="--h:36px" src="/assets/logos/w-fnb.png" alt="FNB" loading="lazy">
-      <img style="--h:36px" src="/assets/logos/w-joburg.png" alt="City of Joburg" loading="lazy">
-      <img style="--h:36px" src="/assets/logos/w-arts-alive.png" alt="Arts Alive Joburg" loading="lazy">
-    </div>
-  </section>
-
-  <section class="venue wrap" id="venue">
-    <div data-rv>
-      <h2 class="sh">Artistry JHB</h2>
-      <p class="addr">Fredman Drive, Sandown, Sandton <button class="copy" id="copy" type="button" aria-label="Copy address"><svg class="i"><use href="#copy"/></svg></button></p>
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Artistry+JHB+Sandton" target="_blank" rel="noopener">Get directions</a>
-      <ul class="vinfo">
-        <li><svg class="i"><use href="#door"/></svg>Doors open<span>18:00</span></li>
-        <li><svg class="i"><use href="#mic"/></svg>Programme starts<span>19:00</span></li>
-        <li><svg class="i"><use href="#car"/></svg>Parking<span>On site</span></li>
-      </ul>
-    </div>
-    <div class="map" data-io aria-hidden="true">
-      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" fill="none">
-        <rect width="400" height="400" fill="#e8ecf6"/>
-        <path d="M-10 120L420 60M-10 300L420 250M80-10L140 410M260-10L300 410" stroke="#fff" stroke-width="14"/>
-        <path d="M-10 210C120 190 220 230 420 170" stroke="#fff" stroke-width="22"/>
-        <path d="M-10 210C120 190 220 230 420 170" stroke="#c9d3ee" stroke-width="2" stroke-dasharray="10 10"/>
-        <path d="M30-10L60 410M190-10L210 410M340-10L370 410M-10 30L420 10M-10 370L420 340" stroke="#fff" stroke-width="6"/>
-        <rect x="150" y="80" width="90" height="70" rx="6" fill="#d8e0f4"/>
-        <rect x="300" y="270" width="80" height="60" rx="6" fill="#d8e0f4"/>
-        <circle cx="70" cy="330" r="34" fill="#d3e3c4"/>
-      </svg>
-      <div class="pin"><span>Artistry JHB</span><i></i></div>
-    </div>
   </section>
 
   <section class="faq wrap" id="faq">
     <div class="faq-grid">
       <h2 class="sh" data-rv>FAQ</h2>
       <div data-rv style="--dl:.08s">
-        <details open><summary>Is it really free?<svg class="i"><use href="#chev"/></svg></summary><p>Yes. Entry is free, but seats are limited, so an RSVP is required.</p></details>
+        <details open><summary>Where is it?<svg class="i"><use href="#chev"/></svg></summary><p>The venue will be announced soon. Guests who reserve on WhatsApp hear first.</p></details>
         <details><summary>Do I need to download anything?<svg class="i"><use href="#chev"/></svg></summary><p>No. You RSVP in WhatsApp, which you already have. There is no form to fill in and no app to install.</p></details>
         <details><summary>How do I get my ticket?<svg class="i"><use href="#chev"/></svg></summary><p>As soon as you confirm, your ticket arrives in the WhatsApp chat, with a copy by email if you share your address. Show the QR code at the door.</p></details>
         <details><summary>Can I bring a friend?<svg class="i"><use href="#chev"/></svg></summary><p>Every guest needs their own seat. Send them this page and they can reserve in a few seconds.</p></details>
-        <details><summary>What if I can't make it any more?<svg class="i"><use href="#chev"/></svg></summary><p>Tap "I can't attend" on the reminder and your seat goes to the next person waiting.</p></details>
-        <details><summary>What time should I arrive?<svg class="i"><use href="#chev"/></svg></summary><p>Arrival is from 18:00 and the programme starts at 19:00. There is secure parking at the venue.</p></details>
+        <details><summary>What if I can't make it any more?<svg class="i"><use href="#chev"/></svg></summary><p>Reply "I can't attend" in the chat and your seat goes to the next person waiting.</p></details>
       </div>
     </div>
   </section>
 
   <section class="end" data-rv>
-    <h2>Thursday 28 January</h2>
-    <a class="btn primary" id="cta2" href="https://wa.me/27643204303?text=RSVP%20MBN30"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
+    <h2>Wednesday 31 March 2027</h2>
+    <a class="btn primary" id="cta2" href="https://wa.me/27643204303?text=RSVP%20AM27"><svg><use href="#wa"/></svg>Reserve on WhatsApp</a>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138" loading="lazy">
+      <img src="/assets/logos/am-light.png" alt="Afri-MasterClass" width="362" height="225" loading="lazy">
       <ul class="f-links">
-        <li><a href="https://wa.me/27643204303?text=RSVP%20MBN30">Reserve a seat</a></li>
+        <li><a href="https://wa.me/27643204303?text=RSVP%20AM27">Reserve a seat</a></li>
         <li><button type="button" data-ics>Add to calendar</button></li>
-        <li><a href="#venue">Venue</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="/door.html">Door scanner</a></li>
         <li><a href="/dashboard.html">Dashboard</a></li>
       </ul>
     </div>
-    <p class="f-bot">Concept demo by Ntombii Communications, prepared for Music Business Academy. Not affiliated with or endorsed by Music Business Academy or its partners. The event date is a placeholder.</p>
+    <p class="f-bot">Concept demo by Ntombii Communications, prepared for Afri-MasterClass. Not affiliated with or endorsed by Afri-MasterClass or its partners.</p>
   </div>
 </footer>
 
 <div class="dock" id="dock">
-  <b>Thu 28 Jan · Free</b>
-  <a class="btn primary" href="https://wa.me/27643204303?text=RSVP%20MBN30">Reserve</a>
+  <b>Wed 31 Mar 2027</b>
+  <a class="btn primary" href="https://wa.me/27643204303?text=RSVP%20AM27">Reserve</a>
 </div>
 
 <script>
@@ -437,64 +383,30 @@
   /* Live seat count */
   fetch("/api/going").then(r => r.json()).then(d => {
     if (d.going == null) return;
-    $("#seats").innerHTML = `<b>Free</b> · ${d.left} of ${d.capacity} seats left`;
+    $("#seats").innerHTML = `<b>${d.left} of ${d.capacity}</b> seats left`;
     seats.forEach((s, i) => s.c.classList.toggle("tk", i < d.going));
   }).catch(() => {});
 
   /* Add to calendar (.ics) */
   function ics() {
-    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MBN RSVP demo//EN", "BEGIN:VEVENT",
-      "UID:mbn30-20270128@mbn-rsvp-demo", "DTSTAMP:20261209T000000Z", "DTSTART:20270128T160000Z", "DTEND:20270128T200000Z",
-      "SUMMARY:Music Business Network: 30th Edition", "LOCATION:Artistry JHB\\, Fredman Drive\\, Sandown\\, Sandton",
-      "DESCRIPTION:Arrival 18:00\\, programme 19:00. Free entry\\, limited seats. RSVP: https://wa.me/27643204303?text=RSVP%20MBN30",
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Afri-MasterClass RSVP demo//EN", "BEGIN:VEVENT",
+      "UID:am27-20270331@am-rsvp-demo", "DTSTAMP:20261210T000000Z", "DTSTART;VALUE=DATE:20270331", "DTEND;VALUE=DATE:20270401",
+      "SUMMARY:Afri-MasterClass 2027", "LOCATION:Venue to be confirmed",
+      "DESCRIPTION:Venue and time to be confirmed. RSVP: https://wa.me/27643204303?text=RSVP%20AM27",
       "END:VEVENT", "END:VCALENDAR"];
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" }));
-    a.download = "mbn-30th-edition.ics"; a.click();
+    a.download = "afri-masterclass-2027.ics"; a.click();
   }
   $$("[data-ics]").forEach(b => b.addEventListener("click", ics));
-
-  /* Copy venue address */
-  $("#copy").addEventListener("click", e => {
-    const b = e.currentTarget;
-    navigator.clipboard?.writeText("Artistry JHB, Fredman Drive, Sandown, Sandton").then(() => {
-      b.dataset.done = ""; setTimeout(() => delete b.dataset.done, 1600);
-    });
-  });
-
-  /* Video steps follow playback; tapping a step jumps to it.
-     SEG must match the scene times in mbn-live/video/rsvp-flow/index.html. */
-  (() => {
-    const vid = $("#vid"), steps = $$("#steps li"), SEG = [0, 12.4, 14.6, 16.6, 20.4];
-    let raf = 0;
-    function sync() {
-      const t = vid.currentTime; let i = 3;
-      for (let k = 0; k < 4; k++) if (t >= SEG[k] && t < SEG[k + 1]) { i = k; break; }
-      steps.forEach((li, k) => li.classList.toggle("on", k === i));
-      steps[i].style.setProperty("--sp", clamp01((t - SEG[i]) / (SEG[i + 1] - SEG[i])).toFixed(3));
-    }
-    const loop = () => { sync(); raf = vid.paused ? 0 : requestAnimationFrame(loop); };
-    vid.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(loop); });
-    vid.addEventListener("seeked", sync);
-    steps.forEach((li, i) => li.querySelector("button").addEventListener("click", () => {
-      vid.currentTime = SEG[i] + .05; vid.play().catch(() => {}); sync();
-      // On phones the steps sit below the video, so bring the phone back into view
-      const r = vid.getBoundingClientRect();
-      if (r.top < -r.height * .3 || r.bottom > innerHeight + r.height * .3) vid.closest(".stage").scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "center" });
-    }));
-    new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) vid.pause();
-      else if (motion && e.intersectionRatio >= .15) vid.play().catch(() => {});
-    }, { threshold: [0, .15] }).observe(vid);
-  })();
-
-  /* Past editions: repeat the photos once so the CSS loop is seamless */
-  if (motion) { const t = $("#trk"); t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')); }
 
   /* Fade sections in as they scroll into view */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: "0px 0px -5% 0px" });
+  /* Past editions: repeat the photos once so the CSS loop is seamless */
+  if (motion) { const t = $("#trk"); t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')); }
+
   $$("[data-rv], [data-io]").forEach(el => motion ? io.observe(el) : el.classList.add("in"));
 </script>
 </body>
