@@ -1,128 +1,464 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1736">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
 <title>Dashboard · MBN 30th Edition</title>
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");</script>
 <style>
-.bar{background:var(--navy-900);color:#fff}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo img{display:block;height:30px;width:auto}
-.gate .logo img{height:44px;margin:0 auto}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a9b3cc}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,219,45,.18);animation:p 2s infinite}
-@keyframes p{50%{box-shadow:0 0 0 7px rgba(200,219,45,0)}}
-.hero{background:var(--navy-900);color:#fff;padding:20px 0 30px}
-.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
-.hero p{color:#a9b3cc;font-size:14px;margin-top:4px}
-.cap{margin-top:24px}
-.cap .track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;display:flex}
-.cap .track i{height:100%;transition:width .6s ease}
-.cap .legend{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:10px;font-size:13px;color:#c3cbe0}
-.cap .legend span{display:inline-flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
-main{padding:22px 0 40px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.kpi{padding:18px}
-.kpi small{font-size:13px;color:var(--muted);font-weight:500}
-.kpi b{display:block;font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
-.cols{display:grid;gap:12px;margin-top:12px}
-@media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
-.panel{padding:20px}
-.panel h3{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-.role{display:grid;grid-template-columns:140px 1fr 28px;gap:12px;align-items:center;font-size:13px;margin-bottom:12px}
-.role .t{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}.role .t i{display:block;height:100%;background:var(--navy-800);border-radius:99px}
-.role b{text-align:right;font-weight:600}
-.feed div{display:flex;gap:12px;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line-2)}
-.feed div:last-child{border-bottom:0}.feed b{font-weight:600}.feed small{color:var(--subtle);margin-left:auto;white-space:nowrap}
-.empty{color:var(--subtle);font-size:13px}
-.table{margin-top:12px;padding:0;overflow:hidden}
-.table .panel{padding-bottom:4px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:12px 20px;border-top:1px solid var(--line-2);white-space:nowrap}
-th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);background:#fafafa}
-td.n{font-weight:500}td.m{color:var(--muted);font-variant-numeric:tabular-nums}
-.tools{display:flex;gap:8px}
-</style></head><body>
+  @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Host Grotesk"; src: url(/assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
-<div class="gate" id="pinBox"><div class="gate-box">
-  <span class="logo"><img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138"></span>
-  <h1>Dashboard</h1>
-  <input class="field" id="pin" placeholder="PIN" aria-label="PIN" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
-  <button class="btn btn-primary btn-block" onclick="savePin()">Continue</button>
-  <div class="err" id="pinErr"></div>
-</div></div>
+  :root {
+    --ink: #0b1326; --ink-2: #2a3248; --muted: #646b7d; --faint: #9aa1b2; --hair: rgba(11,19,38,.1);
+    --lime: #c8db2d; --royal: #1a4ce6; --royal-2: #1440c4; --deep: #04217f;
+    --grey: #f2f4f8; --grey-2: #e5e9f1; --tint: #eef1f8;
+    --ok: #15803d; --ok-bg: #e7f5ec; --warn: #a15c07; --warn-bg: #fdf2e1; --bad: #b42318; --bad-bg: #fdecea;
+    --font: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.22,.8,.24,1);
+    --blue: radial-gradient(900px 800px at 80% 25%, #1f5cff 0%, #0a3cc9 45%, #04217f 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { font-family: var(--font); color: var(--ink); background: #fff; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; }
+  svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 900px) { .wrap { padding: 0 32px; } }
 
-<div class="bar"><div class="wrap">
-  <a class="logo" href="/"><img src="/assets/logos/mba-white.png" alt="Music Business Academy" width="368" height="138"></a>
-  <span class="live">Live</span>
-</div></div>
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background .2s ease; }
+  .btn.primary { background: var(--royal); } .btn.primary:hover { background: var(--royal-2); }
+  .btn.soft { background: var(--grey); color: var(--ink); } .btn.soft:hover { background: var(--grey-2); }
+  .btn.sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+  .btn:disabled { opacity: .45; cursor: default; }
 
-<section class="hero"><div class="wrap">
-  <h1>30th Edition</h1>
-  <p id="sub">&nbsp;</p>
-  <div class="cap">
-    <div class="track"><i id="bIn" style="background:var(--lime)"></i><i id="bR" style="background:#5d78c4"></i></div>
-    <div class="legend">
-      <span><span><i class="dot" style="background:var(--lime)"></i>Checked in</span>&nbsp;&nbsp;<span><i class="dot" style="background:#5d78c4"></i>Confirmed</span></span>
-      <span id="left"></span>
+  /* ---------- PIN gate ---------- */
+  .gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: #fff; }
+  .gate form { width: 100%; max-width: 320px; display: grid; gap: 12px; text-align: center; }
+  .gate img { height: 40px; width: auto; margin: 0 auto 16px; }
+  .gate h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
+  .field { height: 50px; width: 100%; padding: 0 16px; border-radius: 12px; border: 1px solid var(--grey-2); background: var(--grey); font-size: 18px; text-align: center; letter-spacing: .2em; }
+  .field:focus { outline: none; border-color: var(--royal); background: #fff; }
+  .gate .btn { height: 50px; }
+  .err { min-height: 20px; font-size: 14px; color: var(--bad); }
+  .authed .gate { display: none; }
+
+  /* ---------- Top bar ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .top img { height: 26px; width: auto; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a55a; }
+  .mo .live::before { animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,165,90,.35); } 70%, 100% { box-shadow: 0 0 0 8px rgba(34,165,90,0); } }
+  .live.off { color: var(--bad); } .live.off::before { background: var(--bad); animation: none; }
+
+  /* ---------- Hero: headline numbers and the seat map ---------- */
+  .hero { position: relative; overflow: hidden; border-radius: 20px; background: var(--blue); color: #fff; padding: 22px 20px 18px; display: grid; gap: 18px; }
+  .hero h1 { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); }
+  .big { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+  .big b { font-size: clamp(56px, 16vw, 84px); font-weight: 600; letter-spacing: -.045em; line-height: .95; font-variant-numeric: tabular-nums; }
+  .big span { font-size: 20px; font-weight: 500; color: rgba(255,255,255,.85); }
+  .left { margin-top: 6px; font-size: 15px; color: rgba(255,255,255,.75); }
+  .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden; display: flex; margin-top: 18px; }
+  .bar i { height: 100%; width: 0; }
+  .mo .bar i { transition: width .8s var(--ease); }
+  .bar .in { background: var(--lime); } .bar .cf { background: #fff; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.8); }
+  .key span { display: inline-flex; align-items: center; gap: 7px; }
+  .key i { width: 9px; height: 9px; border-radius: 50%; }
+  .seatmap { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+  .seatmap .stg { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 8; stroke-linecap: round; }
+  .st { fill: transparent; stroke: rgba(255,255,255,.32); stroke-width: 1.1; }
+  .mo .st { transition: fill .7s ease, stroke .7s ease; }
+  .st.tk { fill: #fff; stroke: #fff; }
+  .st.in { fill: var(--lime); stroke: var(--lime); }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 40px; padding: 34px 36px; }
+  }
+
+  /* ---------- Stat tiles ---------- */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding: 16px; border-radius: 16px; background: var(--grey); text-align: left; transition: background .2s ease; }
+  button.stat:hover { background: var(--grey-2); }
+  .stat small { display: block; font-size: 14px; color: var(--muted); }
+  .stat b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .stat b.warn { color: var(--warn); }
+
+  /* ---------- Tabs ---------- */
+  .tabs { display: flex; gap: 4px; margin-top: 28px; padding: 4px; border-radius: 14px; background: var(--grey); overflow-x: auto; scrollbar-width: none; scroll-margin-top: 12px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 1 0 auto; height: 40px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11,19,38,.08), 0 0 0 1px var(--hair); }
+  @media (max-width: 430px) { .tabs button { padding: 0 8px; font-size: 14px; } .tabs em { margin-left: 4px; } }
+  .tabs em { font-style: normal; color: var(--faint); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .pane { padding-top: 16px; }
+  .pane[hidden] { display: none; }
+  .pane-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .pane-head h2 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .pane-head .acts { display: flex; gap: 8px; }
+
+  /* ---------- Guest list ---------- */
+  .find { display: grid; gap: 10px; margin-bottom: 8px; }
+  @media (min-width: 760px) { .find { grid-template-columns: 300px minmax(0, 1fr); align-items: center; } }
+  .search { position: relative; display: block; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); }
+  .search input { width: 100%; height: 42px; padding: 0 14px 0 40px; border-radius: 12px; border: 1px solid var(--grey-2); background: #fff; font-size: 15px; }
+  .search input:focus { outline: none; border-color: var(--royal); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; height: 34px; padding: 0 13px; border-radius: 99px; border: 1px solid var(--grey-2); font-size: 14px; color: var(--muted); }
+  .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .rows { border-top: 1px solid var(--hair); }
+  .row { border-bottom: 1px solid var(--hair); }
+  .row summary { list-style: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 2px; cursor: pointer; }
+  .row summary::-webkit-details-marker { display: none; }
+  .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--deep); font-size: 14px; font-weight: 600; }
+  .who { min-width: 0; }
+  .who b { display: block; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who small { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--grey); color: var(--muted); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.info { background: var(--tint); color: var(--royal); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .more { padding: 4px 2px 18px 54px; display: grid; gap: 16px; }
+  @media (min-width: 760px) { .more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .facts { display: grid; gap: 8px; font-size: 14px; align-content: start; }
+  .facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .facts a { color: var(--royal); }
+  .tl { list-style: none; font-size: 14px; }
+  .tl li { position: relative; padding: 0 0 12px 18px; }
+  .tl li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--grey-2); }
+  .tl li::after { content: ""; position: absolute; left: 3px; top: 16px; bottom: 0; width: 1px; background: var(--grey-2); }
+  .tl li:last-child::after { display: none; }
+  .tl li:last-child::before { background: var(--royal); }
+  .tl small { display: block; color: var(--faint); font-size: 12px; }
+  .empty { padding: 28px 2px; color: var(--muted); font-size: 15px; }
+
+  /* ---------- Mailing list ---------- */
+  .mrow { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--hair); }
+  .mrow .ct { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; min-width: 0; }
+  .mrow .ct a { color: var(--royal); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .mrow .ct span { color: var(--faint); }
+  @media (min-width: 900px) {
+    .mrow { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.4fr); }
+    .mrow .ct { grid-column: 3; justify-content: flex-end; }
+  }
+
+  /* ---------- Questions ---------- */
+  .q { padding: 14px 2px; border-bottom: 1px solid var(--hair); display: grid; gap: 8px; }
+  .q p { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+  .q .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+
+  /* ---------- Activity ---------- */
+  .cols { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1.3fr; gap: 48px; } }
+  .cols h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  .role { display: grid; grid-template-columns: minmax(0, 150px) 1fr 28px; gap: 12px; align-items: center; font-size: 14px; padding: 7px 0; }
+  .role .t { height: 8px; border-radius: 99px; background: var(--grey); overflow: hidden; }
+  .role .t i { display: block; height: 100%; border-radius: 99px; background: var(--royal); }
+  .role b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .feed div { display: flex; gap: 12px; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  .feed div:last-child { border-bottom: 0; }
+  .feed span { min-width: 0; overflow-wrap: anywhere; }
+  .feed small { margin-left: auto; color: var(--faint); white-space: nowrap; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 48px; padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; }
+  .links a, .links button { color: var(--muted); } .links a:hover, .links button:hover { color: var(--ink); }
+  .fine { margin-top: 14px; font-size: 12px; color: var(--faint); max-width: 640px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+</svg>
+
+<div class="gate" id="gate">
+  <form id="pinForm">
+    <img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138">
+    <h1>Dashboard</h1>
+    <input class="field" id="pin" placeholder="PIN" aria-label="PIN" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required>
+    <button class="btn primary" type="submit">Continue</button>
+    <p class="err" id="pinErr" role="alert"></p>
+  </form>
+</div>
+
+<header class="top wrap">
+  <a href="/"><img src="/assets/logos/mba-dark.png" alt="Music Business Academy" width="368" height="138"></a>
+  <span class="live" id="live">Live</span>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="Seats">
+    <div>
+      <h1 id="sub">30th Edition</h1>
+      <div class="big"><b id="nGoing">0</b><span>going</span></div>
+      <p class="left" id="nLeft">&nbsp;</p>
+      <div class="bar" aria-hidden="true"><i class="in" id="barIn"></i><i class="cf" id="barCf"></i></div>
+      <div class="key">
+        <span><i style="background:var(--lime)"></i>Checked in</span>
+        <span><i style="background:#fff"></i>Confirmed</span>
+        <span><i style="box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)"></i>Open</span>
+      </div>
     </div>
-  </div>
-</div></section>
+    <svg class="seatmap" id="seatmap" viewBox="20 6 300 174" role="img" aria-label="Seating plan"></svg>
+  </section>
 
-<main><div class="wrap">
-  <div class="kpis">
-    <div class="card kpi"><small>Confirmed</small><b id="kR">0</b></div>
-    <div class="card kpi"><small>Checked in</small><b id="kC">0</b></div>
-    <div class="card kpi"><small>Released</small><b id="kX">0</b></div>
-    <div class="card kpi"><small>Opted in</small><b id="kO">0</b></div>
-  </div>
-
-  <div class="cols">
-    <div class="card panel"><h3>Roles</h3><div id="roles"></div></div>
-    <div class="card panel"><h3>Activity</h3><div class="feed" id="feed"><p class="empty">No RSVPs yet.</p></div></div>
+  <div class="stats">
+    <button class="stat" type="button" data-go="guests" data-filter="checked in"><small>Checked in</small><b id="sIn">0</b></button>
+    <button class="stat" type="button" data-go="mailing"><small>Mailing list</small><b id="sMail">0</b></button>
+    <button class="stat" type="button" data-go="questions"><small>Need an answer</small><b id="sQ">0</b></button>
+    <button class="stat" type="button" data-go="guests" data-filter="in progress"><small>In progress</small><b id="sProg">0</b></button>
   </div>
 
-  <div class="card table">
-    <div class="panel"><h3>Guest list
-      <span class="tools">
-        <a class="btn btn-outline btn-sm" href="/door.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg>Door scanner</a>
-        <a class="btn btn-dark btn-sm" id="csv" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Export CSV</a>
-      </span></h3></div>
-    <div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div>
-  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-guests" aria-controls="guests" aria-selected="true">Guests<em id="cG">0</em></button>
+    <button role="tab" id="tab-mailing" aria-controls="mailing" aria-selected="false">Mailing list<em id="cM">0</em></button>
+    <button role="tab" id="tab-questions" aria-controls="questions" aria-selected="false">Questions<em id="cQ">0</em></button>
+    <button role="tab" id="tab-activity" aria-controls="activity" aria-selected="false">Activity</button>
+  </nav>
 
-  <p class="fine" style="margin-top:20px">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Music Business Academy.</p>
-</div></main>
+  <section class="pane" id="guests" role="tabpanel" aria-labelledby="tab-guests">
+    <div class="find">
+      <label class="search"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Search guests" aria-label="Search guests"></label>
+      <div class="chips" id="chips">
+        <button type="button" data-f="" aria-pressed="true">All</button>
+        <button type="button" data-f="confirmed" aria-pressed="false">Confirmed</button>
+        <button type="button" data-f="checked in" aria-pressed="false">Checked in</button>
+        <button type="button" data-f="in progress" aria-pressed="false">In progress</button>
+        <button type="button" data-f="released" aria-pressed="false">Released</button>
+      </div>
+    </div>
+    <div class="rows" id="gList"></div>
+  </section>
+
+  <section class="pane" id="mailing" role="tabpanel" aria-labelledby="tab-mailing" hidden>
+    <div class="pane-head">
+      <h2 id="mHead">Mailing list</h2>
+      <div class="acts">
+        <button class="btn soft sm" type="button" id="copyEmails"><svg class="i"><use href="#copy"/></svg><span>Copy emails</span></button>
+        <a class="btn primary sm" id="mCsv" href="#"><svg class="i"><use href="#down"/></svg>Export</a>
+      </div>
+    </div>
+    <div class="rows" id="mList"></div>
+  </section>
+
+  <section class="pane" id="questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+    <div class="rows" id="qList"></div>
+  </section>
+
+  <section class="pane" id="activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+    <div class="cols">
+      <div><h3>Roles</h3><div id="roles"></div></div>
+      <div><h3>Latest</h3><div class="feed" id="feed"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="/door.html">Door scanner</a>
+      <a id="allCsv" href="#">Export all guests</a>
+      <a href="/">Event page</a>
+      <button type="button" id="signOut">Sign out</button>
+    </div>
+    <p class="fine">Concept demo by Ntombii Communications. Not affiliated with or endorsed by Music Business Academy or its partners.</p>
+  </footer>
+</main>
 
 <script>
-let PIN=localStorage.mbnPin||"";if(PIN)pinBox.style.display="none";
-async function savePin(){
-  const p=document.getElementById("pin").value.trim(); if(!p) return;
-  const r=await fetch("/api/stats?pin="+encodeURIComponent(p));
-  if(r.status===401){pinErr.textContent="That PIN isn't right. Try again.";return}
-  PIN=p;localStorage.mbnPin=p;pinBox.style.display="none";load();
-}
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return"Just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";return new Date(t).toLocaleDateString()}
-async function load(){
-  const r=await fetch("/api/stats?pin="+encodeURIComponent(PIN));
-  if(r.status===401){localStorage.removeItem("mbnPin");location.reload();return}
-  const s=await r.json(),cap=s.event.capacity;
-  sub.textContent=`${s.event.dateLong} · ${s.event.venueShort} · ${cap} seats`;
-  kR.textContent=s.rsvps;kC.textContent=s.checkedIn;kX.textContent=s.released;kO.textContent=s.optIn;
-  bIn.style.width=s.checkedIn/cap*100+"%";bR.style.width=Math.max(0,s.rsvps-s.checkedIn)/cap*100+"%";
-  left.textContent=`${Math.max(0,cap-s.rsvps)} left`;
-  const max=Math.max(1,...s.roles.map(x=>x.count));
-  roles.innerHTML=s.roles.map(x=>`<div class="role"><span>${esc(x.title)}</span><div class="t"><i style="width:${x.count/max*100}%"></i></div><b>${x.count}</b></div>`).join("");
-  if(s.feed.length)feed.innerHTML=s.feed.slice(0,8).map(f=>`<div><span><b>${esc(f.name)}</b> ${esc(f.what)}</span><small>${ago(f.at)}</small></div>`).join("");
-  const st=g=>g.state==="confirmed"?(g.checkedInAt?'<span class="pill ok">Checked in</span>':'<span class="pill info">Confirmed</span>'):g.state==="released"?'<span class="pill bad">Released</span>':g.state==="declined"?'<span class="pill">Declined</span>':'<span class="pill warn">In progress</span>';
-  list.innerHTML=s.guests.map(g=>`<tr><td class="n">${esc(g.name)}</td><td>${esc(g.role||"—")}</td><td class="m">${esc(g.phone)}</td><td>${st(g)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No guests yet.</td></tr>';
-  csv.href="/api/stats?csv=1&pin="+encodeURIComponent(PIN);
-}
-if(PIN)load();setInterval(()=>PIN&&load(),4000);
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const initials = (n) => (n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  const day = (t) => (t ? new Date(t).toLocaleDateString("en-ZA", { day: "numeric", month: "short" }) : "");
+  const when = (t) => new Date(t).toLocaleString("en-ZA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const ago = (t) => { const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? "Just now" : s < 3600 ? Math.floor(s / 60) + " min ago" : s < 86400 ? Math.floor(s / 3600) + " h ago" : day(t); };
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const motion = document.documentElement.classList.contains("mo");
+
+  let PIN = localStorage.mbnPin || "", data = null, last = "", filter = "";
+  const open = new Set();
+
+  /* ---------- Seat map: the same plan as the event page ---------- */
+  const NS = "http://www.w3.org/2000/svg", seats = [];
+  (() => {
+    let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const map = $("#seatmap"), CX = 170, CY = -380, GAP = 11, AISLE = 8, SR = 398, SA = .2;
+    const stage = document.createElementNS(NS, "path");
+    stage.setAttribute("class", "stg");
+    stage.setAttribute("d", `M${CX - SR * Math.sin(SA)} ${CY + SR * Math.cos(SA)}A${SR} ${SR} 0 0 0 ${CX + SR * Math.sin(SA)} ${CY + SR * Math.cos(SA)}`);
+    map.append(stage);
+    for (let r = 0; r < 10; r++) {
+      const R = 432 + r * 14;
+      for (let k = 0; k < 25; k++) {
+        const a = ((k - 12) * GAP + (k < 7 ? -AISLE : k > 17 ? AISLE : 0)) / R;
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", (CX + R * Math.sin(a)).toFixed(2));
+        c.setAttribute("cy", (CY + R * Math.cos(a)).toFixed(2));
+        c.setAttribute("r", 4.1); c.setAttribute("class", "st");
+        map.append(c); seats.push({ c, score: r + Math.abs(k - 12) * .2 + rnd() * 4 });
+      }
+    }
+    seats.sort((a, b) => a.score - b.score);
+  })();
+
+  /* ---------- PIN ---------- */
+  async function fetchStats(pin) {
+    const r = await fetch("/api/stats?pin=" + encodeURIComponent(pin), { cache: "no-store" });
+    if (r.status === 401) return null;
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  $("#pinForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = $("#pin").value.trim();
+    const s = await fetchStats(p).catch(() => undefined);
+    if (s === null) { $("#pinErr").textContent = "That PIN isn't right."; return; }
+    if (!s) { $("#pinErr").textContent = "Couldn't connect. Try again."; return; }
+    PIN = p; localStorage.mbnPin = p; document.body.classList.add("authed"); render(s);
+  });
+  $("#signOut").addEventListener("click", () => { localStorage.removeItem("mbnPin"); location.reload(); });
+
+  /* ---------- Tabs ---------- */
+  function show(name) {
+    $$(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.getAttribute("aria-controls") === name));
+    $$(".pane").forEach((p) => (p.hidden = p.id !== name));
+    history.replaceState(null, "", "#" + name);
+  }
+  $$(".tabs button").forEach((b) => b.addEventListener("click", () => show(b.getAttribute("aria-controls"))));
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.filter != null) setFilter(b.dataset.filter);
+    show(b.dataset.go);
+    $(".tabs").scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
+  }));
+  if (["guests", "mailing", "questions", "activity"].includes(location.hash.slice(1))) show(location.hash.slice(1));
+
+  /* ---------- Guest list ---------- */
+  function setFilter(f) {
+    filter = f;
+    $$("#chips button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
+    guests();
+  }
+  $$("#chips button").forEach((b) => b.addEventListener("click", () => setFilter(b.dataset.f)));
+  $("#q").addEventListener("input", () => guests());
+
+  const PILL = { "checked in": "ok", confirmed: "info", "in progress": "warn", released: "bad" };
+  const pill = (s) => `<span class="pill ${PILL[s] || ""}">${esc(cap1(s))}</span>`;
+  const link = (kind, v, on) => (on ? `<a href="${kind}:${esc(v)}">${esc(v)}</a>` : esc(v));
+
+  function guests() {
+    if (!data) return;
+    const q = $("#q").value.trim().toLowerCase();
+    const list = data.guests.filter((g) =>
+      (!filter || g.status === filter || (filter === "confirmed" && g.status === "checked in")) &&
+      (!q || [g.name, g.role, g.phone, g.email, g.code].some((v) => String(v || "").toLowerCase().includes(q))));
+    $("#gList").innerHTML = list.map((g) => `
+      <details class="row" data-id="${g.id}"${open.has(g.id) ? " open" : ""}>
+        <summary>
+          <span class="av" aria-hidden="true">${esc(initials(g.name))}</span>
+          <span class="who"><b>${esc(g.name)}</b><small>${esc(g.role || "No role yet")} · ${esc(day(g.since))}</small></span>
+          ${pill(g.status)}
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <div><dt>Phone</dt><dd>${link("tel", g.phone, g.optin)}</dd></div>
+            <div><dt>Email</dt><dd>${g.email ? link("mailto", g.email, g.optin) : "Not shared"}</dd></div>
+            <div><dt>Ticket</dt><dd>${g.code ? esc(g.code) : "None yet"}</dd></div>
+            <div><dt>Mailing list</dt><dd>${g.optin ? "Yes" : "No"}</dd></div>
+          </dl>
+          <ul class="tl">${g.history.map((h) => `<li>${esc(cap1(h.what))}<small>${esc(when(h.at))}</small></li>`).join("") || "<li>Nothing yet</li>"}</ul>
+        </div>
+      </details>`).join("") || `<p class="empty">${data.guests.length ? "No guests match." : "No guests yet."}</p>`;
+  }
+  $("#gList").addEventListener("toggle", (e) => {
+    const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+    e.target.open ? open.add(id) : open.delete(id);
+  }, true);
+
+  /* ---------- Copy emails ---------- */
+  $("#copyEmails").addEventListener("click", (e) => {
+    const b = e.currentTarget, list = data ? data.guests.filter((g) => g.optin && g.email).map((g) => g.email) : [];
+    if (!list.length || !navigator.clipboard) return;
+    navigator.clipboard.writeText(list.join(", ")).then(() => {
+      b.lastElementChild.textContent = "Copied";
+      setTimeout(() => (b.lastElementChild.textContent = "Copy emails"), 1600);
+    });
+  });
+
+  /* ---------- Render ---------- */
+  function render(s) {
+    const json = JSON.stringify(s);
+    if (json === last) return;
+    last = json; data = s;
+    const cap = s.event.capacity, going = s.rsvps, inn = s.checkedIn;
+    const openQ = s.questions.filter((q) => q.open).length;
+    const mail = s.guests.filter((g) => g.optin);
+
+    $("#sub").textContent = `30th Edition · ${s.event.dateLong.replace(/ \d{4}$/, "")}`;
+    $("#nGoing").textContent = going;
+    $("#nLeft").textContent = `${Math.max(0, cap - going)} of ${cap} seats left`;
+    $("#barIn").style.width = (inn / cap) * 100 + "%";
+    $("#barCf").style.width = (Math.max(0, going - inn) / cap) * 100 + "%";
+    seats.forEach((x, i) => { x.c.classList.toggle("in", i < inn); x.c.classList.toggle("tk", i >= inn && i < going); });
+
+    $("#sIn").textContent = inn;
+    $("#sMail").textContent = s.optIn;
+    $("#sQ").textContent = openQ; $("#sQ").classList.toggle("warn", openQ > 0);
+    $("#sProg").textContent = s.inProgress;
+    $("#cG").textContent = s.guests.length; $("#cM").textContent = s.optIn; $("#cQ").textContent = s.questions.length;
+
+    guests();
+
+    $("#mHead").textContent = `${mail.length} ${mail.length === 1 ? "contact" : "contacts"}`;
+    $("#copyEmails").disabled = !mail.some((g) => g.email);
+    $("#mList").innerHTML = mail.map((g) => `
+      <div class="mrow">
+        <span class="av" aria-hidden="true">${esc(initials(g.name))}</span>
+        <span class="who"><b>${esc(g.name)}</b><small>${esc(g.role || "")}</small></span>
+        <span class="ct"><a href="tel:${esc(g.phone)}">${esc(g.phone)}</a>${g.email ? `<a href="mailto:${esc(g.email)}">${esc(g.email)}</a>` : "<span>No email</span>"}</span>
+      </div>`).join("") || '<p class="empty">No one has joined yet.</p>';
+
+    $("#qList").innerHTML = s.questions.map((q) => `
+      <div class="q">
+        <p>${esc(q.text)}</p>
+        <div class="meta"><span>${esc(q.name)} · ${esc(ago(q.at))}</span>${q.open ? '<span class="pill warn">Needs an answer</span>' : '<span class="pill">Answered by the bot</span>'}</div>
+      </div>`).join("") || '<p class="empty">No questions yet.</p>';
+
+    const max = Math.max(1, ...s.roles.map((r) => r.count));
+    $("#roles").innerHTML = s.roles.map((r) => `<div class="role"><span>${esc(r.title)}</span><div class="t"><i style="width:${(r.count / max) * 100}%"></i></div><b>${r.count}</b></div>`).join("");
+    $("#feed").innerHTML = s.feed.slice(0, 12).map((f) => `<div><span><b>${esc(f.name)}</b> ${esc(f.what)}</span><small>${esc(ago(f.at))}</small></div>`).join("") || '<p class="empty">Nothing yet.</p>';
+
+    const enc = encodeURIComponent(PIN);
+    $("#mCsv").href = `/api/stats?csv=mailing&pin=${enc}`;
+    $("#allCsv").href = `/api/stats?csv=1&pin=${enc}`;
+  }
+
+  async function tick() {
+    if (!PIN) return;
+    try {
+      const s = await fetchStats(PIN);
+      if (s === null) { localStorage.removeItem("mbnPin"); location.reload(); return; }
+      $("#live").classList.remove("off"); $("#live").textContent = "Live";
+      document.body.classList.add("authed"); render(s);
+    } catch { $("#live").classList.add("off"); $("#live").textContent = "Offline"; }
+  }
+  if (PIN) { document.body.classList.add("authed"); tick(); }
+  setInterval(tick, 5000);
 </script>
-</body></html>
+</body>
+</html>

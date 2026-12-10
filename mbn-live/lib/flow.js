@@ -95,6 +95,16 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, a
     return both(store.saveGuest(g), wa.text(waId, "Your RSVP has been cleared. Send *RSVP* whenever you'd like to start again."));
   }
 
+  // --- leave the mailing list (the opt-in question promises this) ---
+  if (KW === "STOP" || KW === "UNSUBSCRIBE") {
+    if (g?.optin) {
+      g.optin = false;
+      log(g, "left the mailing list");
+      await store.saveGuest(g);
+    }
+    return wa.text(waId, `Done. We won't send you news about future events.${g?.state === "confirmed" ? " Your seat is still reserved." : ""}`);
+  }
+
   // --- start / restart ---
   if (!g || g.state === "new" || g.state === "declined" || g.state === "released") {
     const starting = !g || T.includes("RSVP") || g.state === "new";
@@ -183,6 +193,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, a
       g.confirmedAt = new Date().toISOString();
       g.checkedInAt = null;
       log(g, `confirmed · ${g.role}`);
+      if (g.optin) log(g, "joined the mailing list");
       const [sentEmail] = await Promise.all([
         g.email ? email(g, ticketUrl(g.code), qrUrl(g.code)) : false,
         store.saveGuest(g),
