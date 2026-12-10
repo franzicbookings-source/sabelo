@@ -22,7 +22,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `index.html` is the landing page, with its CSS and JS inline.
   - `door.html` is the door scanner and `dashboard.html` is the organiser dashboard. Both use `styles.css`.
   - `assets/` holds fonts, photos, logos and the video.
-- `api/`: Vercel functions. `webhook` handles WhatsApp. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr` and `ai-check`.
+- `api/`: Vercel functions. `webhook` handles WhatsApp. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
   - `flow.js` is the WhatsApp conversation.
@@ -64,7 +64,7 @@ Change them together:
 ### Deploy and check
 
 - Vercel project `mbn-rsvp-demo`: root directory `mbn-live`, output directory `public`, framework none.
-- Env vars live in Vercel, never in the repo: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `RESEND_API_KEY`, `DOOR_PIN`.
+- Env vars live in Vercel, never in the repo: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `RESEND_API_KEY`, `DOOR_PIN`, `WHATSAPP_WABA_ID`. The WhatsApp number is +27 64 320 4303 and its token is a permanent system-user token.
 - Before shipping, serve `public/` locally. Mock `/api/going` and `/api/stats`. Take screenshots at 320, 390, 768, 1024 and 1440 px, with motion on and off. Confirm there's no sideways scroll and no console errors.
 
 ### Never
