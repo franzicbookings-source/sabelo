@@ -49,6 +49,39 @@ function ticketEmail(g, ticketUrl, qrUrl) {
   });
 }
 
+function releasedEmail(g) {
+  const first = (g.name || "there").split(" ")[0];
+  const F = "font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const rsvp = `https://wa.me/${"27643204303"}?text=RSVP%20${EVENT.code}`;
+  return email({
+    to: g.email,
+    subject: `Your seat has been released: ${EVENT.short}`,
+    html: `<div style="background:#f5f5f1;padding:32px 12px;${F}">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e6eb">
+    <tr><td style="background:#0b1736;padding:28px 32px">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td style="background:#c8db2d;color:#0b1736;font-weight:700;font-size:11px;width:30px;height:30px;text-align:center;border-radius:8px">MBN</td>
+        <td style="padding-left:10px;color:#ffffff;font-size:14px;font-weight:600">Music Business Network</td>
+      </tr></table>
+      <div style="color:#ffffff;font-size:28px;font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-top:28px">Thanks for letting us know, ${first}.</div>
+    </td></tr>
+    <tr><td style="padding:28px 32px 8px;color:#2a3245;font-size:15px;line-height:1.6">
+      Your seat at the ${EVENT.name} has been released and offered to the next guest on the waitlist. Your ticket ${g.code ? `(${g.code}) ` : ""}is no longer valid.
+    </td></tr>
+    <tr><td style="padding:8px 32px 8px;color:#2a3245;font-size:15px;line-height:1.6">
+      If your plans change, you can reserve again on WhatsApp while seats are available.
+    </td></tr>
+    <tr><td style="padding:20px 32px 32px">
+      <a href="${rsvp}" style="display:inline-block;background:#0e1424;color:#ffffff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px">Reserve again</a>
+    </td></tr>
+    <tr><td style="padding:18px 32px;background:#fafafa;border-top:1px solid #e4e6eb;color:#8a93a6;font-size:12px;line-height:1.6">
+      Concept demo. Not affiliated with Music Business Academy.
+    </td></tr>
+  </table>
+</div>`,
+  });
+}
+
 export default async function handler(req, res) {
   // Meta checks the webhook once when you save it
   if (req.method === "GET") {
@@ -76,7 +109,7 @@ export default async function handler(req, res) {
           whatsapp.markRead(msg.id);
           await handle(
             { waId: msg.from, name: names[msg.from] || "Guest", msg },
-            { store, wa: whatsapp, email: ticketEmail, baseUrl, ai }
+            { store, wa: whatsapp, email: ticketEmail, releasedEmail, baseUrl, ai }
           );
         }
       }

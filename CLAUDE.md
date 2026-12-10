@@ -20,7 +20,9 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 - `public/`: static pages with no build step.
   - `index.html` is the landing page, with its CSS and JS inline.
-  - `door.html` is the door scanner and `dashboard.html` is the organiser dashboard. Both use `styles.css`.
+  - `door.html` is the door scanner and uses `styles.css`.
+  - `dashboard.html` is the organiser dashboard, self-contained in the landing page's look. Tabs: guests, mailing list (opted-in guests with full contact details, CSV export via `/api/stats?csv=mailing`), questions, activity and Ask. Ask is a preview: it answers common questions from the guest data, with no AI.
+  - `matches.html` is a static preview of networking matches (example guests only).
   - `assets/` holds fonts, photos, logos and the video.
 - `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
 - `lib/`:
@@ -42,6 +44,12 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - the CSS photo loop in "Past editions".
 - `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
 - `SEG` (the video step times) must match the scene times in `video/rsvp-flow/index.html`.
+
+### Guest data and consent
+
+- Full phone numbers and emails show in the dashboard only for guests who opted in. Others are masked. The CSV exports are PIN protected.
+- Replying STOP takes a guest off the mailing list, as the opt-in question promises.
+- "I can't attend" (button, typed or spoken) releases the seat, sends a WhatsApp message, then an email if the guest shared one.
 
 ### WhatsApp AI (`lib/ai.js`)
 

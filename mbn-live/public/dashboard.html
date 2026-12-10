@@ -174,6 +174,17 @@
   .feed span { min-width: 0; overflow-wrap: anywhere; }
   .feed small { margin-left: auto; color: var(--faint); white-space: nowrap; }
 
+  /* ---------- Ask (preview: answers come from the guest data; the full version uses AI) ---------- */
+  .askbox { display: flex; gap: 8px; }
+  .askbox input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--grey-2); font-size: 15px; }
+  .askbox input:focus { outline: none; border-color: var(--royal); }
+  .askbox .btn { height: 44px; }
+  .sugg { flex-wrap: wrap; margin-top: 10px; overflow: visible; }
+  .sugg button { height: auto; min-height: 34px; padding: 6px 13px; text-align: left; }
+  .ans { padding: 16px 0; border-bottom: 1px solid var(--hair); display: grid; gap: 6px; }
+  .ans small { color: var(--muted); font-size: 13px; }
+  .ans p { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+
   /* ---------- Footer ---------- */
   footer { margin-top: 48px; padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); }
   .links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; }
@@ -232,6 +243,7 @@
     <button role="tab" id="tab-mailing" aria-controls="mailing" aria-selected="false">Mailing list<em id="cM">0</em></button>
     <button role="tab" id="tab-questions" aria-controls="questions" aria-selected="false">Questions<em id="cQ">0</em></button>
     <button role="tab" id="tab-activity" aria-controls="activity" aria-selected="false">Activity</button>
+    <button role="tab" id="tab-ask" aria-controls="ask" aria-selected="false">Ask</button>
   </nav>
 
   <section class="pane" id="guests" role="tabpanel" aria-labelledby="tab-guests">
@@ -270,10 +282,25 @@
     </div>
   </section>
 
+  <section class="pane" id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+    <form class="askbox" id="askForm">
+      <input id="askQ" type="text" placeholder="Ask about your guests" aria-label="Ask about your guests" autocomplete="off">
+      <button class="btn primary sm" type="submit">Ask</button>
+    </form>
+    <div class="chips sugg" id="sugg">
+      <button type="button">How many producers are coming?</button>
+      <button type="button">Who hasn't checked in yet?</button>
+      <button type="button">How many shared an email?</button>
+      <button type="button">What do guests keep asking?</button>
+    </div>
+    <div id="answers"></div>
+  </section>
+
   <footer>
     <div class="links">
       <a href="/door.html">Door scanner</a>
       <a id="allCsv" href="#">Export all guests</a>
+      <a href="/matches.html">Networking matches</a>
       <a href="/">Event page</a>
       <button type="button" id="signOut">Sign out</button>
     </div>
@@ -346,7 +373,7 @@
     show(b.dataset.go);
     $(".tabs").scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
   }));
-  if (["guests", "mailing", "questions", "activity"].includes(location.hash.slice(1))) show(location.hash.slice(1));
+  if (["guests", "mailing", "questions", "activity", "ask"].includes(location.hash.slice(1))) show(location.hash.slice(1));
 
   /* ---------- Guest list ---------- */
   function setFilter(f) {
@@ -447,6 +474,34 @@
     $("#mCsv").href = `/api/stats?csv=mailing&pin=${enc}`;
     $("#allCsv").href = `/api/stats?csv=1&pin=${enc}`;
   }
+
+  /* ---------- Ask: a preview. Common questions are answered from the live guest data. ---------- */
+  function answer(q) {
+    const s = data, t = q.toLowerCase();
+    if (!s) return "The guest list is still loading.";
+    const conf = s.guests.filter((g) => g.status === "confirmed" || g.status === "checked in");
+    const names = (list) => list.length ? list.slice(0, 8).map((g) => g.name).join(", ") + (list.length > 8 ? ` and ${list.length - 8} more` : "") : "";
+    const role = s.roles.find((r) => t.includes(r.title.toLowerCase().split(" ")[0].replace(/s$/, "")));
+    if (role) return `${role.count} ${role.count === 1 ? "guest has" : "guests have"} confirmed as ${role.title}.`;
+    if (/(not|n.?t)\b.*check|no.?show|still to arrive|yet to arrive/.test(t)) { const l = conf.filter((g) => !g.checkedInAt); return l.length ? `${l.length} confirmed ${l.length === 1 ? "guest hasn't" : "guests haven't"} checked in: ${names(l)}.` : "Every confirmed guest has checked in."; }
+    if (/check/.test(t)) return `${s.checkedIn} of ${s.rsvps} confirmed guests have checked in.`;
+    if (/email/.test(t)) return `${s.withEmail} of ${s.rsvps} confirmed guests shared an email address.`;
+    if (/mailing|opt|keep.*posted/.test(t)) return `${s.optIn} ${s.optIn === 1 ? "guest has" : "guests have"} joined the mailing list.`;
+    if (/ask|question/.test(t)) { const qs = s.questions.slice(0, 5).map((x) => `"${x.text}"`); return qs.length ? `Latest questions: ${qs.join(", ")}. ${s.questions.filter((x) => x.open).length} still need an answer.` : "No one has asked a question yet."; }
+    if (/released|cancel|can.?t make/.test(t)) return `${s.released} ${s.released === 1 ? "guest has" : "guests have"} released their seat.`;
+    if (/how many|coming|going|rsvp|seats/.test(t)) return `${s.rsvps} confirmed, ${Math.max(0, s.event.capacity - s.rsvps)} seats left.`;
+    return "This preview answers questions about numbers, roles, check-ins, emails and guest questions. The full version uses AI to answer anything about your guests.";
+  }
+  function ask(q) {
+    q = q.trim(); if (!q) return;
+    const el = document.createElement("div");
+    el.className = "ans";
+    el.innerHTML = `<small>${esc(q)}</small><p>${esc(answer(q))}</p>`;
+    $("#answers").prepend(el);
+    $("#askQ").value = "";
+  }
+  $("#askForm").addEventListener("submit", (e) => { e.preventDefault(); ask($("#askQ").value); });
+  $$("#sugg button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
 
   async function tick() {
     if (!PIN) return;

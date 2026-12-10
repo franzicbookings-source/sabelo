@@ -21,6 +21,7 @@ export function normalize(m) {
 }
 
 // Short hellos start the RSVP straight away; anything longer may be a question for the AI.
+const CANT = /\b(CANT|CANNOT|CAN NOT|WONT|WILL NOT|NOT ABLE TO) (ATTEND|MAKE IT|COME|BE THERE)\b|\bNOT (COMING|ATTENDING)\b/;
 const isGreeting = (t) => t.length < 12 && !t.includes("?");
 const clip = (t) => (t.length > 90 ? t.slice(0, 87) + "..." : t);
 
@@ -40,7 +41,7 @@ const EVENT_BLOCK = `*${EVENT.name}*\n${EVENT.dateLong.replace("Thu", "Thursday"
 const both = (save, send) => Promise.all([save, send]).then((r) => r[1]);
 
 // ai is optional ({ answer, transcribe } from lib/ai.js). Without it the bot only follows the buttons.
-export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, ai }) {
+export async function handle({ waId, name, msg }, { store, wa, email, releasedEmail, baseUrl, ai }) {
   let { text, id, audio } = normalize(msg);
   let g = await store.getGuest(waId);
 
@@ -74,7 +75,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, a
     role: { about: "asked which role best describes their work in music", options: ROLE_ROWS, prompt: () => askRole() },
     email: { about: "asked for an email address for a copy of the ticket, or to tap Skip", options: [{ id: "email_skip", title: "Skip" }], prompt: () => askEmail() },
     optin: { about: "asked whether to hear about future events", options: OPTIN, prompt: () => askOptin() },
-    confirmed: { about: "their seat is confirmed", options: [] },
+    confirmed: { about: "their seat is confirmed", options: [{ id: "rem_no", title: "I can't attend (release my seat)" }] },
   };
   const askRole = (lead = "Wonderful. Which of these best describes your work in music?") => wa.list(waId, lead, "Select your role", ROLE_ROWS);
   const askEmail = (lead = "Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.") =>
@@ -135,10 +136,13 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, a
     return wa.text(waId, `Your seat is already confirmed, ${first}.\n\nYour ticket: ${ticketUrl(g.code)}`);
   }
 
+  // "Can't attend" typed or spoken releases the seat, with or without the AI.
+  if (g.state === "confirmed" && !id && CANT.test(T.replace(/[’']/g, ""))) id = "rem_no";
+
   // A typed or spoken message mid-flow: pick the option it names, or answer it and ask again.
   const step = STEPS[g.state];
   const typedEmail = g.state === "email" && text.includes("@");
-  if (free && step && !typedEmail && !(g.state === "confirmed" && KW === "REMINDER")) {
+  if (free && !id && step && !typedEmail && !(g.state === "confirmed" && KW === "REMINDER")) {
     const r = await ai.answer(text, { name: first, state: g.state, step: step.about, options: step.options, ticketUrl: g.code && g.state === "confirmed" ? ticketUrl(g.code) : null });
     if (r?.choice) id = r.choice;
     else if (g.state === "email" && r?.email && EMAIL_RE.test(r.email)) text = r.email;
@@ -223,7 +227,10 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, a
       if (id === "rem_no") {
         g.state = "released";
         log(g, "released their seat");
-        return both(store.saveGuest(g), wa.text(waId, `Thank you for letting us know, ${first}. Your seat has been offered to the next guest on the waitlist. Send *RSVP* if your plans change.`));
+        await both(store.saveGuest(g), wa.text(waId, `Thank you for letting us know, ${first}. Your seat has been offered to the next guest on the waitlist. Send *RSVP* if your plans change.`));
+        // Then the same news by email, if they shared an address
+        if (g.email && releasedEmail) await releasedEmail(g).catch((e) => console.error("release email failed", e));
+        return;
       }
       return wa.text(waId, `Your seat is confirmed. Your ticket: ${ticketUrl(g.code)}\n\nReply REMINDER to preview the event reminder, or RESET to start again.`);
   }
