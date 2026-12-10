@@ -8,6 +8,7 @@ export default async function handler(req, res) {
   if (!g) return res.status(404).send("not found");
   const png = await ticketPng(g);
   res.setHeader("Content-Type", "image/png");
-  res.setHeader("Cache-Control", "public, max-age=300");
+  // The CDN keeps the drawn ticket, so WhatsApp fetches it instantly (a code always shows the same guest).
+  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=86400");
   res.status(200).send(png);
 }

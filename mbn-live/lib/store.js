@@ -6,6 +6,13 @@ import { put, list } from "@vercel/blob";
 
 const opts = { access: "public", addRandomSuffix: false, contentType: "application/json" };
 
+// Warm-instance memory: a guest's latest record, so the next message in the same
+// conversation skips the Blob list + read (the slowest part of a reply).
+// Blob stays the source of truth; entries expire so a stale copy can't linger.
+const mem = new Map();
+const MEM_TTL = 15 * 60 * 1000;
+const remember = (g) => mem.set(g.waId, { g: structuredClone(g), at: Date.now() });
+
 async function listAll(prefix) {
   const out = [];
   let cursor;
@@ -24,14 +31,19 @@ async function readJson(url) {
 }
 
 export async function getGuest(waId) {
+  const hit = mem.get(waId);
+  if (hit && Date.now() - hit.at < MEM_TTL) return structuredClone(hit.g);
   const blobs = await listAll(`guests/${waId}/`);
   if (!blobs.length) return null;
   blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
-  return readJson(blobs[blobs.length - 1].url);
+  const g = await readJson(blobs[blobs.length - 1].url);
+  remember(g);
+  return g;
 }
 
 export async function saveGuest(guest) {
   guest.updatedAt = new Date().toISOString();
+  remember(guest);
   const ts = Date.now().toString().padStart(15, "0") + "-" + Math.random().toString(36).slice(2, 6);
   await put(`guests/${guest.waId}/${ts}.json`, JSON.stringify(guest), opts);
   return guest;
