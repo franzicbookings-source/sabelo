@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1548" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Archivo"; src: url(assets/fonts/archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+      :root {
+        --ink: #070f24;
+        --navy: #0b1736;
+        --royal: #1646d6;
+        --lime: #c8db2d;
+        --wa-bg: #efe7de;
+        --out: #d9fdd3;
+        --link: #0a7cbf;
+        --muted: #667781;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1548px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 720px; height: 1548px; overflow: hidden; font-family: "Host Grotesk", sans-serif; color: #111b21; }
+
+      /* status bar + header */
+      .sbar { position: absolute; left: 0; right: 0; top: 0; height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 8px 64px 0 78px; font: 600 31px/1 "Host Grotesk"; z-index: 6; }
+      .sbar .t { position: relative; width: 90px; height: 32px; }
+      .sbar .t span { position: absolute; left: 0; top: 0; }
+      .sbar .bat { width: 52px; height: 25px; border-radius: 8px; border: 3px solid currentColor; position: relative; }
+      .sbar .bat::after { content: ""; position: absolute; inset: 3px 12px 3px 3px; background: currentColor; border-radius: 3px; }
+      .head { position: absolute; left: 0; right: 0; top: 112px; height: 118px; background: #fff; border-bottom: 2px solid #ececec; display: flex; align-items: center; gap: 20px; padding: 0 28px; z-index: 5; }
+      .head svg { width: 40px; height: 40px; color: #0a84ff; flex: none; }
+      .av { width: 82px; height: 82px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; font: 900 25px/1 "Archivo"; font-stretch: 80%; flex: none; }
+      .who b { display: block; font: 600 33px/1.2 "Host Grotesk"; }
+      .who .st { position: relative; height: 32px; font-size: 26px; }
+      .who .st span { position: absolute; left: 0; top: 2px; white-space: nowrap; color: #8a8f98; }
+      .who .st .typ { color: #1fa855; opacity: 0; }
+
+      /* chat body */
+      .body { position: absolute; left: 0; right: 0; top: 230px; bottom: 150px; overflow: hidden; background: var(--wa-bg); background-image: radial-gradient(rgba(7,15,36,.06) 2.2px, transparent 3px); background-size: 34px 34px; }
+      #feed { position: absolute; left: 0; right: 0; top: 0; padding: 26px 28px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .day { align-self: center; font-size: 24px; color: #54656f; background: #fff; padding: 8px 22px; border-radius: 14px; }
+      .msg { position: relative; display: flex; flex-direction: column; gap: 6px; }
+      .msg.out { align-items: flex-end; }
+      .bub { position: relative; max-width: 560px; padding: 16px 22px 40px; border-radius: 22px; background: #fff; font-size: 30px; line-height: 1.36; box-shadow: 0 2px 1px rgba(11,20,26,.12); white-space: pre-line; }
+      .in .bub { width: 560px; }
+      .out .bub { background: var(--out); padding-right: 22px; min-width: 200px; }
+      .bub time { position: absolute; right: 18px; bottom: 9px; font-size: 21px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+      .ticks { width: 32px; height: 20px; position: relative; }
+      .ticks svg { position: absolute; inset: 0; width: 32px; height: 20px; }
+      .ticks .b { color: #53bdeb; opacity: 0; }
+      .ticks .g { color: #8696a0; }
+      .btns { display: grid; gap: 6px; width: 560px; }
+      .btn { position: relative; height: 78px; border-radius: 22px; background: #fff; display: grid; place-items: center; font: 500 30px/1 "Host Grotesk"; color: var(--link); box-shadow: 0 2px 1px rgba(11,20,26,.12); overflow: hidden; }
+      .btn.list { border-top: 2px solid #eef0f1; border-radius: 0 0 22px 22px; margin-top: -8px; box-shadow: 0 2px 1px rgba(11,20,26,.12); }
+      .btn .ic { display: inline-flex; align-items: center; gap: 12px; }
+      .btn .ic svg { width: 30px; height: 30px; }
+      .typing { position: absolute; left: 0; top: 0; width: 120px; height: 66px; border-radius: 22px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 1px rgba(11,20,26,.12); opacity: 0; }
+      .typing i { width: 13px; height: 13px; border-radius: 50%; background: #9aa3a9; }
+      .bub.img { width: 470px; padding: 7px 7px 40px; }
+      .bub.img img { display: block; width: 456px; border-radius: 16px; }
+      .bub.img p { padding: 12px 12px 0; }
+
+      /* tap marker */
+      .tap { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(7,15,36,.22); border: 3px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none; z-index: 3; }
+      .ripple { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: rgba(10,124,191,.18); opacity: 0; }
+      .send .ripple { background: rgba(255,255,255,.35); }
+
+      /* input bar */
+      .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #f6f6f6; border-top: 2px solid #ececec; display: flex; align-items: flex-start; gap: 16px; padding: 18px 22px 0; z-index: 4; }
+      .field { position: relative; flex: 1; height: 80px; border-radius: 40px; background: #fff; border: 2px solid #e4e4e4; display: flex; align-items: center; padding: 0 30px; font-size: 31px; }
+      .field .ph { position: absolute; left: 30px; color: #7d838a; }
+      .h { opacity: 0; }
+      .field .tx { position: absolute; left: 30px; white-space: nowrap; }
+      .field .tx span { opacity: 0; }
+      .send { position: relative; width: 80px; height: 80px; border-radius: 50%; background: #1daa61; display: grid; place-items: center; color: #fff; flex: none; }
+      .send svg { position: absolute; width: 38px; height: 38px; }
+      .send .arrow { opacity: 0; }
+      .home { position: absolute; left: 50%; bottom: 14px; width: 260px; height: 10px; margin-left: -130px; border-radius: 99px; background: #111; z-index: 7; }
+
+      /* role sheet */
+      .dim { position: absolute; inset: 0; background: rgba(7,15,36,.42); opacity: 0; z-index: 8; }
+      .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: #fff; border-radius: 40px 40px 0 0; z-index: 9; padding: 26px 0 0; }
+      .grab { width: 90px; height: 9px; border-radius: 99px; background: #d9dadc; margin: 0 auto 22px; }
+      .sheet h3 { text-align: center; font: 600 34px/1 "Host Grotesk"; padding-bottom: 26px; border-bottom: 2px solid #eef0f1; }
+      .row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 108px; padding: 0 44px; border-bottom: 2px solid #f1f2f3; font-size: 32px; overflow: hidden; }
+      .radio { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #b8bec4; }
+      .radio i { position: absolute; inset: 7px; border-radius: 50%; background: #1daa61; opacity: 0; }
+
+      /* reminder notification */
+      .note { position: absolute; left: 22px; right: 22px; top: 24px; z-index: 10; background: #f4f4f6; border-radius: 44px; padding: 26px 30px 30px; display: flex; gap: 22px; box-shadow: 0 24px 60px -16px rgba(7,15,36,.45), 0 0 0 2px rgba(7,15,36,.04); }
+      .note .app { width: 74px; height: 74px; border-radius: 18px; background: #25d366; display: grid; place-items: center; flex: none; }
+      .note .app svg { width: 48px; height: 48px; fill: #fff; }
+      .note b { display: flex; justify-content: space-between; font: 600 28px/1.2 "Host Grotesk"; }
+      .note b small { font: 400 24px/1.2 "Host Grotesk"; color: #8a8f98; }
+      .note p { margin-top: 6px; font-size: 28px; line-height: 1.32; color: #23272e; }
+      .note .acts { display: flex; gap: 10px; margin-top: 18px; }
+      .note .acts span { flex: 1; text-align: center; padding: 14px 0; border-radius: 20px; background: #fff; font: 500 25px/1 "Host Grotesk"; color: var(--link); }
+
+      /* door scene */
+      #door { position: absolute; inset: 0; z-index: 20; }
+      #tview { position: absolute; inset: 0; background: #f3f3f0; }
+      #tview .sbar { color: #111b21; }
+      #tview h4 { position: absolute; top: 168px; left: 0; right: 0; text-align: center; font: 500 30px/1.2 "Host Grotesk"; color: #5f6577; }
+      #tview img { position: absolute; left: 60px; top: 244px; width: 600px; border-radius: 30px; }
+      .brk { position: absolute; left: 216px; top: 614px; width: 288px; height: 288px; }
+      .brk i { position: absolute; width: 64px; height: 64px; border: 9px solid var(--lime); }
+      .brk i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
+      .brk i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
+      .brk i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
+      .brk i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
+      .laser { position: absolute; left: 226px; top: 626px; width: 268px; height: 8px; border-radius: 99px; background: var(--lime); box-shadow: 0 0 24px 6px rgba(200,219,45,.75); opacity: 0; }
+      .flash { position: absolute; inset: 0; background: var(--lime); opacity: 0; }
+      #dres { position: absolute; inset: 0; background: var(--ink); color: #fff; text-align: center; overflow: hidden; }
+      #dres .sbar { color: #fff; }
+      #dres .glow { position: absolute; left: 50%; top: 560px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,219,45,.22), transparent); }
+      #dres .lbl { position: absolute; top: 190px; left: 0; right: 0; font: 600 24px/1 "Host Grotesk"; letter-spacing: .22em; color: #8d96b0; }
+      .ok { position: absolute; left: 210px; top: 410px; width: 300px; height: 300px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; }
+      .ok svg { width: 150px; height: 150px; }
+      .ok path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; }
+      #dres h2 { position: absolute; top: 800px; left: 0; right: 0; font: 900 104px/1 "Archivo"; font-stretch: 82%; letter-spacing: -.01em; }
+      #dres .nm { position: absolute; top: 940px; left: 0; right: 0; font: 500 36px/1.2 "Host Grotesk"; color: #e6e9f2; }
+      #dres .wl { position: absolute; top: 996px; left: 0; right: 0; font: 400 30px/1.2 "Host Grotesk"; color: #8d96b0; }
+      #dres .chip { position: absolute; left: 50%; top: 1120px; transform: translateX(-50%); }
+      .pillrow { position: absolute; left: 0; right: 0; top: 1110px; display: flex; justify-content: center; gap: 14px; }
+      .pillrow span { font: 600 24px/1 "Host Grotesk"; letter-spacing: .06em; text-transform: uppercase; padding: 16px 24px; border-radius: 99px; background: rgba(255,255,255,.08); color: #c9cfdf; }
+      .pillrow span b { color: var(--lime); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="tk" viewBox="0 0 32 20"><path d="M2 10.5l5 5L17 4.5M12 15.5l1.5 0L28 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></symbol>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="720" data-height="1548">
+
+      <!-- Scene 1: the WhatsApp conversation -->
+      <div id="chat" class="clip" data-start="0" data-duration="16.9" data-track-index="0" data-layout-allow-overlap>
+        <div class="sbar"><div class="t"><span id="t1">18:02</span><span id="t2" style="opacity:0">10:00</span></div><div class="bat"></div></div>
+        <div class="head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <div class="av">MBN</div>
+          <div class="who"><b>Music Business Network</b><div class="st"><span id="acct">Business account</span><span id="typ" class="typ">typing…</span></div></div>
+        </div>
+
+        <div class="body" data-layout-allow-overflow>
+          <div id="feed" data-layout-allow-overflow>
+            <span class="day" id="m0">Today</span>
+            <div class="msg out h" id="m1"><div class="bub">RSVP MBN30<time>18:02 <span class="ticks"><svg class="g" id="tg"><use href="#tk"/></svg><svg class="b" id="tb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg in" id="m2"><div class="typing" id="d2"><i></i><i></i><i></i></div>
+              <div class="bub h" id="b2" data-layout-allow-overlap>Hi Thandi, thank you for your interest in the Music Business Network.
+
+<b>Music Business Network 30th Edition</b>
+Thursday 28 Jan 2027
+Artistry, Sandton
+Doors 18:00 · Programme 19:00
+
+Entry is free and seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
+              <div class="btns h" id="k2"><div class="btn" id="yes">Reserve my seat<span class="ripple"></span><span class="tap"></span></div><div class="btn">Not this time</div></div>
+            </div>
+            <div class="msg out h" id="m3"><div class="bub">Reserve my seat<time>18:02 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg in" id="m4"><div class="typing" id="d4"><i></i><i></i><i></i></div>
+              <div class="bub h" id="b4">Wonderful. Which of these best describes your work in music?<time>18:02</time></div>
+              <div class="btn list h" id="k4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Select your role</span><span class="ripple"></span><span class="tap"></span></div>
+            </div>
+            <div class="msg out h" id="m5"><div class="bub">Artist<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg in" id="m6"><div class="typing" id="d6"><i></i><i></i><i></i></div>
+              <div class="bub h" id="b6">Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.<time>18:03</time></div>
+              <div class="btns h" id="k6"><div class="btn" id="skip">Skip<span class="ripple"></span><span class="tap"></span></div></div>
+            </div>
+            <div class="msg out h" id="m7"><div class="bub">thandi@example.com<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg in" id="m8"><div class="typing" id="d8"><i></i><i></i><i></i></div>
+              <div class="bub h" id="b8">May we let you know about future Music Business Network events?<time>18:03</time></div>
+              <div class="btns h" id="k8"><div class="btn" id="opt">Yes, keep me posted<span class="ripple"></span><span class="tap"></span></div><div class="btn">No, thank you</div></div>
+            </div>
+            <div class="msg out h" id="m9"><div class="bub">Yes, keep me posted<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg in" id="m10"><div class="typing" id="d10"><i></i><i></i><i></i></div>
+              <div class="bub img h" id="b10"><img src="assets/ticket.png" alt=""><p>Your ticket for the MBN 30th Edition. Please present it at the door.</p><time>18:03</time></div>
+            </div>
+            <div class="msg in h" id="m11"><div class="bub">Your seat is confirmed, Thandi. A copy has been sent to your inbox.<time>18:03</time></div></div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="field"><span class="ph" id="ph">Message</span><span class="tx" id="tx"><span>R</span><span>S</span><span>V</span><span>P</span><span>&nbsp;</span><span>M</span><span>B</span><span>N</span><span>3</span><span>0</span></span><span class="tx" id="tx2"><span>t</span><span>h</span><span>a</span><span>n</span><span>d</span><span>i</span><span>@</span><span>e</span><span>x</span><span>a</span><span>m</span><span>p</span><span>l</span><span>e</span><span>.</span><span>c</span><span>o</span><span>m</span></span></div>
+          <div class="send" id="send">
+            <svg class="mic" id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            <svg class="arrow" id="arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+            <span class="ripple"></span><span class="tap"></span>
+          </div>
+        </div>
+        <div class="home"></div>
+
+        <div class="dim" id="dim"></div>
+        <div class="sheet" id="sheet" data-layout-allow-overflow>
+          <div class="grab"></div>
+          <h3>Select your role</h3>
+          <div class="row" id="artist">Artist<span class="radio"><i id="rad"></i></span><span class="ripple"></span><span class="tap"></span></div>
+          <div class="row">Manager<span class="radio"></span></div>
+          <div class="row">Producer / Songwriter<span class="radio"></span></div>
+          <div class="row">Student<span class="radio"></span></div>
+          <div class="row">Label / Brand<span class="radio"></span></div>
+          <div class="row">Other<span class="radio"></span></div>
+        </div>
+
+        <div class="note" id="note" data-layout-allow-overflow>
+          <div class="app"><svg><use href="#wa"/></svg></div>
+          <div style="flex:1">
+            <b>Music Business Network <small>now</small></b>
+            <p>A reminder that the MBN 30th Edition takes place tomorrow. Will you still be joining us?</p>
+            <div class="acts"><span>I'll be there</span><span>Get directions</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 2: at the door -->
+      <div id="door" class="clip" data-start="16.6" data-duration="3.8" data-track-index="1" data-layout-allow-overlap>
+        <div id="tview">
+          <div class="sbar"><div class="t"><span>17:56</span></div><div class="bat"></div></div>
+          <h4>Show this at the door</h4>
+          <img src="assets/ticket.png" alt="">
+          <div class="brk" id="brk"><i></i><i></i><i></i><i></i></div>
+          <div class="laser" id="laser"></div>
+        </div>
+        <div class="flash" id="flash"></div>
+        <div id="dres">
+          <div class="glow" data-layout-allow-overflow></div>
+          <div class="sbar"><div class="t"><span>17:56</span></div><div class="bat"></div></div>
+          <div class="lbl">DOOR · MBN 30TH EDITION</div>
+          <div class="ok" id="ok"><svg viewBox="0 0 24 24"><path id="chk" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 id="h2">CHECKED IN</h2>
+          <div class="nm" id="nm">Thandi Mokoena · Artist</div>
+          <div class="wl" id="wl">Welcome to the room</div>
+          <div class="pillrow" id="pr"><span>Ticket <b>K7Q2M</b></span><span>Doors 18:00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.94, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, at);
+      const popOut = (sel, at) => tl.fromTo(sel, { opacity: 0, y: 30, x: 20, scale: 0.9, transformOrigin: "100% 100%" }, { opacity: 1, y: 0, x: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, at);
+      const typing = (dots, at, dur) => {
+        tl.fromTo(dots, { opacity: 0, scale: 0.8, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, at);
+        tl.fromTo(`${dots} i`, { y: 0 }, { y: -9, duration: 0.18, ease: "sine.inOut", stagger: { each: 0.09, yoyo: true, repeat: Math.max(1, Math.round(dur / 0.18)) } }, at + 0.05);
+        tl.to(dots, { opacity: 0, duration: 0.1 }, at + dur);
+        tl.to("#typ", { opacity: 1, duration: 0.12 }, at); tl.to("#acct", { opacity: 0, duration: 0.12 }, at);
+        tl.to("#typ", { opacity: 0, duration: 0.12 }, at + dur); tl.to("#acct", { opacity: 1, duration: 0.12 }, at + dur);
+      };
+      const tap = (btn, at) => {
+        tl.fromTo(`${btn} .tap`, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, at);
+        tl.fromTo(`${btn} .tap`, { scale: 1 }, { scale: 0.82, duration: 0.08, ease: "power1.in", immediateRender: false }, at + 0.2);
+        tl.fromTo(`${btn} .ripple`, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 7, duration: 0.5, ease: "power2.out", immediateRender: false }, at + 0.24);
+        tl.to(`${btn} .tap`, { opacity: 0, scale: 1.2, duration: 0.18 }, at + 0.34);
+      };
+      const typeIn = (txt, at, each, sendAt) => {
+        tl.to("#ph", { opacity: 0, duration: 0.05 }, at - 0.05);
+        tl.to(`${txt} span`, { opacity: 1, duration: 0.01, stagger: each }, at);
+        tl.to("#mic", { opacity: 0, duration: 0.12 }, at); tl.to("#arrow", { opacity: 1, duration: 0.12 }, at);
+        tap("#send", sendAt);
+        tl.to(`${txt} span`, { opacity: 0, duration: 0.05 }, sendAt + 0.3);
+        tl.to("#ph", { opacity: 1, duration: 0.1 }, sendAt + 0.33);
+        tl.to("#arrow", { opacity: 0, duration: 0.1 }, sendAt + 0.33); tl.to("#mic", { opacity: 1, duration: 0.1 }, sendAt + 0.33);
+      };
+      const scroll = (y, at) => tl.to("#feed", { y, duration: 0.5, ease: "power3.inOut" }, at);
+
+      // 1. type RSVP MBN30 and send (0 - 2)
+      tl.fromTo("#feed", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      typeIn("#tx", 0.4, 0.085, 1.32);
+      popOut("#m1", 1.62);
+      tl.to("#tb", { opacity: 1, duration: 0.15 }, 2.1); tl.to("#tg", { opacity: 0, duration: 0.15 }, 2.1);
+
+      // 2. greeting with buttons (2 - 5)
+      typing("#d2", 2.05, 0.55);
+      pop("#b2", 2.62); pop("#k2", 2.8);
+      tap("#yes", 4.6);
+      popOut("#m3", 5.0);
+
+      // 3. role question, list sheet, Artist (5 - 8.5)
+      scroll(-560, 5.1);
+      typing("#d4", 5.3, 0.45);
+      pop("#b4", 5.77); pop("#k4", 5.87);
+      tap("#k4", 6.5);
+      tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.8);
+      tl.fromTo("#sheet", { yPercent: 105 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, 6.8);
+      tap("#artist", 7.5);
+      tl.to("#rad", { opacity: 1, duration: 0.12 }, 7.75);
+      tl.to("#sheet", { yPercent: 105, duration: 0.38, ease: "power3.in" }, 8.05);
+      tl.to("#dim", { opacity: 0, duration: 0.3 }, 8.15);
+      popOut("#m5", 8.43);
+
+      // 4. email (8.5 - 10.7)
+      scroll(-980, 8.5);
+      typing("#d6", 8.6, 0.35);
+      pop("#b6", 8.97); pop("#k6", 9.07);
+      typeIn("#tx2", 9.6, 0.035, 10.3);
+      popOut("#m7", 10.6);
+
+      // 5. opt in (10.7 - 12.35)
+      scroll(-1330, 10.7);
+      typing("#d8", 10.8, 0.3);
+      pop("#b8", 11.12); pop("#k8", 11.22);
+      tap("#opt", 11.9);
+      popOut("#m9", 12.27);
+
+      // 6. the ticket arrives (12.35 - 14.6)
+      scroll(-1980, 12.35);
+      typing("#d10", 12.4, 0.35);
+      tl.fromTo("#b10", { opacity: 0, y: 80, scale: 0.86, rotation: -3, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 12.77);
+      pop("#m11", 13.35);
+
+      // 7. reminder the day before (14.6 - 16.6)
+      tl.to("#t1", { opacity: 0, duration: 0.15 }, 14.6); tl.to("#t2", { opacity: 1, duration: 0.15 }, 14.6);
+      tl.fromTo("#note", { yPercent: -150 }, { yPercent: 0, duration: 0.55, ease: "back.out(1.3)" }, 14.65);
+      tl.to("#note", { yPercent: -150, duration: 0.4, ease: "power3.in" }, 16.3);
+
+      // Scene 2: show the ticket, scan, checked in (16.6 - 20.4)
+      tl.fromTo("#tview", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 16.6);
+      tl.fromTo("#tview img", { y: 60 }, { y: 0, duration: 0.45, ease: "power3.out" }, 16.6);
+      tl.fromTo("#brk", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 16.95);
+      tl.fromTo("#laser", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.08 }, 17.2);
+      tl.to("#laser", { y: 262, duration: 0.38, ease: "sine.inOut" }, 17.22);
+      tl.to("#laser", { y: 0, duration: 0.34, ease: "sine.inOut" }, 17.6);
+      tl.to("#laser", { opacity: 0, duration: 0.05 }, 17.92);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.9, duration: 0.06 }, 17.9);
+      tl.to("#flash", { opacity: 0, duration: 0.25 }, 18.0);
+      tl.fromTo("#dres", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power4.out" }, 17.92);
+      tl.fromTo("#ok", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 18.2);
+      tl.fromTo("#chk", { strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 18.45);
+      tl.fromTo(["#h2", "#nm", "#wl", "#pr"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.07 }, 18.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
