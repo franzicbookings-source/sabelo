@@ -1,8 +1,10 @@
-// Guest records in Vercel Blob. Every change is written as a new file
+// Guest records and the event announcement in Vercel Blob. Every change is written as a new file
 // (append-only) so we never read a stale cached copy of an overwritten file.
 //   guests/<waId>/<timestamp>.json   -> latest one is the guest's current record
 //   codes/<CODE>/<waId>              -> ticket code lookup
+//   event/<timestamp>.json           -> latest one is the announced venue and time
 import { put, list, del } from "@vercel/blob";
+import { applyEvent, EVENT } from "./config.js";
 
 const opts = { access: "public", addRandomSuffix: false, contentType: "application/json" };
 
@@ -69,6 +71,31 @@ export async function allGuests() {
     if (!cur || b.pathname > cur.pathname) latest.set(waId, b);
   }
   return Promise.all([...latest.values()].map((b) => readJson(b.url)));
+}
+
+// The organisers' latest announcement, laid over the defaults in config.js.
+// Kept for 30 s per warm instance; pass force after saving a new one.
+let eventAt = 0;
+export async function loadEvent(force = false) {
+  if (!force && Date.now() - eventAt < 30_000) return EVENT;
+  try {
+    const blobs = await listAll("event/");
+    blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+    applyEvent(blobs.length ? await readJson(blobs[blobs.length - 1].url) : null);
+    eventAt = Date.now();
+  } catch (e) {
+    console.error("event load failed", e?.message);
+  }
+  return EVENT;
+}
+
+// Save an announcement ({ venue, time, mapsUrl }); { } goes back to "to be confirmed".
+export async function saveEvent(u) {
+  const at = Date.now();
+  await put(`event/${String(at).padStart(15, "0")}.json`, JSON.stringify({ ...u, at }), opts);
+  applyEvent({ ...u, at });
+  eventAt = Date.now();
+  return EVENT;
 }
 
 // Demo reset: delete every guest and ticket code. Returns how many files went.

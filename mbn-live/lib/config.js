@@ -1,5 +1,6 @@
-// Event details for the demo. Change these to match the real edition.
-// Venue and time are not announced yet: fill in venue, venueShort, details and mapsUrl when they are.
+// Event details for the demo. Venue and time are not announced yet: the organisers set them
+// from the dashboard (Updates tab), which saves them in Blob and messages every guest.
+// applyEvent() lays those saved details over these defaults.
 export const EVENT = {
   code: "AM27",
   name: "Afri-MasterClass 2027",
@@ -10,8 +11,29 @@ export const EVENT = {
   venueShort: "Venue to be confirmed",
   details: "Venue and time to be confirmed",
   mapsUrl: "",
+  time: "",
+  announced: false,
+  version: 0, // changes with each announcement, so cached ticket images refresh
   capacity: 250, // demo seat count, not an announced figure
 };
+const DEFAULTS = { ...EVENT };
+
+// Lay an announcement ({ venue, time, mapsUrl, at }) over the defaults. null resets.
+export function applyEvent(u) {
+  Object.assign(EVENT, DEFAULTS);
+  if (u?.venue) {
+    Object.assign(EVENT, {
+      venue: u.venue,
+      venueShort: u.venue,
+      time: u.time || "",
+      mapsUrl: u.mapsUrl || "",
+      details: u.time ? `${u.venue} · ${u.time}` : u.venue,
+      announced: true,
+      version: u.at || 0,
+    });
+  }
+  return EVENT;
+}
 
 export const ROLES = [
   { id: "creative", title: "Creative / Artist" },

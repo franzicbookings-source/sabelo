@@ -1,5 +1,13 @@
 {
   "rewrites": [
-    { "source": "/t/:code", "destination": "/api/ticket?c=:code" }
-  ]
+    {
+      "source": "/t/:code",
+      "destination": "/api/ticket?c=:code"
+    }
+  ],
+  "functions": {
+    "api/announce.js": {
+      "maxDuration": 60
+    }
+  }
 }

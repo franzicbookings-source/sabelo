@@ -35,7 +35,8 @@ const OPTIN = [
   { id: "optin_yes", title: "Yes, keep me posted" },
   { id: "optin_no", title: "No, thank you" },
 ];
-const EVENT_BLOCK = `*${EVENT.name}*\n${EVENT.dateLong}\n${EVENT.details}`;
+// Read at reply time: the venue and time change when the organisers announce them.
+const eventBlock = () => `*${EVENT.name}*\n${EVENT.dateLong}\n${EVENT.details}`;
 
 // Save the record and send the reply at the same time; resolves to the send result.
 const both = (save, send) => Promise.all([save, send]).then((r) => r[1]);
@@ -57,13 +58,13 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
   const first = (name || "there").split(" ")[0];
 
   const ticketUrl = (c) => `${baseUrl}/t/${c}`;
-  const imageUrl = (c) => `${baseUrl}/api/ticket-image?c=${c}`;
+  const imageUrl = (c) => `${baseUrl}/api/ticket-image?c=${c}&v=${EVENT.version}`;
   const qrUrl = (c) => `${baseUrl}/api/qr?c=${c}`;
 
   const askConfirm = () =>
     wa.buttons(
       waId,
-      `Hi ${first}, thank you for your interest in Afri-MasterClass.\n\n${EVENT_BLOCK}\n\nSeats are limited. Would you like to reserve a seat?`,
+      `Hi ${first}, thank you for your interest in Afri-MasterClass.\n\n${eventBlock()}\n\nSeats are limited. Would you like to reserve a seat?`,
       [
         { id: "rsvp_yes", title: "Reserve my seat" },
         { id: "rsvp_no", title: "Not this time" },
@@ -242,6 +243,13 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
           ]
         );
       }
+      // Replies to the venue announcement (lib/announce.js)
+      if (id === "upd_yes") {
+        log(g, "confirmed after the venue announcement");
+        await both(store.saveGuest(g), wa.image(waId, imageUrl(g.code), `Your updated ticket for ${EVENT.short}.`));
+        return wa.text(waId, `Thank you, ${first}. See you on ${EVENT.dateLong}.\n\n${EVENT.details}${EVENT.mapsUrl ? `\nDirections: ${EVENT.mapsUrl}` : ""}\n\nYour ticket: ${ticketUrl(g.code)}`);
+      }
+      if (id === "upd_no") id = "rem_no";
       if (id === "rem_yes") return wa.text(waId, `Thank you, ${first}. Your ticket is ready here: ${ticketUrl(g.code)}`);
       if (id === "rem_map") return wa.text(waId, `${EVENT.dateLong}\n${EVENT.details}${EVENT.mapsUrl ? `\n${EVENT.mapsUrl}` : ""}`);
       if (id === "rem_no") {

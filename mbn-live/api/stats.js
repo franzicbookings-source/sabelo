@@ -2,7 +2,7 @@
 //   &csv=1          every guest, as a spreadsheet
 //   &csv=mailing    only guests who opted in to hear about future events
 import { createHash } from "node:crypto";
-import { allGuests } from "../lib/store.js";
+import { allGuests, loadEvent } from "../lib/store.js";
 import { env, EVENT, ROLES } from "../lib/config.js";
 
 const maskPhone = (n) => (n ? "+" + n.slice(0, -7) + " ••• " + n.slice(-4) : "");
@@ -21,7 +21,8 @@ function csv(res, name, rows) {
 export default async function handler(req, res) {
   if (String(req.query.pin) !== env.pin()) return res.status(401).json({ error: "pin" });
   res.setHeader("Cache-Control", "no-store");
-  const guests = (await allGuests()).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  const [all] = await Promise.all([allGuests(), loadEvent()]);
+  const guests = all.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const confirmed = guests.filter((g) => g.state === "confirmed");
   const mailing = guests.filter((g) => g.optin);
 

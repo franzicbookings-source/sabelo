@@ -22,10 +22,11 @@ async function client() {
 const model = (m) => (direct() ? "claude-opus-5-5" : m || CHAT_MODEL());
 
 // Facts the bot may use. Keep in step with lib/config.js and the FAQ in public/index.html.
-const FACTS = `
+// Built per message, because the venue and time change when the organisers announce them.
+const facts = () => `
 Event: ${EVENT.name}, the next edition of Afri-MasterClass, a pan-African platform for the creative, cultural and business economy. In 2027 it brings the creative industry, business, artificial intelligence (AI) and brand building into one room to explore ideas, challenge conventional thinking, unlock opportunities and shape the future of Africa's creative and business economy.
 Date: ${EVENT.dateLong}.
-Venue and time: not announced yet. Guests who reserve on WhatsApp hear first when they are confirmed.
+${EVENT.announced ? `Venue: ${EVENT.venue}.${EVENT.time ? ` Time: ${EVENT.time}.` : " Time: not announced yet."}${EVENT.mapsUrl ? ` Directions: ${EVENT.mapsUrl}` : ""}` : "Venue and time: not announced yet. Guests who reserve on WhatsApp hear first when they are confirmed."}
 Cost: not announced yet. Seats are limited, so an RSVP is required.
 How to RSVP: in this WhatsApp chat. No form and no app. Send RSVP to start.
 Ticket: arrives in this chat as soon as the guest confirms, with a copy by email if they share an address. Show the QR code at the door.
@@ -34,9 +35,9 @@ Can't make it: reply "I can't attend" and the seat goes to the next person waiti
 Line-up: speakers have not been announced yet. Reply LINEUP to be told first.
 This is a concept demo, not affiliated with or endorsed by Afri-MasterClass or its partners.`.trim();
 
-const SYSTEM = `You are the WhatsApp assistant for an event RSVP. Answer the guest's message using only these facts:
+const system = () => `You are the WhatsApp assistant for an event RSVP. Answer the guest's message using only these facts:
 
-${FACTS}
+${facts()}
 
 How to reply:
 - Reply in the language the guest used (for example English, isiZulu, Sesotho, isiXhosa, Setswana or Afrikaans).
@@ -77,7 +78,7 @@ export async function answer(question, { name, state, step, options = [], ticket
       model: model(m),
       max_tokens: 2000,
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: SYSTEM,
+      system: system(),
       messages: [{ role: "user", content: `${ctx}\n\nGuest's message:\n${question}` }],
     });
     if (res.stop_reason === "refusal") return null;

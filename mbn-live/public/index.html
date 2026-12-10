@@ -191,6 +191,13 @@
   .mo .tgrid:not(.in) li { opacity: 0; transform: translateY(18px) scale(.97); }
   .lu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 12px; padding: 16px 16px 16px 22px; border-radius: 20px; box-shadow: 0 0 0 1px var(--hair); }
   .lu p { font-size: 17px; }
+  .lu-a { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- Partners ---------- */
+  .partners { padding-top: var(--gap); }
+  .logos { margin-top: 24px; border-radius: 20px; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 56px; box-shadow: 0 0 0 1px var(--hair); }
+  .logos img { width: auto; height: var(--h); }
+  @media (min-width: 900px) { .logos { padding: 48px 40px; gap: 40px 88px; } }
 
   /* ---------- Past editions: a slow CSS loop, paused on hover ---------- */
   .past { padding-top: var(--gap); overflow-x: clip; }
@@ -248,6 +255,7 @@
   <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19.5l1.5-4.6A7.5 7.5 0 1 1 20 11.5z"/></symbol>
   <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   <symbol id="door" viewBox="0 0 24 24"><path d="M5 20.5h14M7 20.5V4.5h10v16M13.5 12.5h.01"/></symbol>
@@ -265,8 +273,8 @@
       <div class="cover"><img src="/assets/am-hero.jpg" alt="Speakers on the Afri-MasterClass stage at a past edition" width="720" height="420"></div>
       <h1><span class="ln"><span style="--dl:.25s">Afri-MasterClass</span></span><span class="ln yr"><span style="--dl:.35s">2027</span></span></h1>
       <ul class="facts up" style="--dl:.5s">
-        <li><div><span class="cal" aria-hidden="true"><b>Mar</b><i>31</i></span><span><strong>Wednesday 31 March 2027</strong><small>Time to be confirmed</small></span></div></li>
-        <li><div><span class="tile"><svg class="i"><use href="#pin"/></svg></span><span><strong>Venue to be confirmed</strong><small>Announced soon</small></span></div></li>
+        <li><div><span class="cal" aria-hidden="true"><b>Mar</b><i>31</i></span><span><strong>Wednesday 31 March 2027</strong><small id="fTime">Time to be confirmed</small></span></div></li>
+        <li><div><span class="tile"><svg class="i"><use href="#pin"/></svg></span><span><strong id="fVenue">Venue to be confirmed</strong><small id="fWhere">Announced soon</small></span></div></li>
       </ul>
     </div>
     <div class="reg up" id="rsvp" style="--dl:.6s">
@@ -318,7 +326,10 @@
     </ul>
     <div class="lu" data-rv>
       <p><strong>Line-up coming soon</strong></p>
-      <a class="btn soft" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
+      <div class="lu-a">
+        <a class="btn soft" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
+        <a class="btn soft" href="https://www.instagram.com/afrimasterclass/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>Follow on Instagram</a>
+      </div>
     </div>
   </section>
 
@@ -334,11 +345,20 @@
     </div></div>
   </section>
 
+  <section class="partners wrap">
+    <h2 class="sh" data-rv>Partners</h2>
+    <div class="logos" data-rv>
+      <img style="--h:60px" src="/assets/partners/partner-swoosh.png" alt="Partner" width="168" height="180" loading="lazy">
+      <img style="--h:46px" src="/assets/partners/byd-bryanston.png" alt="BYD Bryanston" width="263" height="96" loading="lazy">
+      <img style="--h:30px" src="/assets/partners/sanlam.png" alt="Sanlam" width="258" height="55" loading="lazy">
+    </div>
+  </section>
+
   <section class="faq wrap" id="faq">
     <div class="faq-grid">
       <h2 class="sh" data-rv>FAQ</h2>
       <div data-rv style="--dl:.08s">
-        <details open><summary>Where is it?<svg class="i"><use href="#chev"/></svg></summary><p>The venue will be announced soon. Guests who reserve on WhatsApp hear first.</p></details>
+        <details open><summary>Where is it?<svg class="i"><use href="#chev"/></svg></summary><p id="faqWhere">The venue will be announced soon. Guests who reserve on WhatsApp hear first.</p></details>
         <details><summary>Do I need to download anything?<svg class="i"><use href="#chev"/></svg></summary><p>No. You RSVP in WhatsApp, which you already have. There is no form to fill in and no app to install.</p></details>
         <details><summary>How do I get my ticket?<svg class="i"><use href="#chev"/></svg></summary><p>As soon as you confirm, your ticket arrives in the WhatsApp chat, with a copy by email if you share your address. Show the QR code at the door.</p></details>
         <details><summary>Can I bring a friend?<svg class="i"><use href="#chev"/></svg></summary><p>Every guest needs their own seat. Send them this page and they can reserve in a few seconds.</p></details>
@@ -360,6 +380,7 @@
       <ul class="f-links">
         <li><a href="https://wa.me/27643204303?text=RSVP%20AM27">Reserve a seat</a></li>
         <li><button type="button" data-ics>Add to calendar</button></li>
+        <li><a href="https://www.instagram.com/afrimasterclass/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="/door.html">Door scanner</a></li>
         <li><a href="/dashboard.html">Dashboard</a></li>
@@ -414,6 +435,7 @@
 
   /* Live seat count */
   fetch("/api/going").then(r => r.json()).then(d => {
+    if (d.event) showVenue(d.event);
     if (d.going == null) return;
     const step = Math.min(.03, 1.4 / Math.max(d.going, 1)), show = n => $("#seats").innerHTML = `<b>${n} of ${d.capacity}</b> seats left`;
     seats.forEach((s, i) => { if (motion) s.c.style.transitionDelay = i < d.going ? `${.7 + i * step}s` : "0s"; s.c.classList.toggle("tk", i < d.going); });
@@ -424,11 +446,22 @@
     requestAnimationFrame(tick);
   }).catch(() => {});
 
+  /* Venue and time, once the organisers announce them from the dashboard */
+  let LOCATION = "Venue to be confirmed";
+  function showVenue(e) {
+    LOCATION = e.venue;
+    $("#fVenue").textContent = e.venue;
+    $("#fTime").textContent = e.time ? `Starts ${e.time}` : "Time to be confirmed";
+    const w = $("#fWhere");
+    if (e.mapsUrl) { w.innerHTML = '<a href="">Get directions</a>'; w.firstChild.href = e.mapsUrl; } else w.textContent = "";
+    $("#faqWhere").textContent = `${e.venue}${e.time ? `, starting at ${e.time}` : ""}. Your ticket has the details.`;
+  }
+
   /* Add to calendar (.ics) */
   function ics() {
     const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Afri-MasterClass RSVP demo//EN", "BEGIN:VEVENT",
       "UID:am27-20270331@am-rsvp-demo", "DTSTAMP:20261210T000000Z", "DTSTART;VALUE=DATE:20270331", "DTEND;VALUE=DATE:20270401",
-      "SUMMARY:Afri-MasterClass 2027", "LOCATION:Venue to be confirmed",
+      "SUMMARY:Afri-MasterClass 2027", "LOCATION:" + LOCATION.replace(/[,;]/g, "\\$&"),
       "DESCRIPTION:Venue and time to be confirmed. RSVP: https://wa.me/27643204303?text=RSVP%20AM27",
       "END:VEVENT", "END:VCALENDAR"];
     const a = document.createElement("a");

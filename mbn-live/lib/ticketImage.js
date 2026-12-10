@@ -69,8 +69,8 @@ export async function ticketPng(g) {
       // details
       h(
         { borderTop: `2px dashed ${LINE}` },
-        cell("Date", "31 Mar 2027", { borderRight: `2px solid ${LINE}` }),
-        cell("Venue", "To be confirmed")
+        cell("Date", EVENT.time ? `31 Mar · ${EVENT.time}` : "31 Mar 2027", { borderRight: `2px solid ${LINE}` }),
+        cell("Venue", EVENT.announced ? EVENT.venueShort : "To be confirmed")
       )
     )
   );

@@ -21,21 +21,22 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 - `public/`: static pages with no build step.
   - `index.html` is the landing page, with its CSS and JS inline.
   - `door.html` is the door scanner and uses `styles.css`.
-  - `dashboard.html` is the organiser dashboard, self-contained in the landing page's look. Tabs: guests, mailing list (opted-in guests with full contact details, CSV export via `/api/stats?csv=mailing`), questions, activity and Ask. Ask is a preview: it answers common questions from the guest data, with no AI.
+  - `dashboard.html` is the organiser dashboard, self-contained in the landing page's look. Tabs: guests, mailing list (opted-in guests with full contact details, CSV export via `/api/stats?csv=mailing`), questions, activity, Updates (announce the venue and time, or the line-up) and Ask. Ask is a preview: it answers common questions from the guest data, with no AI.
   - `matches.html` is a static preview of networking matches (example guests only).
-  - `assets/` holds fonts, the Afri-MasterClass logos (`logos/am-red.png` for light backgrounds, `logos/am-light.png` for dark), event photos and the share image.
-- `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
+  - `assets/` holds fonts, the Afri-MasterClass logos (`logos/am-red.png` for light backgrounds, `logos/am-light.png` for dark), event photos, partner logos (`partners/`, white backgrounds removed) and the share image.
+- `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `announce` (PIN protected, used by the Updates tab), `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription, registration and the announcement templates, PIN protected).
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
   - `flow.js` is the WhatsApp conversation.
-  - `send.js` sends messages, `store.js` uses Vercel Blob for storage, and `ticketImage.js` draws the ticket.
+  - `send.js` sends messages, `store.js` uses Vercel Blob for storage (guests, ticket codes and the announced venue), and `ticketImage.js` draws the ticket.
+  - `announce.js` messages guests when the venue and time are announced, and line-up subscribers when the line-up is out.
   - `ai.js` answers free-typed questions and transcribes voice notes.
 - `video/rsvp-flow/`: HyperFrames source of the old Music Business Network RSVP video. It is not used on the page any more; rebrand and re-render it before bringing a video back.
 - `design/`: the poster and preview renders. This folder isn't served.
 
 ### Landing page look and motion (`public/index.html`)
 
-- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), "What 2027 covers" (four theme cards, each with one line) with the line-up alert, FAQ and a closing reserve button.
+- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), "What 2027 covers" (four theme cards, each with one line) with the line-up alert and Instagram (instagram.com/afrimasterclass), past editions, partners, FAQ and a closing reserve button. The venue, time and FAQ answer update from `/api/going` once a venue is announced.
 - Brand: red `#f01a3e`, mint `#d4f0dd`, ink `#1a1014`.
 - One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
 - Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
@@ -63,11 +64,19 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 - Check it live with `/api/ai-check?pin=PIN&q=...`. Add `&model=creator/name` to try a model, or `&stt=1` to test the voice model.
 - Keep the `FACTS` in `ai.js` in step with the event details and the FAQ. Never add speaker names there.
 
+### Announcing the venue, time and line-up
+
+- Before the venue is known, guests reserve as normal. Tickets, the bot and the page say "Venue to be confirmed".
+- In the dashboard's Updates tab the organisers enter the venue, start time and an optional map link and send. That saves it in Blob (`event/`), which overrides `config.js` everywhere (`loadEvent()`), and messages every confirmed guest with "I'll be there" (sends the updated ticket) and "I can't make it" (releases the seat).
+- The line-up form messages everyone who replied LINEUP. STOP takes them off.
+- WhatsApp only lets a business message someone who hasn't written in 24 hours with a Meta-approved template. Submit them once with `/api/wa-setup?pin=PIN&action=templates` and check their status with `/api/wa-setup?pin=PIN`. Until they are approved, the same words go as a normal message, which only reaches guests who wrote in the last 24 hours.
+- "Back to to be confirmed" in the Updates tab resets the venue for a fresh demo. It sends nothing.
+
 ### Event details live in two places
 
 Change them together:
 
-1. `lib/config.js` `EVENT`, plus the `FACTS` in `lib/ai.js`. These feed WhatsApp, the tickets and the dashboard.
+1. `lib/config.js` `EVENT`, plus the facts in `lib/ai.js`. The venue and time are not edited here: they come from the Updates tab. These feed WhatsApp, the tickets and the dashboard.
 2. `public/index.html`: the title and meta tags, the event section, the end section, the dock and `ics()`.
 
 ### Deploy and check

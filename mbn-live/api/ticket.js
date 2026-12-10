@@ -1,13 +1,13 @@
 // Ticket page: /t/CODE
 import QRCode from "qrcode";
-import { findByCode } from "../lib/store.js";
+import { findByCode, loadEvent } from "../lib/store.js";
 import { EVENT } from "../lib/config.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export default async function handler(req, res) {
   const code = String(req.query.c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const g = code ? await findByCode(code).catch(() => null) : null;
+  const [g] = await Promise.all([code ? findByCode(code).catch(() => null) : null, loadEvent()]);
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
 
@@ -43,11 +43,11 @@ export default async function handler(req, res) {
         <div class="code">${esc(g.code)}</div>
         ${status}
         <dl class="facts">
-          <div><dt>Date</dt><dd>Wed 31 Mar 2027</dd></div>
+          <div><dt>Date</dt><dd>Wed 31 Mar 2027${EVENT.time ? ` · ${esc(EVENT.time)}` : ""}</dd></div>
           <div><dt>Venue</dt><dd>${esc(EVENT.venueShort)}</dd></div>
         </dl>
         <div class="actions">
-          ${EVENT.mapsUrl ? `<a class="btn btn-dark btn-block" href="${EVENT.mapsUrl}">
+          ${EVENT.mapsUrl ? `<a class="btn btn-dark btn-block" href="${esc(EVENT.mapsUrl)}">
             <svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Get directions
           </a>` : ""}

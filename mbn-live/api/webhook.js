@@ -106,6 +106,7 @@ export default async function handler(req, res) {
         const names = Object.fromEntries((v.contacts || []).map((c) => [c.wa_id, c.profile?.name]));
         for (const msg of v.messages || []) {
           whatsapp.markRead(msg.id);
+          await store.loadEvent();
           await handle(
             { waId: msg.from, name: names[msg.from] || "Guest", msg },
             { store, wa: whatsapp, email: ticketEmail, releasedEmail, baseUrl, ai }
