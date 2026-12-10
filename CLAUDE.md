@@ -36,7 +36,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 ### Landing page look and motion (`public/index.html`)
 
-- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), "What 2027 covers" (four theme cards, each with one line) with the line-up alert and Instagram (instagram.com/afrimasterclass), past editions, partners, FAQ and a closing reserve button. The venue, time and FAQ answer update from `/api/going` once a venue is announced.
+- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (the WhatsApp video in a phone, with four steps that follow it), "What 2027 covers" (four theme cards, each with one line) with the line-up alert and Instagram (instagram.com/afrimasterclass), past editions, partners, FAQ and a closing reserve button. The venue, time and FAQ answer update from `/api/going` once a venue is announced.
 - Brand: red `#f01a3e`, mint `#d4f0dd`, ink `#1a1014`.
 - One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
 - Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
