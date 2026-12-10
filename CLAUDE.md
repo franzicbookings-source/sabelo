@@ -45,12 +45,12 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 ### WhatsApp AI (`lib/ai.js`)
 
-- Free text the buttons don't cover goes to Claude (Opus 5.5, low effort). It answers from the facts in `ai.js` in the guest's language, or picks the option the guest named (role, email, yes or no). Then the bot repeats the current step.
+- Free text the buttons don't cover goes to the AI: Gemini 2.5 Flash on the gateway's free credit for now. With paid credit, set the Vercel env var `AI_MODEL=anthropic/claude-opus-5.5` and redeploy. The AI answers from the facts in `ai.js` in the guest's language, or picks the option the guest named (role, email, yes or no). Then the bot repeats the current step.
 - Voice notes are transcribed (ElevenLabs Scribe), then handled like typed text.
 - Both run through Vercel AI Gateway with the deployment's OIDC token, so there is no AI key. Setting `ANTHROPIC_API_KEY` switches answers to Anthropic directly.
 - Questions show in the dashboard activity. The ones the AI can't answer read "needs an answer".
 - If the AI fails, the bot falls back to the buttons. `flow.js` takes `ai` as an optional dependency, so tests can mock it.
-- Check it live with `/api/ai-check?pin=PIN&q=...`.
+- Check it live with `/api/ai-check?pin=PIN&q=...`. Add `&model=creator/name` to try a model, or `&stt=1` to test the voice model.
 - Keep the `FACTS` in `ai.js` in step with the event details and the FAQ. Never add speaker names there.
 
 ### Event details live in three places

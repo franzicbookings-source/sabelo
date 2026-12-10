@@ -7,7 +7,9 @@ import { EVENT } from "./config.js";
 
 const GATEWAY = "https://ai-gateway.vercel.sh";
 // Gateway model ids. Override with env vars (or ?model= on /api/ai-check) to try others.
-const CHAT_MODEL = () => process.env.AI_MODEL || "anthropic/claude-opus-5.5";
+// Gemini 2.5 Flash runs on the gateway's free monthly credit. With paid credit, set
+// AI_MODEL=anthropic/claude-opus-5.5 for better answers, especially in local languages.
+const CHAT_MODEL = () => process.env.AI_MODEL || "google/gemini-2.5-flash";
 const STT_MODEL = () => process.env.AI_TRANSCRIBE_MODEL || "elevenlabs/scribe-v2";
 
 const direct = () => Boolean(process.env.ANTHROPIC_API_KEY);
