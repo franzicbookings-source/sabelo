@@ -141,18 +141,21 @@
   @media (min-width: 600px) { .stage.soft { aspect-ratio: 16 / 9; } }
   @media (min-width: 900px) { .stage.soft { aspect-ratio: 1; } }
 
-  .phone { position: relative; z-index: 1; width: 250px; height: 430px; flex: none; border-radius: 40px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 40px 60px -30px rgba(60,4,14,.7); }
-  .screen { height: 100%; border-radius: 32px; overflow: hidden; background: #fff; }
+  .phone { position: relative; z-index: 1; width: 262px; height: 564px; flex: none; border-radius: 46px; background: #0d0d10; padding: 9px; box-shadow: inset 0 0 0 2px #46474c, 0 0 0 1.5px rgba(255,255,255,.3), 0 40px 60px -30px rgba(60,4,14,.7); }
+  .screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: #efe7de; }
   .screen video { width: 100%; height: 100%; object-fit: cover; }
-  .snd { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s ease; }
-  .snd:hover { background: rgba(255,255,255,.28); }
-  @media (min-width: 900px) { .phone { width: 300px; height: 518px; border-radius: 46px; padding: 10px; } .screen { border-radius: 37px; } }
+  @media (min-width: 900px) { .phone { width: 290px; height: 624px; border-radius: 50px; padding: 10px; } .screen { border-radius: 40px; } }
   .steps { list-style: none; margin-top: 18px; border-top: 1px solid var(--hair); }
 
   .split .btn { margin-top: 22px; }
 
-  .steps li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; }
-  .steps li svg { width: 22px; height: 22px; stroke-width: 1.5; color: var(--royal); }
+  .steps li { position: relative; border-bottom: 1px solid var(--hair); }
+  .steps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; text-align: left; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; color: var(--ink); transition: color .3s ease; }
+  .steps svg { width: 22px; height: 22px; stroke-width: 1.5; color: var(--royal); }
+  .steps li::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--sp, 0) * 100%); background: var(--royal); opacity: 0; }
+  .vid .steps button { color: var(--faint); }
+  .vid .steps .on button { color: var(--ink); }
+  .vid .steps .on::after { opacity: 1; }
 
   /* ---------- Themes: four cards that fade up once, in turn, when they scroll into view ---------- */
   .themes { padding-top: var(--gap); }
@@ -238,8 +241,6 @@
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   <symbol id="door" viewBox="0 0 24 24"><path d="M5 20.5h14M7 20.5V4.5h10v16M13.5 12.5h.01"/></symbol>
   <symbol id="car" viewBox="0 0 24 24"><path d="M5 16.5V12l2-5h10l2 5v4.5M3.5 16.5h17M7 19.5v-3M17 19.5v-3M5 12h14"/></symbol>
-  <symbol id="snd-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
-  <symbol id="snd-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
 </svg>
 
@@ -273,18 +274,17 @@
     <div class="stage blue" data-rv>
       <div class="phone">
         <div class="screen">
-          <video id="vid" src="/assets/video/rsvp-flow.mp4" poster="/assets/video/rsvp-flow.jpg" width="720" height="1280" preload="none" playsinline loop muted controls aria-label="Reserving a seat on WhatsApp, from the event page to the door"></video>
+          <video id="vid" src="/assets/video/rsvp-flow.mp4" poster="/assets/video/rsvp-flow.jpg" width="720" height="1548" preload="metadata" playsinline loop muted controls aria-label="The WhatsApp RSVP: reserving a seat, the ticket, the reminder and checking in at the door"></video>
         </div>
       </div>
-      <button class="snd" id="snd" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i"><use href="#snd-off"/></svg></button>
     </div>
     <div data-rv>
       <h2 class="sh">How it works</h2>
-      <ol class="steps">
-        <li><svg class="i"><use href="#chat"/></svg>Reserve in one message</li>
-        <li><svg class="i"><use href="#ticket"/></svg>Your ticket, in the chat</li>
-        <li><svg class="i"><use href="#bell"/></svg>A reminder the day before</li>
-        <li><svg class="i"><use href="#scan"/></svg>Scan in at the door</li>
+      <ol class="steps" id="steps">
+        <li class="on"><button type="button"><svg class="i"><use href="#chat"/></svg>Reserve in one message</button></li>
+        <li><button type="button"><svg class="i"><use href="#ticket"/></svg>Your ticket, in the chat</button></li>
+        <li><button type="button"><svg class="i"><use href="#bell"/></svg>A reminder the day before</button></li>
+        <li><button type="button"><svg class="i"><use href="#scan"/></svg>Scan in at the door</button></li>
       </ol>
     </div>
   </section>
@@ -450,20 +450,32 @@
   /* Past editions: repeat the photos once so the CSS loop is seamless */
   if (motion) { const t = $("#trk"); t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')); }
 
-  /* How it works video: plays muted while on screen; the button turns the sound on.
-     Without JS, or with reduced motion, it keeps its controls and only plays when asked. */
+  /* How it works: the video plays muted while on screen, the steps follow it, and a step jumps to its part.
+     Without JS the video keeps its controls; with reduced motion it only plays when asked. */
   (() => {
-    const v = $("#vid"), b = $("#snd");
-    if (!motion) return;
-    v.controls = false; v.preload = "metadata"; b.hidden = false;
-    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v);
-    b.addEventListener("click", () => {
-      v.muted = !v.muted;
-      b.setAttribute("aria-pressed", String(!v.muted));
-      b.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
-      b.firstChild.firstChild.setAttribute("href", v.muted ? "#snd-off" : "#snd-on");
-      if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
-    });
+    const vid = $("#vid"), steps = $$("#steps li"), SEG = [0, 12.4, 14.6, 16.6, 20.4];
+    document.getElementById("how").classList.add("vid");
+    vid.controls = !motion;
+    let raf = 0;
+    function sync() {
+      const t = vid.currentTime; let i = 3;
+      for (let k = 0; k < 4; k++) if (t >= SEG[k] && t < SEG[k + 1]) { i = k; break; }
+      steps.forEach((li, k) => li.classList.toggle("on", k === i));
+      steps[i].style.setProperty("--sp", clamp01((t - SEG[i]) / (SEG[i + 1] - SEG[i])).toFixed(3));
+    }
+    const loop = () => { sync(); raf = vid.paused ? 0 : requestAnimationFrame(loop); };
+    vid.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(loop); });
+    vid.addEventListener("seeked", sync);
+    steps.forEach((li, i) => li.querySelector("button").addEventListener("click", () => {
+      vid.currentTime = SEG[i] + .05; vid.play().catch(() => {}); sync();
+      // On phones the steps sit below the video: bring the phone back into view
+      const r = vid.getBoundingClientRect();
+      if (r.top < -r.height * .3 || r.bottom > innerHeight + r.height * .3) vid.closest(".stage").scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "center" });
+    }));
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) vid.pause();
+      else if (motion && e.intersectionRatio >= .15) vid.play().catch(() => {});
+    }, { threshold: [0, .15] }).observe(vid);
   })();
 
   $$("[data-rv], [data-io]").forEach(el => motion ? io.observe(el) : el.classList.add("in"));
