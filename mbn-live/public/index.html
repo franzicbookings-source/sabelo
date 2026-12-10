@@ -12,7 +12,7 @@
 <meta property="og:image" content="/assets/og.jpg">
 <link rel="preload" href="/assets/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/host-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/am-cover.jpg" as="image">
+<link rel="preload" href="/assets/am-hero.jpg" as="image">
 <script>
   // Motion is opt-in: .mo is only set when JS runs and the visitor allows motion.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mo");
@@ -78,7 +78,7 @@
   /* ---------- Event (hero): cover photo, details, reserve card ---------- */
   .ev { display: grid; gap: 26px; padding-top: 8px; }
   .cover { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--deep); box-shadow: 0 24px 48px -28px rgba(140,11,34,.55); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .ev h1 { font-size: clamp(32px, 8.6vw, 52px); line-height: 1.04; }
   .ev h1 span { display: block; color: var(--muted); }
   .facts { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
@@ -225,7 +225,7 @@
 
 <main>
   <section class="ev wrap" id="event">
-    <div class="cover up"><img src="/assets/am-cover.jpg" alt="Afri-MasterClass" width="768" height="768"></div>
+    <div class="cover up"><img src="/assets/am-hero.jpg" alt="Speakers on the Afri-MasterClass stage at a past edition" width="720" height="900"></div>
     <div>
       <h1 class="up" style="--dl:.08s">Afri-MasterClass <span>2027</span></h1>
       <ul class="facts up" style="--dl:.16s">
@@ -292,7 +292,6 @@
   <section class="past">
     <h2 class="sh wrap" data-rv>Past editions</h2>
     <div class="mq"><div class="trk" id="trk">
-      <img src="/assets/photos/am-1.jpg" alt="The Afri-MasterClass stage at a past edition" width="480" height="600" loading="lazy" decoding="async">
       <img src="/assets/photos/am-2.jpg" alt="A speaker at a past edition" width="480" height="600" loading="lazy" decoding="async">
       <img src="/assets/photos/am-3.jpg" alt="Guests in the audience" width="943" height="600" loading="lazy" decoding="async">
       <img src="/assets/photos/am-4.jpg" alt="A guest with a certificate" width="480" height="600" loading="lazy" decoding="async">

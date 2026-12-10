@@ -23,7 +23,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `door.html` is the door scanner and uses `styles.css`.
   - `dashboard.html` is the organiser dashboard, self-contained in the landing page's look. Tabs: guests, mailing list (opted-in guests with full contact details, CSV export via `/api/stats?csv=mailing`), questions, activity and Ask. Ask is a preview: it answers common questions from the guest data, with no AI.
   - `matches.html` is a static preview of networking matches (example guests only).
-  - `assets/` holds fonts, the Afri-MasterClass logos (`logos/am-red.png` for light backgrounds, `logos/am-light.png` for dark), the cover and the share image.
+  - `assets/` holds fonts, the Afri-MasterClass logos (`logos/am-red.png` for light backgrounds, `logos/am-light.png` for dark), event photos and the share image.
 - `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
@@ -35,7 +35,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 ### Landing page look and motion (`public/index.html`)
 
-- Layout follows a Luma-style event page: cover (the Afri-MasterClass logo), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), the four 2027 topics with the line-up alert, FAQ and a closing reserve button.
+- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), the four 2027 topics with the line-up alert, FAQ and a closing reserve button.
 - Brand: red `#f01a3e`, mint `#d4f0dd`, ink `#1a1014`.
 - One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
 - Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
