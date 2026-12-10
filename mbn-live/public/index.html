@@ -66,18 +66,18 @@
   /* ---------- Motion: fades only, nothing is tied to the scroll position ----------
      [data-rv] fades up once when it scrolls into view. [data-io] only gets .in (its own styles say what that does).
      .up fades up once on load. Without JS or with reduced motion, everything is simply shown. */
-  .mo [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--dl, 0s); }
+  .mo [data-rv] { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: var(--dl, 0s); }
   .mo [data-rv].in { opacity: 1; transform: none; }
   .mo .up { animation: up .8s var(--ease) both; animation-delay: var(--dl, 0s); }
   @keyframes up { from { opacity: 0; transform: translateY(14px); } }
 
   /* ---------- Motion (only under .mo) ---------- */
   /* Hero: the photo fades in and settles from a slight zoom; the title rises out of its line */
-  .mo .cover { animation: fade 1s ease both; }
+  .mo .cover { animation: fade 1.2s ease both; }
   .mo .cover img { animation: settle 2s var(--ease) both; }
   .mo .ev h1 .ln > span { animation: rise 1s var(--ease) both; animation-delay: var(--dl, 0s); }
   @keyframes fade { from { opacity: 0; } }
-  @keyframes settle { from { transform: scale(1.12); } }
+  @keyframes settle { from { transform: scale(1.06); } }
   @keyframes rise { from { transform: translateY(105%); } }
   /* Buttons lift a touch on hover */
   @media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
@@ -96,22 +96,6 @@
   .mo [data-rv].in .steps li:nth-child(3) { transition-delay: .2s; }
   .mo [data-rv].in .steps li:nth-child(4) { transition-delay: .3s; }
 
-  /* Scroll-driven, CSS only (no JS on scroll). Browsers without support keep the fades above. */
-  @supports (animation-timeline: view()) {
-    /* About: the words darken as the paragraph moves up the screen */
-    .mo [data-words] { opacity: 1; transform: none; transition: none; }
-    .mo [data-words] .w { color: #cbbfc3; animation: ink linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
-    @keyframes ink { to { color: var(--ink); } }
-    /* The hero photo drifts gently as you scroll past it */
-    .mo .cover { animation: drift linear both, fade 1s ease backwards; animation-timeline: view(), auto; animation-range: exit 0% exit 100%, normal; }
-    @keyframes drift { to { transform: translateY(24px) scale(.97); opacity: .6; } }
-    /* The phone settles into place as it scrolls in */
-    .mo .phone { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    @keyframes lift { from { transform: translateY(32px) scale(.95); } }
-    /* Past editions: the strip slides in from the side */
-    .mo .mq { animation: slidein linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    @keyframes slidein { from { transform: translateX(12%); opacity: 0; } }
-  }
 
   /* ---------- Nav ---------- */
   .nav { display: flex; align-items: center; height: 68px; }
@@ -294,7 +278,7 @@
   </section>
 
   <section class="about wrap" aria-label="About">
-    <p data-rv data-words>In 2027, Afri-MasterClass goes deeper: beyond inspiration, into transformation, innovation and economic opportunity. The creative industry, business, artificial intelligence and brand building, in one room, to shape the future of Africa&rsquo;s creative and business economy.</p>
+    <p data-rv>In 2027, Afri-MasterClass goes deeper: beyond inspiration, into transformation, innovation and economic opportunity. The creative industry, business, artificial intelligence and brand building, in one room, to shape the future of Africa&rsquo;s creative and business economy.</p>
   </section>
 
   <section class="split wrap" id="how">
@@ -457,9 +441,6 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: "0px 0px -5% 0px" });
-  /* About: wrap each word so the scroll-driven ink effect can reach it */
-  if (motion) $$("[data-words]").forEach(p => p.innerHTML = p.innerHTML.replace(/(^|\s)([^\s<]+)(?![^<]*>)/g, '$1<span class="w">$2</span>'));
-
   /* Past editions: repeat the photos once so the CSS loop is seamless */
   if (motion) { const t = $("#trk"); t.insertAdjacentHTML("beforeend", t.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')); }
 

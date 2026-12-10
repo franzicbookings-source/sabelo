@@ -44,7 +44,6 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `[data-io]`, which only gets `.in` when it scrolls into view (the theme cards);
   - the CSS photo loop in "Past editions" (Afri-MasterClass photos in `assets/photos/am-*.jpg`).
   - the hero entrance (photo settles, title lines rise), the seat map filling once with the count, and the WhatsApp chat playing out once when it scrolls into view;
-  - CSS scroll-driven animations (`animation-timeline: view()`) inside `@supports`: the about words darken, the hero photo drifts, the phone and photo strip settle in. CSS only, never JS reading the scroll position.
 - `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
 
 ### Guest data and consent
