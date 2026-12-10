@@ -1,6 +1,6 @@
 # RSVP flow video (HyperFrames source)
 
-Source for `public/assets/video/rsvp-flow.mp4`, the phone video in the "What happens next?" section of the landing page.
+Source for `public/assets/video/rsvp-flow.mp4`, the phone video in the "How it works" section of the landing page.
 
 - 720 x 1548, 20.4 s, silent (it autoplays muted on the page).
 - Scenes: reserve (0 to 12.4 s), ticket (12.4 to 14.6 s), reminder (14.6 to 16.6 s), door check-in (16.6 to 20.4 s). The page's step list uses these times, so keep `SEG` in `public/index.html` in step if they change.

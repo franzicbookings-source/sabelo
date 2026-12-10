@@ -13,8 +13,7 @@
 .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,219,45,.18);animation:p 2s infinite}
 @keyframes p{50%{box-shadow:0 0 0 7px rgba(200,219,45,0)}}
 .hero{background:var(--navy-900);color:#fff;padding:20px 0 30px}
-.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;margin-top:6px}
-.hero .eyebrow{color:var(--lime)}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
 .hero p{color:#a9b3cc;font-size:14px;margin-top:4px}
 .cap{margin-top:24px}
 .cap .track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;display:flex}
@@ -28,12 +27,10 @@ main{padding:22px 0 40px}
 .kpi{padding:18px}
 .kpi small{font-size:13px;color:var(--muted);font-weight:500}
 .kpi b{display:block;font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
-.kpi span{display:block;font-size:12px;color:var(--subtle);margin-top:4px;min-height:18px}
 .cols{display:grid;gap:12px;margin-top:12px}
 @media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
 .panel{padding:20px}
 .panel h3{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-.panel h3 small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--subtle)}
 .role{display:grid;grid-template-columns:140px 1fr 28px;gap:12px;align-items:center;font-size:13px;margin-bottom:12px}
 .role .t{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}.role .t i{display:block;height:100%;background:var(--navy-800);border-radius:99px}
 .role b{text-align:right;font-weight:600}
@@ -51,10 +48,9 @@ td.n{font-weight:500}td.m{color:var(--muted);font-variant-numeric:tabular-nums}
 </style></head><body>
 
 <div class="gate" id="pinBox"><div class="gate-box">
-  <span class="mark" style="color:#fff"><b>MBN</b>Organiser dashboard</span>
-  <h1>Organiser access</h1>
-  <p>Enter your PIN to view RSVPs and check-ins.</p>
-  <input class="field" id="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
+  <span class="mark"><b>MBN</b></span>
+  <h1>Dashboard</h1>
+  <input class="field" id="pin" placeholder="PIN" aria-label="PIN" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
   <button class="btn btn-primary btn-block" onclick="savePin()">Continue</button>
   <div class="err" id="pinErr"></div>
 </div></div>
@@ -65,7 +61,6 @@ td.n{font-weight:500}td.m{color:var(--muted);font-variant-numeric:tabular-nums}
 </div></div>
 
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Organiser dashboard</div>
   <h1>30th Edition</h1>
   <p id="sub">&nbsp;</p>
   <div class="cap">
@@ -79,15 +74,15 @@ td.n{font-weight:500}td.m{color:var(--muted);font-variant-numeric:tabular-nums}
 
 <main><div class="wrap">
   <div class="kpis">
-    <div class="card kpi"><small>Confirmed RSVPs</small><b id="kR">0</b><span id="kRs"></span></div>
-    <div class="card kpi"><small>Checked in</small><b id="kC">0</b><span id="kCs"></span></div>
-    <div class="card kpi"><small>Seats released</small><b id="kX">0</b><span>Returned to the waitlist</span></div>
-    <div class="card kpi"><small>Opted in to updates</small><b id="kO">0</b><span id="kOs"></span></div>
+    <div class="card kpi"><small>Confirmed</small><b id="kR">0</b></div>
+    <div class="card kpi"><small>Checked in</small><b id="kC">0</b></div>
+    <div class="card kpi"><small>Released</small><b id="kX">0</b></div>
+    <div class="card kpi"><small>Opted in</small><b id="kO">0</b></div>
   </div>
 
   <div class="cols">
-    <div class="card panel"><h3>Audience by role</h3><div id="roles"></div></div>
-    <div class="card panel"><h3>Recent activity <small>Updates automatically</small></h3><div class="feed" id="feed"><p class="empty">Waiting for the first RSVP.</p></div></div>
+    <div class="card panel"><h3>Roles</h3><div id="roles"></div></div>
+    <div class="card panel"><h3>Activity</h3><div class="feed" id="feed"><p class="empty">No RSVPs yet.</p></div></div>
   </div>
 
   <div class="card table">
@@ -118,11 +113,8 @@ async function load(){
   const s=await r.json(),cap=s.event.capacity;
   sub.textContent=`${s.event.dateLong} · ${s.event.venueShort} · ${cap} seats`;
   kR.textContent=s.rsvps;kC.textContent=s.checkedIn;kX.textContent=s.released;kO.textContent=s.optIn;
-  kRs.textContent=s.inProgress?`${s.inProgress} reserving now`:`of ${cap} seats`;
-  kCs.textContent=s.rsvps?Math.round(s.checkedIn/s.rsvps*100)+"% of confirmed":"Doors open at 18:00";
-  kOs.textContent=s.rsvps?Math.round(s.optIn/s.rsvps*100)+"% of guests":"";
   bIn.style.width=s.checkedIn/cap*100+"%";bR.style.width=Math.max(0,s.rsvps-s.checkedIn)/cap*100+"%";
-  left.textContent=`${Math.max(0,cap-s.rsvps)} seats available`;
+  left.textContent=`${Math.max(0,cap-s.rsvps)} left`;
   const max=Math.max(1,...s.roles.map(x=>x.count));
   roles.innerHTML=s.roles.map(x=>`<div class="role"><span>${esc(x.title)}</span><div class="t"><i style="width:${x.count/max*100}%"></i></div><b>${x.count}</b></div>`).join("");
   if(s.feed.length)feed.innerHTML=s.feed.slice(0,8).map(f=>`<div><span><b>${esc(f.name)}</b> ${esc(f.what)}</span><small>${ago(f.at)}</small></div>`).join("");

@@ -8,9 +8,7 @@
 body{background:var(--navy-950);color:#fff;min-height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding-bottom:20px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 16px}
 .top .mark{color:#fff;font-size:14px}.top .mark b{width:28px;height:28px}
-.top small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:#8f9abb;letter-spacing:0}
-.count{text-align:right}.count b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.02em}.count b em{font-style:normal;color:#6b7799;font-weight:500}
-.count small{display:block;font-size:11px;color:#8f9abb;letter-spacing:.1em;text-transform:uppercase}
+.count{font-size:14px;color:#8f9abb}.count b{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.02em;color:#fff}.count em{font-style:normal;color:#6b7799}
 .cam{margin:0 18px;aspect-ratio:3/4;border-radius:22px;position:relative;overflow:hidden;background:#0d1834;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 video{width:100%;height:100%;object-fit:cover;display:block}
 .frame{position:absolute;left:50%;top:46%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%)}
@@ -27,7 +25,6 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 .result .ic svg{width:38px;height:38px;stroke-width:2.25}
 .result h2{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.02em;margin-top:20px}
 .result p{margin-top:8px;color:rgba(255,255,255,.88);font-size:15px;line-height:1.5}
-.result .tag{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .controls{padding:16px 18px 0;display:grid;gap:10px}
 .manual{display:flex;gap:8px}
 .manual .field{flex:1;background:rgba(255,255,255,.05);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-transform:uppercase;letter-spacing:.2em}
@@ -38,23 +35,22 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 </style></head><body>
 
 <div class="gate" id="pinBox"><div class="gate-box">
-  <span class="mark" style="color:#fff"><b>MBN</b>Door scanner</span>
-  <h1>Staff access</h1>
-  <p>Enter the door PIN to start checking in guests.</p>
-  <input class="field" id="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
+  <span class="mark"><b>MBN</b></span>
+  <h1>Door scanner</h1>
+  <input class="field" id="pin" placeholder="PIN" aria-label="PIN" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')savePin()">
   <button class="btn btn-primary btn-block" onclick="savePin()">Continue</button>
   <div class="err" id="pinErr"></div>
 </div></div>
 
 <div class="top">
-  <span class="mark"><b>MBN</b><span>Door scanner<small>30th Edition · Artistry</small></span></span>
-  <div class="count"><b><span id="c1">0</span> <em>/ <span id="c2">0</span></em></b><small>Checked in</small></div>
+  <span class="mark"><b>MBN</b>Door scanner</span>
+  <p class="count"><b id="c1">0</b> <em>/ <span id="c2">0</span></em> in</p>
 </div>
 
 <div class="cam">
   <video id="v" playsinline muted></video>
   <div class="frame"><i></i><i></i><i></i><i></i></div>
-  <div class="msg" id="msg">Open the camera to scan tickets</div>
+  <div class="msg" id="msg" role="status"></div>
   <div class="result" id="res"></div>
 </div>
 
@@ -64,11 +60,11 @@ video{width:100%;height:100%;object-fit:cover;display:block}
     Open camera
   </button>
   <div class="manual">
-    <input class="field" id="code" placeholder="Enter ticket code" maxlength="12" autocomplete="off" onkeydown="if(event.key==='Enter')check(this.value)">
+    <input class="field" id="code" placeholder="Ticket code" aria-label="Ticket code" maxlength="12" autocomplete="off" onkeydown="if(event.key==='Enter')check(this.value)">
     <button class="btn btn-ghost-dark" onclick="check(document.getElementById('code').value)">Check</button>
   </div>
 </div>
-<div class="foot"><a href="/dashboard.html">Open dashboard</a><a href="#" onclick="localStorage.removeItem('mbnPin');location.reload();return false">Lock</a></div>
+<div class="foot"><a href="/dashboard.html">Dashboard</a><a href="#" onclick="localStorage.removeItem('mbnPin');location.reload();return false">Lock</a></div>
 
 <script>
 const ICON={
@@ -84,33 +80,33 @@ async function savePin(){
   PIN=p;localStorage.mbnPin=p;pinBox.style.display="none";counts();
 }
 async function counts(){try{const r=await fetch("/api/stats?pin="+encodeURIComponent(PIN));if(r.status===401){localStorage.removeItem("mbnPin");location.reload();return}const s=await r.json();c1.textContent=s.checkedIn;c2.textContent=s.rsvps}catch(e){}}
-function show(kind,title,body,tag){const el=document.getElementById("res");el.className="result on "+kind;el.innerHTML=`<div class="ic">${ICON[kind]}</div><h2>${title}</h2><p>${body}</p>${tag?`<div class="tag">${tag}</div>`:""}`}
+function show(kind,title,body){const el=document.getElementById("res");el.className="result on "+kind;el.innerHTML=`<div class="ic">${ICON[kind]}</div><h2>${title}</h2>${body?`<p>${body}</p>`:""}`}
 async function check(raw){
   raw=String(raw||"").trim(); if(busy||!raw) return; busy=true;
   try{
     const r=await fetch("/api/checkin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:raw,pin:PIN})});
     const d=await r.json();
     const t=d.at?new Date(d.at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
-    if(d.result==="ok"){show("ok",`Welcome, ${esc(d.name.split(" ")[0])}`,`${esc(d.name)}${d.role?" · "+esc(d.role):""}`,"Admit one");navigator.vibrate&&navigator.vibrate(120)}
-    else if(d.result==="duplicate"){show("dup","Already checked in",`${esc(d.name)} was admitted at ${t}. Each ticket admits one guest once.`);navigator.vibrate&&navigator.vibrate([80,60,80])}
-    else if(d.result==="released"){show("bad","Seat released",`${esc(d.name)} released this seat. It is no longer valid.`)}
+    if(d.result==="ok"){show("ok",`Welcome, ${esc(d.name.split(" ")[0])}`,`${esc(d.name)}${d.role?" · "+esc(d.role):""}`);navigator.vibrate&&navigator.vibrate(120)}
+    else if(d.result==="duplicate"){show("dup","Already in",`${esc(d.name)} · ${t}`);navigator.vibrate&&navigator.vibrate([80,60,80])}
+    else if(d.result==="released"){show("bad","Seat released",esc(d.name))}
     else if(d.result==="pin"){localStorage.removeItem("mbnPin");location.reload();return}
-    else{show("bad","Ticket not recognised","This code was not issued for the 30th Edition.");navigator.vibrate&&navigator.vibrate(300)}
+    else{show("bad","Not recognised");navigator.vibrate&&navigator.vibrate(300)}
     document.getElementById("code").value="";
-  }catch(e){show("bad","Connection problem","Check the network and try again.")}
+  }catch(e){show("bad","No connection")}
   counts();setTimeout(()=>{document.getElementById("res").className="result";busy=false},2400);
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
 async function startCam(){
   const msg=document.getElementById("msg");
-  if(!("BarcodeDetector" in window)){msg.textContent="This browser can't read QR codes. Enter the code below, or use Chrome on Android.";return}
+  if(!("BarcodeDetector" in window)){msg.textContent="Scanning not supported. Use the code.";return}
   try{
     const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
     const v=document.getElementById("v");v.srcObject=stream;await v.play();
-    startBtn.style.display="none";msg.textContent="Hold the ticket inside the frame";
+    startBtn.style.display="none";msg.textContent="";
     const det=new BarcodeDetector({formats:["qr_code"]});let last="",lastT=0;
     const loop=async()=>{try{const c=await det.detect(v);if(c[0]){const val=c[0].rawValue;if(val!==last||Date.now()-lastT>4000){last=val;lastT=Date.now();check(val)}}}catch(e){}requestAnimationFrame(loop)};loop();
-  }catch(e){msg.textContent="Camera access was blocked. Allow it in your browser, or enter the code below."}
+  }catch(e){msg.textContent="Camera blocked. Use the code."}
 }
 if(PIN)counts();setInterval(()=>PIN&&counts(),8000);
 </script>
