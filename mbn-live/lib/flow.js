@@ -8,16 +8,21 @@ export const newCode = () =>
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Turn a WhatsApp webhook message into {text, id}
+// Turn a WhatsApp webhook message into {text, id, audio}
 export function normalize(m) {
-  if (m.type === "text") return { text: m.text.body.trim(), id: null };
+  if (m.type === "text") return { text: m.text.body.trim(), id: null, audio: null };
   if (m.type === "interactive") {
     const r = m.interactive.button_reply || m.interactive.list_reply || {};
-    return { text: r.title || "", id: r.id || null };
+    return { text: r.title || "", id: r.id || null, audio: null };
   }
-  if (m.type === "button") return { text: m.button.text || "", id: m.button.payload || null };
-  return { text: "", id: null };
+  if (m.type === "button") return { text: m.button.text || "", id: m.button.payload || null, audio: null };
+  if (m.type === "audio" && m.audio?.id) return { text: "", id: null, audio: { id: m.audio.id, mime: m.audio.mime_type } };
+  return { text: "", id: null, audio: null };
 }
+
+// Short hellos start the RSVP straight away; anything longer may be a question for the AI.
+const isGreeting = (t) => t.length < 12 && !t.includes("?");
+const clip = (t) => (t.length > 90 ? t.slice(0, 87) + "..." : t);
 
 function log(g, what) {
   g.history = g.history || [];
@@ -34,10 +39,20 @@ const EVENT_BLOCK = `*${EVENT.name}*\n${EVENT.dateLong.replace("Thu", "Thursday"
 // Save the record and send the reply at the same time; resolves to the send result.
 const both = (save, send) => Promise.all([save, send]).then((r) => r[1]);
 
-export async function handle({ waId, name, msg }, { store, wa, email, baseUrl }) {
-  const { text, id } = normalize(msg);
-  const T = text.toUpperCase();
+// ai is optional ({ answer, transcribe } from lib/ai.js). Without it the bot only follows the buttons.
+export async function handle({ waId, name, msg }, { store, wa, email, baseUrl, ai }) {
+  let { text, id, audio } = normalize(msg);
   let g = await store.getGuest(waId);
+
+  // Voice notes become text, then follow the same path as a typed message.
+  if (audio) {
+    const file = ai && (await wa.media(audio.id));
+    text = file ? await ai.transcribe(file.bytes, file.mime || audio.mime) : "";
+    if (!text) return wa.text(waId, "Sorry, I couldn't make out that voice note. Could you type it instead?");
+  }
+  const T = text.toUpperCase();
+  const KW = T.replace(/[^A-Z]/g, ""); // "Reset." in a voice note still counts
+  const free = Boolean(ai && text && !id); // typed or spoken, not a button tap
   const first = (name || "there").split(" ")[0];
 
   const ticketUrl = (c) => `${baseUrl}/t/${c}`;
@@ -54,8 +69,27 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
       ]
     );
 
+  const STEPS = {
+    asked: { about: "asked whether they'd like to reserve a seat", options: [{ id: "rsvp_yes", title: "Reserve my seat" }, { id: "rsvp_no", title: "Not this time" }], prompt: askConfirm },
+    role: { about: "asked which role best describes their work in music", options: ROLE_ROWS, prompt: () => askRole() },
+    email: { about: "asked for an email address for a copy of the ticket, or to tap Skip", options: [{ id: "email_skip", title: "Skip" }], prompt: () => askEmail() },
+    optin: { about: "asked whether to hear about future events", options: OPTIN, prompt: () => askOptin() },
+    confirmed: { about: "their seat is confirmed", options: [] },
+  };
+  const askRole = (lead = "Wonderful. Which of these best describes your work in music?") => wa.list(waId, lead, "Select your role", ROLE_ROWS);
+  const askEmail = (lead = "Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.") =>
+    wa.buttons(waId, lead, [{ id: "email_skip", title: "Skip" }]);
+  const askOptin = (lead = "May we let you know about future Music Business Network events? You can opt out at any time by replying STOP.") =>
+    wa.buttons(waId, lead, OPTIN);
+
+  // Ask the AI about a free-typed message, note it for the organisers, and send the answer.
+  const reply = async (r) => {
+    log(g, r.needsOrganiser ? `needs an answer: "${clip(text)}"` : `asked: "${clip(text)}"`);
+    return both(store.saveGuest(g), wa.text(waId, r.reply));
+  };
+
   // --- reset (for demos) ---
-  if (T === "RESET") {
+  if (KW === "RESET") {
     g = { waId, name, state: "new", history: g?.history || [] };
     log(g, "reset their RSVP");
     return both(store.saveGuest(g), wa.text(waId, "Your RSVP has been cleared. Send *RSVP* whenever you'd like to start again."));
@@ -63,7 +97,23 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
 
   // --- start / restart ---
   if (!g || g.state === "new" || g.state === "declined" || g.state === "released") {
-    if (!g || T.includes("RSVP") || g.state === "new") {
+    const starting = !g || T.includes("RSVP") || g.state === "new";
+    if (free && !T.includes("RSVP") && !isGreeting(text)) {
+      const r = await ai.answer(text, {
+        name: first,
+        state: g?.state || "not started",
+        step: starting ? "a message with a 'Reserve my seat' button will follow your reply" : "they can send RSVP to reserve",
+      });
+      if (r?.reply) {
+        g = g || { waId, name, state: "new", createdAt: new Date().toISOString() };
+        await reply(r);
+        if (!starting) return;
+        g = { ...g, name, state: "asked" };
+        log(g, "started an RSVP");
+        return both(store.saveGuest(g), askConfirm());
+      }
+    }
+    if (starting) {
       g = { ...(g || {}), waId, name, state: "asked", createdAt: g?.createdAt || new Date().toISOString() };
       log(g, "started an RSVP");
       return both(store.saveGuest(g), askConfirm());
@@ -75,11 +125,24 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
     return wa.text(waId, `Your seat is already confirmed, ${first}.\n\nYour ticket: ${ticketUrl(g.code)}`);
   }
 
+  // A typed or spoken message mid-flow: pick the option it names, or answer it and ask again.
+  const step = STEPS[g.state];
+  const typedEmail = g.state === "email" && text.includes("@");
+  if (free && step && !typedEmail && !(g.state === "confirmed" && KW === "REMINDER")) {
+    const r = await ai.answer(text, { name: first, state: g.state, step: step.about, options: step.options, ticketUrl: g.code && g.state === "confirmed" ? ticketUrl(g.code) : null });
+    if (r?.choice) id = r.choice;
+    else if (g.state === "email" && r?.email && EMAIL_RE.test(r.email)) text = r.email;
+    else if (r?.reply) {
+      await reply(r);
+      return step.prompt?.();
+    }
+  }
+
   switch (g.state) {
     case "asked":
       if (id === "rsvp_yes") {
         g.state = "role";
-        return both(store.saveGuest(g), wa.list(waId, "Wonderful. Which of these best describes your work in music?", "Select your role", ROLE_ROWS));
+        return both(store.saveGuest(g), askRole());
       }
       if (id === "rsvp_no") {
         g.state = "declined";
@@ -90,21 +153,16 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
 
     case "role": {
       const role = ROLES.find((r) => "role_" + r.id === id);
-      if (!role) return wa.list(waId, "Please select an option from the list.", "Select your role", ROLE_ROWS);
+      if (!role) return askRole("Please select an option from the list.");
       g.role = role.title;
       g.state = "email";
-      return both(store.saveGuest(g), wa.buttons(waId, "Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.", [
-        { id: "email_skip", title: "Skip" },
-      ]));
+      return both(store.saveGuest(g), askEmail());
     }
 
     case "email":
       if (id === "email_skip") g.email = null;
       else if (EMAIL_RE.test(text)) g.email = text.toLowerCase();
-      else
-        return wa.buttons(waId, "That doesn't appear to be a valid email address. Please try again, or tap Skip.", [
-          { id: "email_skip", title: "Skip" },
-        ]);
+      else return askEmail("That doesn't appear to be a valid email address. Please try again, or tap Skip.");
       g.state = "optin";
       // Issue the code now so the ticket image can be drawn (and cached) while the guest
       // answers the last question. Check-in only accepts confirmed guests, so this is safe.
@@ -112,13 +170,13 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
       await Promise.all([
         store.saveGuest(g),
         store.linkCode(g.code, waId),
-        wa.buttons(waId, "May we let you know about future Music Business Network events? You can opt out at any time by replying STOP.", OPTIN),
+        askOptin(),
       ]);
       await fetch(imageUrl(g.code)).catch(() => {});
       return;
 
     case "optin": {
-      if (id !== "optin_yes" && id !== "optin_no") return wa.buttons(waId, "Please choose one of the options below.", OPTIN);
+      if (id !== "optin_yes" && id !== "optin_no") return askOptin("Please choose one of the options below.");
       g.optin = id === "optin_yes";
       g.code = g.code || newCode();
       g.state = "confirmed";
@@ -138,7 +196,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, baseUrl })
     }
 
     case "confirmed":
-      if (T === "REMINDER") {
+      if (KW === "REMINDER") {
         return wa.buttons(
           waId,
           `A reminder that the ${EVENT.short} takes place tomorrow.\n\n${EVENT.venue}\nDoors 18:00 · Programme 19:00\n\nWill you still be joining us?`,

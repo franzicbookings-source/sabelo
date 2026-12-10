@@ -6,8 +6,10 @@
     "node": "22.x"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
     "@resvg/resvg-js": "^2.6.2",
     "@vercel/blob": "^1.0.0",
+    "@vercel/oidc": "^5.0.2",
     "qrcode": "^1.5.4",
     "satori": "^0.64.3"
   }

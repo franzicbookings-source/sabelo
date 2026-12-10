@@ -22,11 +22,12 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `index.html` is the landing page, with its CSS and JS inline.
   - `door.html` is the door scanner and `dashboard.html` is the organiser dashboard. Both use `styles.css`.
   - `assets/` holds fonts, photos, logos and the video.
-- `api/`: Vercel functions. `webhook` handles WhatsApp. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image` and `qr`.
+- `api/`: Vercel functions. `webhook` handles WhatsApp. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr` and `ai-check`.
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
   - `flow.js` is the WhatsApp conversation.
   - `send.js` sends messages, `store.js` uses Vercel Blob for storage, and `ticketImage.js` draws the ticket.
+  - `ai.js` answers free-typed questions and transcribes voice notes.
 - `video/rsvp-flow/`: HyperFrames source for `public/assets/video/rsvp-flow.mp4`. Its README has the render steps.
 - `design/`: the poster and preview renders. This folder isn't served.
 
@@ -42,11 +43,21 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 - `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
 - `SEG` (the video step times) must match the scene times in `video/rsvp-flow/index.html`.
 
+### WhatsApp AI (`lib/ai.js`)
+
+- Free text the buttons don't cover goes to Claude (Opus 5.5, low effort). It answers from the facts in `ai.js` in the guest's language, or picks the option the guest named (role, email, yes or no). Then the bot repeats the current step.
+- Voice notes are transcribed (ElevenLabs Scribe), then handled like typed text.
+- Both run through Vercel AI Gateway with the deployment's OIDC token, so there is no AI key. Setting `ANTHROPIC_API_KEY` switches answers to Anthropic directly.
+- Questions show in the dashboard activity. The ones the AI can't answer read "needs an answer".
+- If the AI fails, the bot falls back to the buttons. `flow.js` takes `ai` as an optional dependency, so tests can mock it.
+- Check it live with `/api/ai-check?pin=PIN&q=...`.
+- Keep the `FACTS` in `ai.js` in step with the event details and the FAQ. Never add speaker names there.
+
 ### Event details live in three places
 
 Change them together:
 
-1. `lib/config.js` `EVENT`. This feeds WhatsApp, the tickets and the dashboard.
+1. `lib/config.js` `EVENT`, plus the `FACTS` in `lib/ai.js`. These feed WhatsApp, the tickets and the dashboard.
 2. `public/index.html`: the title and meta tags, the event section, the end section, the dock and `ics()`.
 3. The `video/rsvp-flow` scenes. Re-render the video after changing them.
 

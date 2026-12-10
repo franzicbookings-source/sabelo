@@ -37,12 +37,27 @@ export const whatsapp = {
       },
     }),
   image: (to, link, caption) => wa(to, { type: "image", image: { link, caption } }),
+  // Marks the message read and shows "typing..." until the reply arrives (max 25 s).
   markRead: (id) =>
     fetch(`${GRAPH}/${env.phoneId()}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${env.token()}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ messaging_product: "whatsapp", status: "read", message_id: id }),
+      body: JSON.stringify({ messaging_product: "whatsapp", status: "read", message_id: id, typing_indicator: { type: "text" } }),
     }).catch(() => {}),
+  // Download media a guest sent (voice notes): returns { bytes, mime } or null.
+  media: async (id) => {
+    const auth = { Authorization: `Bearer ${env.token()}` };
+    try {
+      const meta = await fetch(`${GRAPH}/${id}`, { headers: auth }).then((r) => (r.ok ? r.json() : null));
+      if (!meta?.url) return null;
+      const r = await fetch(meta.url, { headers: auth });
+      if (!r.ok) return null;
+      return { bytes: new Uint8Array(await r.arrayBuffer()), mime: meta.mime_type || "audio/ogg" };
+    } catch (e) {
+      console.error("WhatsApp media download failed", e?.message);
+      return null;
+    }
+  },
 };
 
 export async function email({ to, subject, html }) {

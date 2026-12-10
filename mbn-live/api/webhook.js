@@ -2,6 +2,7 @@
 import * as store from "../lib/store.js";
 import { whatsapp, email } from "../lib/send.js";
 import { handle } from "../lib/flow.js";
+import * as ai from "../lib/ai.js";
 import { env, EVENT } from "../lib/config.js";
 
 function ticketEmail(g, ticketUrl, qrUrl) {
@@ -69,7 +70,7 @@ export default async function handler(req, res) {
           whatsapp.markRead(msg.id);
           await handle(
             { waId: msg.from, name: names[msg.from] || "Guest", msg },
-            { store, wa: whatsapp, email: ticketEmail, baseUrl }
+            { store, wa: whatsapp, email: ticketEmail, baseUrl, ai }
           );
         }
       }
