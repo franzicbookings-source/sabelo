@@ -2,7 +2,7 @@
 // (append-only) so we never read a stale cached copy of an overwritten file.
 //   guests/<waId>/<timestamp>.json   -> latest one is the guest's current record
 //   codes/<CODE>/<waId>              -> ticket code lookup
-import { put, list } from "@vercel/blob";
+import { put, list, del } from "@vercel/blob";
 
 const opts = { access: "public", addRandomSuffix: false, contentType: "application/json" };
 
@@ -69,4 +69,12 @@ export async function allGuests() {
     if (!cur || b.pathname > cur.pathname) latest.set(waId, b);
   }
   return Promise.all([...latest.values()].map((b) => readJson(b.url)));
+}
+
+// Demo reset: delete every guest and ticket code. Returns how many files went.
+export async function wipeAll() {
+  mem.clear();
+  const blobs = [...(await listAll("guests/")), ...(await listAll("codes/"))];
+  for (let i = 0; i < blobs.length; i += 500) await del(blobs.slice(i, i + 500).map((b) => b.url));
+  return blobs.length;
 }

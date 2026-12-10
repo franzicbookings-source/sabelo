@@ -56,6 +56,12 @@ export default async function handler(req, res) {
     if (q["hub.mode"] === "subscribe" && q["hub.verify_token"] === env.verify()) {
       return res.status(200).send(q["hub.challenge"]);
     }
+    // Demo reset: /api/webhook?pin=PIN&wipe=1 clears every RSVP. It lives here so the
+    // webhook's in-memory cache is cleared too.
+    if (q.wipe && String(q.pin) === env.pin()) {
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json({ deleted: await store.wipeAll() });
+    }
     return res.status(403).send("Forbidden");
   }
   if (req.method !== "POST") return res.status(405).end();

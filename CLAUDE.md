@@ -22,7 +22,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
   - `index.html` is the landing page, with its CSS and JS inline.
   - `door.html` is the door scanner and `dashboard.html` is the organiser dashboard. Both use `styles.css`.
   - `assets/` holds fonts, photos, logos and the video.
-- `api/`: Vercel functions. `webhook` handles WhatsApp. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
+- `api/`: Vercel functions. `webhook` handles WhatsApp; `/api/webhook?pin=PIN&wipe=1` clears every RSVP for a fresh demo. The others are `going`, `stats`, `checkin`, `ticket`, `ticket-image`, `qr`, `ai-check` and `wa-setup` (number status, webhook subscription and registration, PIN protected).
 - `lib/`:
   - `config.js` holds the event details and reads the env vars.
   - `flow.js` is the WhatsApp conversation.
