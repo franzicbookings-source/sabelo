@@ -35,16 +35,16 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 ### Landing page look and motion (`public/index.html`)
 
-- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), the four 2027 topics with the line-up alert, FAQ and a closing reserve button.
+- Layout follows a Luma-style event page: cover photo (`assets/am-hero.jpg`, their stage), then title, date and venue, then one reserve card with the seat map. Then about, how it works (a static WhatsApp chat in a phone), "What 2027 covers" (four theme cards, each with one line) with the line-up alert, FAQ and a closing reserve button.
 - Brand: red `#f01a3e`, mint `#d4f0dd`, ink `#1a1014`.
 - One typeface, Host Grotesk, in sentence case. No heavy condensed or all-caps display type, and no uppercase letter-spaced buttons.
 - Keep it smooth: no JS tied to the scroll position and no per-frame scroll loops. Motion is limited to:
   - `.up`, which fades up once on load;
   - `[data-rv]`, which fades up once when it scrolls into view;
-  - `[data-io]`, which only gets `.in` when it scrolls into view (the topics grid);
+  - `[data-io]`, which only gets `.in` when it scrolls into view (the theme cards);
   - the CSS photo loop in "Past editions" (Afri-MasterClass photos in `assets/photos/am-*.jpg`).
   - the hero entrance (photo settles, title lines rise), the seat map filling once with the count, and the WhatsApp chat playing out once when it scrolls into view;
-  - CSS scroll-driven animations (`animation-timeline: view()`) inside `@supports`: the about words darken, the hero photo drifts, the phone, topics and photo strip settle in. CSS only, never JS reading the scroll position.
+  - CSS scroll-driven animations (`animation-timeline: view()`) inside `@supports`: the about words darken, the hero photo drifts, the phone and photo strip settle in. CSS only, never JS reading the scroll position.
 - `<html>` gets `.mo` only when JS runs and motion is allowed, so put motion styles under `.mo`.
 
 ### Guest data and consent

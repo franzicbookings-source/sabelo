@@ -105,8 +105,8 @@
     /* The hero photo drifts gently as you scroll past it */
     .mo .cover { animation: drift linear both, fade 1s ease backwards; animation-timeline: view(), auto; animation-range: exit 0% exit 100%, normal; }
     @keyframes drift { to { transform: translateY(24px) scale(.97); opacity: .6; } }
-    /* The phone and the topic tiles settle into place as they scroll in */
-    .mo .phone, .mo .topics { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    /* The phone settles into place as it scrolls in */
+    .mo .phone { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     @keyframes lift { from { transform: translateY(32px) scale(.95); } }
     /* Past editions: the strip slides in from the side */
     .mo .mq { animation: slidein linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
@@ -192,14 +192,21 @@
   .steps li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; letter-spacing: -.01em; }
   .steps li svg { width: 22px; height: 22px; stroke-width: 1.5; color: var(--royal); }
 
-  /* ---------- Topics: four tiles that fade up once, in turn, when they scroll into view ---------- */
-  .topics { position: absolute; inset: 0; padding: clamp(14px, 4vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vw, 14px); }
-  .card { border-radius: 16px; padding: clamp(12px, 2vw, 20px); display: flex; align-items: flex-end; font-weight: 600; font-size: clamp(15px, 2.2vw, 22px); line-height: 1.15; letter-spacing: -.02em; }
-  .card.c1 { background: var(--royal); color: #fff; } .card.c2 { background: var(--lime); color: var(--ink); }
-  .card.c3 { background: var(--ink); color: #fff; } .card.c4 { background: #fff; color: var(--ink); }
-  .mo .topics .card { transition: opacity .7s ease, transform .7s var(--ease); transition-delay: var(--fd, 0s); }
-  .mo .topics:not(.in) .card { opacity: 0; transform: translateY(14px) scale(.96); }
-
+  /* ---------- Themes: four cards that fade up once, in turn, when they scroll into view ---------- */
+  .themes { padding-top: var(--gap); }
+  .tgrid { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+  @media (min-width: 600px) { .tgrid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .tgrid { grid-template-columns: repeat(4, 1fr); } }
+  .tgrid li { border-radius: 20px; padding: 20px 22px 22px; display: flex; flex-direction: column; }
+  @media (min-width: 600px) { .tgrid li { min-height: 190px; } }
+  .tgrid h3 { margin-top: auto; font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+  .tgrid p { margin-top: 8px; font-size: 16px; line-height: 1.45; opacity: .82; }
+  .t1 { background: var(--royal); color: #fff; } .t2 { background: var(--ink); color: #fff; }
+  .t3 { background: var(--lime); color: var(--ink); } .t4 { background: var(--grey); color: var(--ink); }
+  .mo .tgrid li { transition: opacity .7s ease, transform .8s var(--ease); transition-delay: var(--fd, 0s); }
+  .mo .tgrid:not(.in) li { opacity: 0; transform: translateY(18px) scale(.97); }
+  .lu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 12px; padding: 16px 16px 16px 22px; border-radius: 20px; box-shadow: 0 0 0 1px var(--hair); }
+  .lu p { font-size: 17px; }
 
   /* ---------- Past editions: a slow CSS loop, paused on hover ---------- */
   .past { padding-top: var(--gap); overflow-x: clip; }
@@ -317,20 +324,17 @@
     </div>
   </section>
 
-  <section class="split rev wrap">
-    <div class="stage soft" data-rv aria-hidden="true">
-      <div class="topics" data-io>
-        <div class="card c1">Creative industry</div>
-        <div class="card c3" style="--fd:.1s">Business</div>
-        <div class="card c2" style="--fd:.2s">Artificial intelligence</div>
-        <div class="card c4" style="--fd:.3s">Brand building</div>
-      </div>
-    </div>
-    <div data-rv>
-      <h2 class="sh">Line-up coming soon</h2>
-      <div class="acts">
-        <a class="btn primary" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
-      </div>
+  <section class="themes wrap" aria-labelledby="th">
+    <h2 class="sh" id="th" data-rv>What 2027 covers</h2>
+    <ul class="tgrid" data-io>
+      <li class="t1"><h3>Creative industry</h3><p>Turning creative work into a lasting career.</p></li>
+      <li class="t2" style="--fd:.08s"><h3>Business</h3><p>Starting, running and growing a business.</p></li>
+      <li class="t3" style="--fd:.16s"><h3>Artificial intelligence</h3><p>Putting AI to work in your craft and your company.</p></li>
+      <li class="t4" style="--fd:.24s"><h3>Brand building</h3><p>Building a name people know and trust.</p></li>
+    </ul>
+    <div class="lu" data-rv>
+      <p><strong>Line-up coming soon</strong></p>
+      <a class="btn soft" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
     </div>
   </section>
 
