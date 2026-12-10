@@ -292,6 +292,7 @@
       <button type="button">Who hasn't checked in yet?</button>
       <button type="button">How many shared an email?</button>
       <button type="button">What do guests keep asking?</button>
+      <button type="button">Who wants the line-up alert?</button>
     </div>
     <div id="answers"></div>
   </section>
@@ -488,6 +489,7 @@
     if (/email/.test(t)) return `${s.withEmail} of ${s.rsvps} confirmed guests shared an email address.`;
     if (/mailing|opt|keep.*posted/.test(t)) return `${s.optIn} ${s.optIn === 1 ? "guest has" : "guests have"} joined the mailing list.`;
     if (/ask|question/.test(t)) { const qs = s.questions.slice(0, 5).map((x) => `"${x.text}"`); return qs.length ? `Latest questions: ${qs.join(", ")}. ${s.questions.filter((x) => x.open).length} still need an answer.` : "No one has asked a question yet."; }
+    if (/line.?up|speaker|alert/.test(t)) return `${s.lineupAlerts || 0} ${s.lineupAlerts === 1 ? "person has" : "people have"} asked to hear first when the line-up is announced.`;
     if (/released|cancel|can.?t make/.test(t)) return `${s.released} ${s.released === 1 ? "guest has" : "guests have"} released their seat.`;
     if (/how many|coming|going|rsvp|seats/.test(t)) return `${s.rsvps} confirmed, ${Math.max(0, s.event.capacity - s.rsvps)} seats left.`;
     return "This preview answers questions about numbers, roles, check-ins, emails and guest questions. The full version uses AI to answer anything about your guests.";

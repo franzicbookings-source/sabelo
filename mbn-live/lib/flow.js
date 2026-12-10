@@ -98,12 +98,32 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
 
   // --- leave the mailing list (the opt-in question promises this) ---
   if (KW === "STOP" || KW === "UNSUBSCRIBE") {
-    if (g?.optin) {
+    if (g?.optin || g?.lineupAlert) {
+      if (g.optin) log(g, "left the mailing list");
+      if (g.lineupAlert) log(g, "cancelled the line-up alert");
       g.optin = false;
-      log(g, "left the mailing list");
+      g.lineupAlert = false;
       await store.saveGuest(g);
     }
     return wa.text(waId, `Done. We won't send you news about future events.${g?.state === "confirmed" ? " Your seat is still reserved." : ""}`);
+  }
+
+  // --- line-up alert (from the "Get the line-up first" button on the event page) ---
+  if (KW === "LINEUP" || KW === "LINEUPALERT") {
+    g = g || { waId, name, state: "new", createdAt: new Date().toISOString() };
+    const already = g.lineupAlert;
+    if (!already) {
+      g.lineupAlert = true;
+      log(g, "asked for the line-up alert");
+      await store.saveGuest(g);
+    }
+    await wa.text(waId, already
+      ? `You're already on the list, ${first}. We'll message you here when the line-up is announced.`
+      : `Thank you, ${first}. We'll message you here as soon as the line-up is announced. Reply STOP at any time to cancel.`);
+    const step = STEPS[g.state];
+    if (step?.prompt) return step.prompt();
+    if (g.state !== "confirmed") return wa.text(waId, "Send *RSVP* whenever you'd like to reserve your free seat.");
+    return;
   }
 
   // --- start / restart ---

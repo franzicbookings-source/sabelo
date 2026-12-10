@@ -55,6 +55,7 @@ export default async function handler(req, res) {
     released: guests.filter((g) => g.state === "released").length,
     inProgress: guests.filter((g) => status(g) === "in progress").length,
     optIn: mailing.length,
+    lineupAlerts: guests.filter((g) => g.lineupAlert).length,
     withEmail: confirmed.filter((g) => g.email).length,
     roles: ROLES.map((r) => ({ title: r.title, count: confirmed.filter((g) => g.role === r.title).length })),
     // Contact details are shown in full only for guests who opted in to the mailing list.
@@ -67,6 +68,7 @@ export default async function handler(req, res) {
       phone: g.optin ? "+" + g.waId : maskPhone(g.waId),
       email: g.optin ? g.email || null : maskEmail(g.email) || null,
       optin: Boolean(g.optin),
+      lineupAlert: Boolean(g.lineupAlert),
       since: firstAt(g),
       checkedInAt: g.checkedInAt || null,
       history: (g.history || []).slice(-20),

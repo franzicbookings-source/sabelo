@@ -138,6 +138,11 @@
   .fan img { position: absolute; left: 50%; top: 50%; width: 40%; max-width: 230px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 5px solid #fff; box-shadow: 0 20px 32px -18px rgba(11,19,38,.45);
     transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--r)); }
   .split .btn { margin-top: 22px; }
+  .split .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .split .acts .btn { margin-top: 0; }
+  /* The photos start stacked and fan out once, when they scroll into view */
+  .mo .fan img { transition: transform 1s var(--ease); transition-delay: var(--fd, 0s); }
+  .mo .fan:not(.in) img { transform: translate(-50%, -50%) rotate(0deg); }
 
   /* ---------- Past editions: a slow CSS loop, paused on hover ---------- */
   .past { padding-top: var(--gap); }
@@ -275,7 +280,7 @@
 
   <section class="split rev wrap">
     <div class="stage soft" data-rv aria-hidden="true">
-      <div class="fan">
+      <div class="fan" data-io>
         <img src="/assets/photos/panel-6.jpg" alt="" loading="lazy" decoding="async" style="--r:-12deg;--x:-56%">
         <img src="/assets/photos/panel-7.jpg" alt="" loading="lazy" decoding="async" style="--r:12deg;--x:56%">
         <img src="/assets/photos/panel-3.jpg" alt="" loading="lazy" decoding="async" style="--r:-5deg;--x:-26%">
@@ -285,7 +290,10 @@
     </div>
     <div data-rv>
       <h2 class="sh">Line-up coming soon</h2>
-      <a class="btn" href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Follow on Instagram</a>
+      <div class="acts">
+        <a class="btn primary" href="https://wa.me/27643204303?text=LINEUP"><svg class="i"><use href="#bell"/></svg>Get the line-up first</a>
+        <a class="btn soft" href="https://www.instagram.com/musicbusiness_academy/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
     </div>
   </section>
 

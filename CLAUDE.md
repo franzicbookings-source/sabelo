@@ -49,6 +49,7 @@ The rest of the repo root (`App.tsx`, `components/`, `pages/`, `mbn-rsvp/`) is a
 
 - Full phone numbers and emails show in the dashboard only for guests who opted in. Others are masked. The CSV exports are PIN protected.
 - Replying STOP takes a guest off the mailing list, as the opt-in question promises.
+- "Get the line-up first" on the event page opens WhatsApp with LINEUP. The bot saves a line-up alert (`lineupAlert`) and STOP cancels it.
 - "I can't attend" (button, typed or spoken) releases the seat, sends a WhatsApp message, then an email if the guest shared one.
 
 ### WhatsApp AI (`lib/ai.js`)
