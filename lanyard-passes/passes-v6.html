@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lanyard passes – poster edition</title>
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 700; src: url('assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 900; src: url('assets/fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+  @page { size: 105mm 148.5mm; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  .page { width: 105mm; height: 148.5mm; overflow: hidden; break-after: page; }
+  .page svg { display: block; width: 105mm; height: 148.5mm; }
+  body.grid { background: #e4e0d8; display: grid; grid-template-columns: repeat(6, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
+  body.grid .page { box-shadow: 0 1mm 3mm rgba(0,0,0,.18); border-radius: 3mm; }
+</style>
+</head>
+<body>
+<script>
+/* ===== Edit the wording here ===== */
+const PASSES = [
+  { role: 'CREW',   c: '#f2c230', on: '#1d3557', access: 'ALL AREAS ACCESS' },
+  { role: 'ARTIST', c: '#d8453a', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE' },
+  { role: 'MEDIA',  c: '#1f9aa5', on: '#ffffff', access: 'PRESS AREA  ·  PHOTO PIT' },
+  { role: 'TECHNICAL CREW', c: '#2f8f5b', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE  ·  SOUND DESK' },
+  { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'SPHE D' },
+  { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'BOXER' },
+];
+const W = 105, H = 148.5, NAVY = '#1d3557', SLATE = '#3d5a7a';
+function t(x, y, s, o = {}) {
+  const size = o.size ?? 3, ls = (o.ls ?? 0) * size;
+  return `<text x="${x + ls / 2}" y="${y}" text-anchor="middle" font-family="Montserrat" font-weight="${o.weight || 800}" font-size="${size}" letter-spacing="${ls}" fill="${o.fill || NAVY}" ${o.fit ? `data-fit="${o.fit}"` : ''} ${o.cls ? `class="${o.cls}"` : ''} xml:space="preserve">${s}</text>`;
+}
+function pass(p) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+    <image href="assets/poster-plate-hires.jpg" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>
+    <rect x="44" y="4.6" width="17" height="3.6" rx="1.8" fill="none" stroke="${NAVY}" stroke-width="0.25" opacity="0.35"/>
+    <image href="assets/sb-butterfly-logo.png" x="${52.65 - 12.6}" y="${127.7 - 10.6}" width="25.2" height="21.15"/>
+    ${t(W / 2, 55.5, 'OFFICIAL ACCESS PASS', { size: 2.3, ls: 0.32, weight: 700, fill: SLATE })}
+    ${t(W / 2, 72.5, p.role, { size: 15.5, ls: 0.05, weight: 900, fit: 70 })}
+    <rect class="pill" y="76.6" height="6.4" rx="3.2" fill="${p.c}" stroke="${NAVY}" stroke-width="0.45"/>
+    ${t(W / 2, 80.75, p.access, { size: 2.25, ls: 0.2, weight: 800, fill: p.on, cls: 'pilltext' })}
+    ${p.name ? t(W / 2, 91.8, p.name, { size: 5.8, ls: 0.12, weight: 900 }) : ''}
+    ${t(W / 2, 96.6, 'NON-TRANSFERABLE  ·  WEAR AT ALL TIMES', { size: 1.65, ls: 0.28, weight: 700, fill: SLATE })}
+    <rect x="33" y="99.4" width="39" height="7.2" rx="1.3" fill="#f4e8c8" stroke="${NAVY}" stroke-width="0.45"/>
+    ${t(W / 2, 103.25, '13 DEC 26 , SUNDAY', { size: 2.95, weight: 900 })}
+    ${t(W / 2, 105.55, 'MAJUBA COLLEGE STADIUM', { size: 1.72, weight: 800 })}
+    <circle cx="${W / 2}" cy="112.6" r="2.55" fill="#fff" stroke="#d62b2b" stroke-width="0.75"/>
+    ${t(W / 2 - 0.05, 113.35, '21+', { size: 2, weight: 900, fill: '#111' })}
+  </svg>`;
+}
+const q = new URLSearchParams(location.search);
+if (q.get('grid')) document.body.classList.add('grid');
+const only = q.get('only');
+document.body.insertAdjacentHTML('beforeend', PASSES.filter(p => !only || p.role === only).map(p => `<div class="page">${pass(p)}</div>`).join(''));
+document.fonts.ready.then(() => {
+  document.querySelectorAll('[data-fit]').forEach(el => {
+    const max = +el.dataset.fit, w = el.getBBox().width;
+    if (w > max) {
+      const k = max / w;
+      el.setAttribute('font-size', +el.getAttribute('font-size') * k);
+      el.setAttribute('letter-spacing', +el.getAttribute('letter-spacing') * k);
+      el.setAttribute('x', W / 2 + +el.getAttribute('letter-spacing') / 2);
+    }
+  });
+  document.querySelectorAll('svg').forEach(svg => {
+    const bb = svg.querySelector('.pilltext').getBBox(), pill = svg.querySelector('.pill'), w = bb.width + 11;
+    pill.setAttribute('x', W / 2 - w / 2); pill.setAttribute('width', w);
+  });
+  Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })))
+    .then(() => document.body.dataset.ready = '1');
+});
+</script>
+</body>
+</html>

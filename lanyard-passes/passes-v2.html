@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lanyard passes v2 – RnB &amp; Soulful Groove Gathering</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('assets/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; src: url('assets/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Pinyon Script'; src: url('assets/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 600; src: url('assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+  @page { size: 105mm 148.5mm; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  .page { width: 105mm; height: 148.5mm; overflow: hidden; break-after: page; position: relative; }
+  .page svg { display: block; width: 105mm; height: 148.5mm; }
+  body.grid { background: #e9e4da; display: grid; grid-template-columns: repeat(3, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
+  body.grid .page { box-shadow: 0 1.5mm 4mm rgba(0,0,0,.25); border-radius: 3mm; }
+</style>
+</head>
+<body>
+<script>
+const W = 105, H = 148.5;
+let X0 = -4, X1 = W + 4, Y1 = H + 4, V = 'v2';
+const f = n => +n.toFixed(2);
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+</script>
+<script src="assets/scene.js"></script>
+<script>
+/* ===== Copy (edit here) ===== */
+const DATE = '13 DEC 26  ·  SUNDAY';
+const VENUE = 'MAJUBA COLLEGE STADIUM';
+const NAVY = '#1b2a4a', BROWN = '#7a5530', TEAL = '#0f8f9b', RED = '#d8453a', YELLOW = '#f2bf45';
+
+const esc = s => s.replace(/&/g, '&amp;');
+function txt(x, y, s, o = {}) {
+  const ls = o.ls ?? 0, size = o.size ?? 3, dx = (o.anchor || 'middle') === 'middle' ? size * ls / 2 : 0;
+  return `<text x="${f(x + dx)}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-family="${o.font || 'Manrope'}" font-weight="${o.weight || 700}" font-size="${size}" letter-spacing="${f(size*ls)}" fill="${o.fill || NAVY}" ${o.op ? `opacity="${o.op}"` : ''} ${o.extra || ''} xml:space="preserve">${esc(s)}</text>`;
+}
+const logo = (x, y, w) => `<image href="assets/sb-butterfly-logo.png" x="${x}" y="${y}" width="${w}" height="${f(w*0.839)}" preserveAspectRatio="xMidYMid meet"/>`;
+const slot = (y = 6, stroke = 'rgba(27,42,74,.35)') => `<rect x="${W/2-9}" y="${y}" width="18" height="3.8" rx="1.9" fill="#fff" fill-opacity="0.95" stroke="${stroke}" stroke-width="0.25" stroke-dasharray="0.8 0.6"/>`;
+const badge21 = (x, y) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" stroke="${RED}" stroke-width="0.8"/>${txt(x, y + 1.05, '21+', { size: 2.9, fill: NAVY, extra: 'font-family="Anton"' }).replace('font-family="Manrope"', '')}`;
+function title(y, size = 6, color = BROWN) {
+  return txt(W/2, y, 'RnB & Soulful', { font: 'DM Serif Display', weight: 400, size, fill: color }) +
+         txt(W/2, f(y + size * 1.08), 'Groove Gathering', { font: 'DM Serif Display', weight: 400, size, fill: color });
+}
+function datePill(y, w = 64) {   // the cream box with navy border from the poster
+  return `<rect x="${f(W/2 - w/2)}" y="${y}" width="${w}" height="10" rx="2.4" fill="#f7ecd2" stroke="${NAVY}" stroke-width="0.55"/>` +
+    txt(W/2, f(y + 4.4), DATE, { size: 2.7, ls: 0.06, fill: NAVY }) + txt(W/2, f(y + 8), VENUE, { size: 2.3, ls: 0.08, fill: NAVY });
+}
+function nameLine(y, color = NAVY, x0 = 18, x1 = 87) {
+  return `<path d="M${x0},${y}H${x1}" stroke="${color}" stroke-width="0.3" stroke-opacity="0.75"/>` + txt(x0, f(y + 3.4), 'NAME', { anchor: 'start', size: 1.9, ls: 0.3, fill: color, op: 0.85 });
+}
+function hummingbird(cx, cy, s, rotDeg, flip = 1) {
+  return `<g transform="translate(${cx},${cy}) rotate(${rotDeg}) scale(${s * flip},${s})">
+    <path d="M3.2,-0.4 C2.2,-3.2 0.2,-6.2 -1.8,-6.6 C-0.6,-4.6 0.6,-2.2 1.4,-0.2Z" fill="url(#hbWing)" opacity="0.9"/>
+    <path d="M-3.4,0.6 L-6.2,-0.6 L-5.6,1.2 L-6.4,2.4 Z" fill="#1f5f55"/>
+    <path d="M-3.6,0.8 C-1.6,-1 2.6,-1.6 5.6,-0.6 C4.6,1.4 0.6,2.4 -3.6,0.8Z" fill="url(#hbBody)"/>
+    <path d="M3.4,0.2 C4.2,0.8 5,0.9 5.6,0.4 C5,1.3 4,1.5 3.4,0.2Z" fill="#d64545"/>
+    <circle cx="5.9" cy="-0.6" r="1.15" fill="#2a8a72"/><circle cx="6.3" cy="-0.8" r="0.22" fill="#111"/>
+    <path d="M7,-0.8 L11.6,-1.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="round"/>
+    <path d="M2.8,-0.6 C3.8,-3.6 6,-6.4 8.2,-6.6 C6.8,-4.4 5.2,-2.2 4.2,-0.4Z" fill="url(#hbWing)"/>
+  </g>`;
+}
+function coconut(cx, cy, s) {
+  return `<g transform="translate(${cx},${cy}) scale(${s})">
+    <ellipse cx="0" cy="0" rx="5" ry="4.2" fill="#6b4a2c"/><ellipse cx="0" cy="-1" rx="3.8" ry="2.2" fill="#fbf5e8" stroke="#8a6440" stroke-width="0.4"/>
+    <path d="M1.2,-1.2 L4.6,-8.4" stroke="#2fb35c" stroke-width="0.7" stroke-linecap="round"/><path d="M4.6,-8.4 L6.4,-8.8" stroke="#2fb35c" stroke-width="0.7" stroke-linecap="round"/></g>`;
+}
+const commonDefs = `
+  <radialGradient id="cloud" cx="0.5" cy="0.55" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.97"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hbBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb08f"/><stop offset="1" stop-color="#1f6f5f"/></linearGradient>
+  <linearGradient id="hbWing" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a7f6c"/><stop offset="1" stop-color="#9ad7c4"/></linearGradient>
+  <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#efd2a8"/></linearGradient>
+  <linearGradient id="starfish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b46e"/><stop offset="1" stop-color="#d8894a"/></linearGradient>
+  <linearGradient id="sandG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecd6"/><stop offset="1" stop-color="#e3c79a"/></linearGradient>
+  <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa66b"/><stop offset="1" stop-color="#1d7046"/></linearGradient>
+  <linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48b376"/><stop offset="1" stop-color="#22804f"/></linearGradient>
+  <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a3a"/><stop offset="0.5" stop-color="#b08d63"/><stop offset="1" stop-color="#6e4f33"/></linearGradient>`;
+const palms = { back: ['#1d6b45'], front: ['url(#leafA)', 'url(#leafB)'], backStroke: '#175a3a', frontStroke: '#1d6b45' };
+function sand(y, id) {
+  let sp = '';
+  for (let i = 0; i < 140; i++) sp += `<circle cx="${f(rnd()*W)}" cy="${f(y + 2 + rnd()*(H - y))}" r="${f(0.08 + rnd()*0.14)}" fill="#b8915a" opacity="${f(0.25 + rnd()*0.4)}"/>`;
+  return `<path d="${toBottom(wave(y, 1.2, 9, 0.7))}" fill="url(#sandG)"/>${sp}`;
+}
+
+/* ===== CREW – "Under the umbrella" ===== */
+function crew() {
+  const umb = umbrella(0, 0, 0, { a: YELLOW, b: '#fffaf0', pole: 'none', edge: '#c99a2e' });
+  return `
+  <defs>${commonDefs}<linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c3ea"/><stop offset="0.45" stop-color="#dff0fa"/><stop offset="1" stop-color="#fbfdfe"/></linearGradient></defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#skyC)"/>
+  ${cloud(14, 52, 0.42, 0.9)}${cloud(94, 60, 0.38, 0.85)}${cloud(80, 96, 0.4, 0.6)}${cloud(22, 104, 0.34, 0.5)}
+  <g transform="translate(${W/2},9.5) scale(3.45)">${umb}</g>
+  ${slot(4.8)}
+  ${hummingbird(12, 46, 0.62, -8)}${hummingbird(93, 76, 0.5, 10, -1)}
+  ${logo(39.5, 38, 26)}
+  ${title(66, 5.6)}
+  ${txt(W/2, 79, 'OFFICIAL  ·  EVENT  ·  TEAM', { size: 2.1, ls: 0.38, fill: TEAL })}
+  ${txt(W/2, 104, 'CREW', { font: 'Anton', weight: 400, size: 24, ls: 0.1, fill: NAVY })}
+  <rect x="22" y="107" width="61" height="7.4" rx="3.7" fill="${YELLOW}" stroke="${NAVY}" stroke-width="0.5"/>
+  ${txt(W/2, 112, 'ALL AREAS ACCESS', { size: 2.7, ls: 0.22, fill: NAVY })}
+  ${txt(W/2, 121, 'Making the magic happen', { font: 'Pinyon Script', weight: 400, size: 5.2, fill: TEAL })}
+  ${sand(127)}
+  ${nameLine(132.5, NAVY, 22, 83)}
+  ${txt(W/2, 142.5, DATE + '  ·  ' + VENUE, { size: 2, ls: 0.1, fill: NAVY })}
+  ${scallop(10, 141, 3.3, -12)}${coconut(95, 140, 0.55)}`;
+}
+
+/* ===== ARTIST – "The shell stage" ===== */
+function artist() {
+  let sash = '';
+  for (let i = 0; i < 16; i++) sash += `<rect x="${f(-6 + i * 3)}" y="-4.2" width="3" height="8.4" fill="${i % 2 ? '#fff' : RED}"/>`;
+  return `
+  <defs>${commonDefs}
+    <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f6"/><stop offset="0.5" stop-color="#f4f9fc"/><stop offset="0.78" stop-color="#fbf6ec"/><stop offset="1" stop-color="#ecd8b4"/></linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bigShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="0.7" stop-color="#f6dcc0"/><stop offset="1" stop-color="#e8b98e"/></linearGradient>
+  </defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#skyA)"/>
+  ${cloud(20, 22, 0.5, 0.95)}${cloud(88, 14, 0.45, 0.9)}${cloud(92, 62, 0.35, 0.7)}
+  <g transform="translate(0,27) rotate(-45)">${sash}<rect x="7.5" y="-2.6" width="23" height="5.2" rx="0.6" fill="#fffaf0"/>${txt(19, 0.9, 'ON STAGE', { size: 2.3, ls: 0.22, fill: NAVY })}</g>
+  ${slot(5.5)}
+  ${logo(36.5, 10, 32)}
+  ${title(44, 6)}
+  ${hummingbird(13, 62, 0.62, -10)}${hummingbird(93, 30, 0.55, 12, -1)}
+  <ellipse cx="${W/2}" cy="96" rx="44" ry="30" fill="url(#spot)"/>
+  ${scallop(W/2, 117, 45, 0, 'url(#bigShell)', '#c8946a')}
+  ${txt(W/2, 65.5, 'PERFORMING', { size: 2.3, ls: 0.45, fill: TEAL })}
+  ${txt(W/2, 105, 'ARTIST', { font: 'Anton', weight: 400, size: 23, ls: 0.08, fill: RED, extra: `stroke="#fff" stroke-width="0.9" paint-order="stroke"` })}
+  ${txt(W/2, 113, 'The soul of the gathering', { font: 'Pinyon Script', weight: 400, size: 5, fill: NAVY })}
+  ${datePill(119, 66)}
+  ${nameLine(136, NAVY, 18, 87)}
+  ${txt(W/2, 144.5, 'BACKSTAGE  ·  STAGE  ·  GREEN ROOM', { size: 2.1, ls: 0.2, fill: RED })}
+  ${starfish(9, 130, 3, 14)}${badge21(96, 131)}`;
+}
+
+/* ===== MEDIA – "Through the lens" (polaroid + viewfinder) ===== */
+function media() {
+  const px0 = 7, py0 = 13, px1 = 98, py1 = 84, seaTop = 60, sandTop = 70;
+  const b = 4, L = 7, c = 'white';
+  const br = (x, y, dx, dy) => `<path d="M${x},${y + dy*L}V${y}H${x + dx*L}" fill="none" stroke="${c}" stroke-width="0.7" stroke-linecap="round"/>`;
+  let shim = '';
+  for (let i = 0; i < 14; i++) shim += `<path d="M${f(px0 + rnd()*90)},${f(seaTop + 1 + rnd()*7)}h${f(2 + rnd()*5)}" stroke="#fff" stroke-width="0.3" stroke-opacity="${f(0.4 + rnd()*0.4)}" stroke-linecap="round"/>`;
+  return `
+  <defs>${commonDefs}
+    <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb8e6"/><stop offset="1" stop-color="#d9eef9"/></linearGradient>
+    <linearGradient id="seaM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8fb3"/><stop offset="1" stop-color="#5fcfd0"/></linearGradient>
+    <linearGradient id="paperM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#f6f1e6"/></linearGradient>
+    <clipPath id="photo"><rect x="${px0}" y="${py0}" width="${px1-px0}" height="${py1-py0}" rx="1"/></clipPath>
+  </defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#paperM)"/>
+  ${slot(4.5)}
+  <g clip-path="url(#photo)">
+    <rect x="${px0}" y="${py0}" width="${px1-px0}" height="${py1-py0}" fill="url(#skyM)"/>
+    ${cloud(30, 30, 0.45, 0.95)}${cloud(84, 24, 0.4, 0.9)}
+    <rect x="${px0}" y="${seaTop}" width="${px1-px0}" height="30" fill="url(#seaM)"/>${shim}
+    <path d="${wave(sandTop - 1, 0.7, 6, 0.3, px0 - 2, px1 + 2)}L${px1+2},${py1+2}L${px0-2},${py1+2}Z" fill="#fff" opacity="0.9"/>
+    <path d="${wave(sandTop + 0.4, 0.7, 6, 0.3, px0 - 2, px1 + 2)}L${px1+2},${py1+2}L${px0-2},${py1+2}Z" fill="url(#sandG)"/>
+    ${trunk([92, 90], [96, 70], [86, 52], [88, 38], 2.6, 1.5, 'url(#trunk)', '#5a3d24')}
+    ${palmCrown([88, 37], [{ a: -150, L: 13, back: true }, { a: -40, L: 13, back: true }, { a: 200, L: 15 }, { a: 160, L: 15, droop: 4 }, { a: 125, L: 12 }, { a: 10, L: 13 }, { a: 50, L: 11 }], palms)}
+    <g transform="translate(22,57) scale(1.1) rotate(-6)">${umbrella(0, 0, 0, { a: RED, b: '#fff', pole: '#7d5f40', edge: '#a8322a' }).replace('M0,0 L0,30', 'M0,0 L0,14')}</g>
+    ${hummingbird(64, 44, 0.55, -6)}
+    ${logo(40, 17, 25)}
+    ${br(px0 + b, py0 + b, 1, 1)}${br(px1 - b, py0 + b, -1, 1)}${br(px0 + b, py1 - b, 1, -1)}${br(px1 - b, py1 - b, -1, -1)}
+    <rect x="${px0 + b - 0.2}" y="${py0 + b + 7.6}" width="11.6" height="3.8" rx="1.9" fill="#000" opacity="0.28"/><rect x="${px1 - b - 13}" y="${py0 + b + 7.6}" width="13.2" height="3.8" rx="1.9" fill="#000" opacity="0.28"/><circle cx="${px0 + b + 2}" cy="${py0 + b + 9.4}" r="1" fill="${RED}"/>
+    ${txt(px0 + b + 4, py0 + b + 10.4, 'REC', { anchor: 'start', size: 2.4, ls: 0.15, fill: '#fff' })}
+    ${txt(px1 - b - 1, py0 + b + 10.4, '13.12.26', { anchor: 'end', size: 2.2, ls: 0.1, fill: '#fff' })}
+    <path d="M${W/2 - 3},53H${W/2 + 3}M${W/2},50V56" stroke="#fff" stroke-width="0.35" stroke-opacity="0.8"/>
+  </g>
+  <rect x="${px0}" y="${py0}" width="${px1-px0}" height="${py1-py0}" rx="1" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="0.3"/>
+  ${txt(W/2, 92, 'RnB & Soulful Groove Gathering', { font: 'DM Serif Display', weight: 400, size: 4.6, fill: BROWN })}
+  ${txt(W/2, 114, 'MEDIA', { font: 'Anton', weight: 400, size: 22, ls: 0.14, fill: TEAL })}
+  ${txt(W/2, 122.5, 'Capturing the groove', { font: 'Pinyon Script', weight: 400, size: 5.2, fill: NAVY })}
+  ${nameLine(131.5, NAVY, 18, 87)}
+  ${txt(W/2, 140.5, 'PRESS AREA  ·  PHOTO PIT', { size: 2.2, ls: 0.22, fill: TEAL })}
+  ${txt(W/2, 144.8, DATE + '  ·  ' + VENUE, { size: 1.9, ls: 0.1, fill: NAVY, op: 0.85 })}`;
+}
+
+const PASSES = [['crew', crew], ['artist', artist], ['media', media]];
+document.fonts.ready.then(async () => {
+  await Promise.all(['10px Anton', '700 10px Manrope', '10px "Pinyon Script"', '10px "DM Serif Display"'].map(s => document.fonts.load(s)));
+  const q = new URLSearchParams(location.search);
+  if (q.get('grid')) document.body.classList.add('grid');
+  let html = '';
+  for (const [role, mk] of PASSES) {
+    if (q.get('role') && q.get('role') !== role) continue;
+    seed = 11; V = 'v2' + role;
+    html += `<div class="page" data-role="${role}"><svg xmlns="${NS}" viewBox="0 0 ${W} ${H}">${mk()}</svg></div>`;
+  }
+  document.body.insertAdjacentHTML('beforeend', html);
+  await new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = 'assets/sb-butterfly-logo.png'; });
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>
