@@ -8,7 +8,7 @@ lum = a.mean(2)
 sat = a.max(2) - a.min(2)
 # content to erase: text, icons, date box, 21+ (keep the hummingbirds, red butterfly, shells, sand, title)
 m = np.zeros((H, W), bool)
-for (x0, y0, x1, y1) in [(180, 280, 545, 322), (145, 335, 582, 580), (265, 598, 455, 655), (335, 662, 386, 706)]:
+for (x0, y0, x1, y1) in [(196, 40, 452, 112), (180, 280, 545, 322), (145, 335, 582, 580), (265, 598, 455, 655), (335, 662, 386, 706)]:
     m[y0:y1, x0:x1] = True
 mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(4))
 mf = np.asarray(mi).astype(np.float32) / 255
