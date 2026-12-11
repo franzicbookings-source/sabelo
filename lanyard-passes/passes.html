@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lanyard passes – RnB &amp; Soulful Groove Gathering</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('assets/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cinzel'; font-weight: 700; src: url('assets/fonts/cinzel-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; src: url('assets/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Pinyon Script'; src: url('assets/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 600; src: url('assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+  @page { size: 105mm 148.5mm; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  .page { width: 105mm; height: 148.5mm; overflow: hidden; page-break-after: always; break-after: page; position: relative; }
+  .page svg { display: block; width: 105mm; height: 148.5mm; }
+  body.grid { background: #e9e4da; display: grid; grid-template-columns: repeat(5, 105mm); gap: 8mm; padding: 10mm; width: max-content; }
+  body.grid .page { box-shadow: 0 1.5mm 4mm rgba(0,0,0,.25); border-radius: 3mm; page-break-after: auto; }
+</style>
+</head>
+<body>
+<script>
+/* ===== globals used by the shared scene helpers ===== */
+const W = 105, H = 148.5;
+let X0 = -4, X1 = W + 4, Y1 = H + 4, V = 'p';
+const f = n => +n.toFixed(2);
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+</script>
+<script src="assets/scene.js"></script>
+<script>
+
+/* ===== Copy (edit here) ===== */
+const EVENT = 'RnB & SOULFUL GROOVE GATHERING';
+const WHEN = '13 DEC 2026  ·  MAJUBA COLLEGE STADIUM';
+const ROLES = {
+  crew:   { word: 'CREW',   access: 'ALL AREAS  ·  BACKSTAGE  ·  FOH',
+            main: '#0f8b8d', dark: '#0a5a5c', light: '#c6efee', ink: '#063d3f',
+            tags: ['Making the magic happen', 'The heartbeat behind the groove', 'We built this beach', 'Soul in motion', 'Behind every vibe'] },
+  artist: { word: 'ARTIST', access: 'BACKSTAGE  ·  STAGE  ·  GREEN ROOM',
+            main: '#e2553b', dark: '#a6351f', light: '#ffd9cc', ink: '#5e1b0e',
+            tags: ['The soul of the gathering', 'Here to move you', 'Feel it. Sing it. Own it.', 'Stage ready, soul ready', 'The voice of the beach'] },
+  media:  { word: 'MEDIA',  access: 'PRESS AREA  ·  PHOTO PIT',
+            main: '#5a45ab', dark: '#372874', light: '#e0d8ff', ink: '#211748',
+            tags: ['Capturing the groove', 'Every moment, framed', 'Eyes on the beach', 'Telling the story', 'Shoot the soul'] },
+};
+const STYLES = ['Beach Day', 'Sunset', 'Bold Block', 'Cabana Ticket', 'Coastal Classic'];
+
+/* ===== small parts ===== */
+const esc = s => s.replace(/&/g, '&amp;');
+const logo = (x, y, w) => `<image href="assets/sb-butterfly-logo.png" x="${x}" y="${y}" width="${w}" height="${f(w*0.839)}" preserveAspectRatio="xMidYMid meet"/>`;
+const slot = (y = 6.5, stroke = 'rgba(0,0,0,.25)') => `<rect x="${W/2-9}" y="${y}" width="18" height="3.8" rx="1.9" fill="#fff" fill-opacity="0.92" stroke="${stroke}" stroke-width="0.25" stroke-dasharray="0.8 0.6"/>`;
+function txt(x, y, s, o = {}) {
+  const ls = o.ls ?? 0, size = o.size ?? 3;
+  const dx = o.anchor === 'start' ? 0 : size * ls / 2;
+  return `<text x="${f(x + dx)}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-family="${o.font || 'Manrope'}" font-weight="${o.weight || 700}" font-size="${size}" letter-spacing="${f(size*ls)}" fill="${o.fill || '#111'}" ${o.op ? `opacity="${o.op}"` : ''} ${o.extra || ''} xml:space="preserve">${esc(s)}</text>`;
+}
+const fitWord = (word, maxW, size) => `textLength="${maxW}" lengthAdjust="spacingAndGlyphs"`;
+function nameField(y, color, label = 'NAME') {
+  return `<path d="M17,${y}H88" stroke="${color}" stroke-width="0.3" stroke-opacity="0.7"/>` + txt(17, y + 3.6, label, { anchor: 'start', size: 2, ls: 0.3, fill: color, op: 0.85 });
+}
+const greens = { back: ['#145246', '#17604f'], front: ['url(#leafA)', 'url(#leafB)', 'url(#leafC)'], backStroke: '#0f4237', frontStroke: '#1b5c48' };
+const leafDefs = `
+  <radialGradient id="cloud" cx="0.5" cy="0.55" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9a74"/><stop offset="1" stop-color="#1b6b55"/></linearGradient>
+  <linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa680"/><stop offset="1" stop-color="#1f7a5e"/></linearGradient>
+  <linearGradient id="leafC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28896a"/><stop offset="1" stop-color="#16614c"/></linearGradient>
+  <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4f33"/><stop offset="0.5" stop-color="#a5825c"/><stop offset="1" stop-color="#6a4a2f"/></linearGradient>
+  <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#ecd3aa"/></linearGradient>
+  <linearGradient id="starfish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b46e"/><stop offset="1" stop-color="#d8894a"/></linearGradient>`;
+
+/* ===== Style 1: Beach Day ===== */
+function s1(r, id, tag) {
+  const seaTop = 116, sandTop = 124;
+  let speck = '';
+  for (let i = 0; i < 160; i++) speck += `<circle cx="${f(rnd()*W)}" cy="${f(sandTop + 2 + rnd()*(H - sandTop))}" r="${f(0.08 + rnd()*0.14)}" fill="#b8915a" opacity="${f(0.3 + rnd()*0.4)}"/>`;
+  return `
+  <defs>${leafDefs}
+    <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3e6"/><stop offset="0.55" stop-color="#d8eef9"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+    <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8fb3"/><stop offset="1" stop-color="#6fd3d3"/></linearGradient>
+    <linearGradient id="sand${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e8cc"/><stop offset="1" stop-color="#e4c792"/></linearGradient>
+  </defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#sky${id})"/>
+  ${cloud(30, 16, 0.5, 0.9)}${cloud(84, 30, 0.42, 0.8)}${cloud(76, 100, 0.4, 0.5)}
+  <rect x="-2" y="${seaTop}" width="${W+4}" height="40" fill="url(#sea${id})"/>
+  <path d="${toBottom(wave(sandTop - 1, 0.7, 6, 0.4))}" fill="#fff" opacity="0.9"/>
+  <path d="${toBottom(wave(sandTop + 0.4, 0.7, 6, 0.4))}" fill="url(#sand${id})"/>${speck}
+  ${palmCrown([-2, -3], [{ a: 20, L: 26, back: true }, { a: 60, L: 22 }, { a: 5, L: 30, droop: 8 }, { a: 38, L: 28, droop: 7 }, { a: 85, L: 18 }], greens)}
+  ${palmCrown([108, -3], [{ a: 160, L: 26, back: true }, { a: 120, L: 22 }, { a: 175, L: 30, droop: 8 }, { a: 142, L: 28, droop: 7 }, { a: 95, L: 18 }], greens)}
+  ${slot()}
+  ${logo(37.5, 12.5, 30)}
+  ${txt(W/2, 43, EVENT, { size: 2.3, ls: 0.16, fill: '#16314f' })}
+  <rect x="0" y="48" width="${W}" height="27" fill="${r.main}"/>
+  <rect x="0" y="48" width="${W}" height="1.2" fill="#fff" opacity="0.35"/><rect x="0" y="73.8" width="${W}" height="1.2" fill="#000" opacity="0.12"/>
+  ${txt(W/2, 70.5, r.word, { font: 'Anton', weight: 400, size: 21, ls: 0.12, fill: '#fff' })}
+  ${txt(W/2, 84.5, tag, { font: 'Pinyon Script', weight: 400, size: 6.2, fill: r.dark })}
+  ${nameField(98, '#16314f')}
+  ${txt(W/2, 110.5, r.access, { size: 2.3, ls: 0.2, fill: r.dark })}
+  ${txt(W/2, 136.5, WHEN, { size: 2.2, ls: 0.18, fill: '#16314f' })}
+  ${starfish(14, 137, 3.2, 10)}${scallop(91, 139, 3, 12)}`;
+}
+
+/* ===== Style 2: Sunset ===== */
+function s2(r, id, tag) {
+  const sil = '#1b1534', seaTop = 114;
+  let stars = '';
+  for (let i = 0; i < 40; i++) stars += `<circle cx="${f(rnd()*W)}" cy="${f(rnd()*40)}" r="${f(0.1 + rnd()*0.2)}" fill="#fff" opacity="${f(0.3 + rnd()*0.6)}"/>`;
+  let refl = '';
+  for (let i = 0; i < 9; i++) { const y = seaTop + 1 + i * 0.95, hw = 5 + i * 1.1; refl += `<path d="M${f(W/2 - hw)},${f(y)}H${f(W/2 + hw)}" stroke="#ffc27a" stroke-width="0.4" stroke-opacity="${f(0.85 - i*0.07)}" stroke-dasharray="${f(2 + rnd()*3)} ${f(0.8 + rnd())}"/>`; }
+  const dark = { back: [sil], front: [sil], backStroke: sil, frontStroke: sil };
+  return `
+  <defs>
+    <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="${seaTop}" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#141c47"/><stop offset="0.45" stop-color="#2f2d6b"/><stop offset="0.7" stop-color="#6a3f80"/><stop offset="0.88" stop-color="#d26b72"/><stop offset="1" stop-color="#ffb468"/></linearGradient>
+    <radialGradient id="sun${id}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.6" stop-color="#ffd27e"/><stop offset="1" stop-color="#ff9e5e"/></radialGradient>
+    <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4683"/><stop offset="1" stop-color="#1d1d4a"/></linearGradient>
+    <radialGradient id="halo${id}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#sky${id})"/>${stars}
+  <ellipse cx="${W/2}" cy="25" rx="26" ry="20" fill="url(#halo${id})"/>
+  <circle cx="${W/2}" cy="${seaTop}" r="8" fill="url(#sun${id})"/>
+  <rect x="-2" y="${seaTop}" width="${W+4}" height="40" fill="url(#sea${id})"/>${refl}
+  <path d="${toBottom(wave(126, 0.7, 7, 0.6))}" fill="#160f2b"/>
+  ${trunk([6, 152], [2, 128], [12, 108], [9, 94], 3, 1.7, sil, null)}
+  ${palmCrown([9, 93], [{ a: -150, L: 13, back: true }, { a: -70, L: 13, back: true }, { a: 175, L: 13 }, { a: 140, L: 13 }, { a: -25, L: 13 }, { a: 15, L: 13, droop: 3 }, { a: 60, L: 11 }], dark)}
+  ${trunk([100, 152], [104, 130], [95, 112], [97, 100], 2.6, 1.5, sil, null)}
+  ${palmCrown([97, 99], [{ a: -30, L: 12, back: true }, { a: -115, L: 12, back: true }, { a: 5, L: 12 }, { a: 40, L: 11 }, { a: 200, L: 12 }, { a: 160, L: 12, droop: 3 }, { a: 120, L: 10 }], dark)}
+  ${slot(6.5, 'rgba(255,255,255,.5)')}
+  ${logo(36.5, 12, 32)}
+  ${txt(W/2, 44, EVENT, { size: 2.3, ls: 0.16, fill: '#ffe6cf' })}
+  <rect x="13" y="49.5" width="79" height="25" rx="12.5" fill="${r.main}"/>
+  <rect x="13" y="49.5" width="79" height="25" rx="12.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.35"/>
+  ${txt(W/2, 70.2, r.word, { font: 'Anton', weight: 400, size: 19, ls: 0.12, fill: '#fff' })}
+  ${txt(W/2, 84.5, tag, { font: 'Pinyon Script', weight: 400, size: 6.2, fill: '#ffcf9e' })}
+  <path d="M25,96H80" stroke="#ffe6cf" stroke-width="0.3" stroke-opacity="0.8"/>${txt(25, 99.6, 'NAME', { anchor: 'start', size: 2, ls: 0.3, fill: '#ffe6cf' })}
+  ${txt(W/2, 106.5, r.access, { size: 2.3, ls: 0.2, fill: '#fff3e2' })}
+  ${txt(W/2, 137.5, WHEN, { size: 2.2, ls: 0.18, fill: '#f2c39b' })}`;
+}
+
+/* ===== Style 3: Bold Block ===== */
+function s3(r, id, tag) {
+  let lines = '';
+  for (let i = 0; i < 9; i++) lines += `<path d="${wave(96 + i * 6.2, 1.1, 5 + i * 0.3, i * 0.9)}" fill="none" stroke="#fff" stroke-width="0.35" stroke-opacity="${f(0.12 + i * 0.02)}"/>`;
+  return `
+  <defs><linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r.main}"/><stop offset="1" stop-color="${r.dark}"/></linearGradient></defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#bg${id})"/>
+  ${lines}
+  <text transform="translate(108,150) rotate(-90)" font-family="Anton" font-size="44" letter-spacing="1" fill="#000" opacity="0.08">${r.word}</text>
+  ${slot(6.5, 'rgba(255,255,255,.6)')}
+  <circle cx="${W/2}" cy="29" r="17.5" fill="#fff"/><circle cx="${W/2}" cy="29" r="17.5" fill="none" stroke="${r.light}" stroke-width="1.4"/>
+  ${logo(W/2 - 14, 29 - 11.7, 28)}
+  ${txt(W/2, 56, EVENT, { size: 2.3, ls: 0.16, fill: '#fff', op: 0.9 })}
+  ${txt(W/2, 84, r.word, { font: 'Anton', weight: 400, size: 28, ls: 0.06, fill: '#fff' })}
+  ${txt(W/2, 93, tag.toUpperCase(), { size: 2.5, ls: 0.22, fill: r.light })}
+  <rect x="14" y="99" width="77" height="15" rx="2" fill="#fff"/>
+  ${txt(18, 104, 'NAME', { anchor: 'start', size: 1.9, ls: 0.3, fill: r.dark })}
+  ${txt(W/2, 123, r.access, { size: 2.3, ls: 0.2, fill: '#fff' })}
+  <path d="M14,128.5H91" stroke="#fff" stroke-opacity="0.35" stroke-width="0.3"/>
+  ${txt(W/2, 135, WHEN, { size: 2.2, ls: 0.18, fill: '#fff', op: 0.9 })}`;
+}
+
+/* ===== Style 4: Cabana Ticket ===== */
+function s4(r, id, tag) {
+  let stripes = '';
+  for (let i = 0; i < 9; i++) stripes += `<rect x="${f(i * 12 - 2)}" y="-2" width="6" height="64" fill="${r.main}"/>`;
+  let scal = `M-2,60`;
+  for (let x = -2; x < W + 4; x += 7) scal += `Q${f(x + 3.5)},66 ${f(x + 7)},60`;
+  scal += `L${W+4},-2L-2,-2Z`;
+  let perf = '';
+  for (let x = 6; x < W - 4; x += 2.4) perf += `<circle cx="${f(x)}" cy="118" r="0.45" fill="${r.dark}" opacity="0.55"/>`;
+  return `
+  <defs><clipPath id="cab${id}"><path d="${scal}"/></clipPath></defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="#fdf7ec"/>
+  <g clip-path="url(#cab${id})"><rect x="-2" y="-2" width="${W+4}" height="70" fill="#fffaf2"/>${stripes}</g>
+  <path d="${scal.replace(/L.*Z$/, '')}" fill="none" stroke="${r.dark}" stroke-width="0.35" stroke-opacity="0.6"/>
+  ${slot(6.5, 'rgba(0,0,0,.3)')}
+  <circle cx="${W/2}" cy="34" r="19" fill="#fffaf2"/><circle cx="${W/2}" cy="34" r="19" fill="none" stroke="${r.dark}" stroke-width="0.5"/><circle cx="${W/2}" cy="34" r="17.4" fill="none" stroke="${r.dark}" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
+  ${logo(W/2 - 14.5, 34 - 12.2, 29)}
+  ${txt(W/2, 74, EVENT, { size: 2.3, ls: 0.16, fill: r.ink })}
+  ${txt(W/2, 93.5, r.word, { font: 'Anton', weight: 400, size: 20, ls: 0.14, fill: r.main })}
+  ${txt(W/2, 102, tag, { font: 'DM Serif Display', weight: 400, size: 4, fill: r.ink, extra: 'font-style="italic"' })}
+  ${nameField(111, r.ink)}
+  ${perf}
+  <circle cx="-1" cy="118" r="3" fill="#e9e4da"/><circle cx="${W+1}" cy="118" r="3" fill="#e9e4da"/>
+  <rect x="0" y="118" width="${W}" height="31" fill="${r.light}" opacity="0.55"/>
+  ${txt(W/2, 127, 'ADMIT ONE  ·  ' + r.word, { font: 'Anton', weight: 400, size: 4.6, ls: 0.14, fill: r.dark })}
+  ${txt(W/2, 133.5, r.access, { size: 2.1, ls: 0.2, fill: r.ink })}
+  ${txt(W/2, 140.5, WHEN, { size: 2.1, ls: 0.18, fill: r.ink, op: 0.85 })}`;
+}
+
+/* ===== Style 5: Coastal Classic ===== */
+function s5(r, id, tag) {
+  const teal = { back: ['#7cc3b8'], front: ['#2a8c82', '#1f7a72', '#35998d'], backStroke: '#6ab3a8', frontStroke: '#1d6f67' };
+  const fl = (y0, amp, k, ph, op) => `<path d="${wave(y0, amp, k, ph)}" fill="none" stroke="#fff" stroke-width="0.35" stroke-opacity="${op}"/>`;
+  return `
+  <defs>
+    <radialGradient id="paper${id}" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e3ca"/></radialGradient>
+    <linearGradient id="w1${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r.light}"/><stop offset="1" stop-color="${r.light}"/></linearGradient>
+  </defs>
+  <rect x="-2" y="-2" width="${W+4}" height="${H+4}" fill="url(#paper${id})"/>
+  <rect x="5" y="5" width="${W-10}" height="${H-10}" fill="none" stroke="${r.dark}" stroke-width="0.25" stroke-opacity="0.6"/>
+  ${palmCrown([-5, -5], [{ a: 95, L: 20, back: true }, { a: 5, L: 26, back: true }, { a: 70, L: 22, droop: 6 }, { a: 45, L: 26, droop: 7 }, { a: 22, L: 28, droop: 8 }], teal)}
+  ${palmCrown([110, -5], [{ a: 85, L: 20, back: true }, { a: 175, L: 26, back: true }, { a: 110, L: 22, droop: 6 }, { a: 135, L: 26, droop: 7 }, { a: 158, L: 28, droop: 8 }], teal)}
+  <path d="${toBottom(wave(118, 1.1, 8, 0.8))}" fill="${r.light}"/>${fl(118, 1.1, 8, 0.8, 0.9)}
+  <path d="${toBottom(wave(123, 1.2, 7, 2.1))}" fill="${r.main}"/>${fl(123, 1.2, 7, 2.1, 0.8)}
+  <path d="${toBottom(wave(128, 1, 9, 4))}" fill="${r.dark}"/>${fl(128, 1, 9, 4, 0.6)}
+  ${slot(6.5, 'rgba(0,0,0,.3)')}
+  ${logo(37.5, 13, 30)}
+  ${txt(W/2, 44, EVENT, { size: 2.3, ls: 0.16, fill: r.ink })}
+  <path d="M38,49H67" stroke="${r.main}" stroke-width="0.6"/>
+  ${txt(W/2, 72, r.word, { font: 'DM Serif Display', weight: 400, size: 19, ls: 0.1, fill: r.dark })}
+  ${txt(W/2, 84, tag, { font: 'Pinyon Script', weight: 400, size: 6.2, fill: '#c25e47' })}
+  ${nameField(98, r.ink)}
+  ${txt(W/2, 110, r.access, { size: 2.3, ls: 0.2, fill: r.dark })}
+  ${txt(W/2, 138, WHEN, { size: 2.2, ls: 0.18, fill: '#fff' })}`;
+}
+
+const MAKERS = [s1, s2, s3, s4, s5];
+
+function build() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('grid')) document.body.classList.add('grid');
+  const only = q.get('role');
+  let n = 0, html = '';
+  const order = q.get('grid') ? ['crew', 'artist', 'media'] : ['crew', 'artist', 'media'];
+  for (const role of order) {
+    if (only && only !== role) continue;
+    const r = ROLES[role];
+    MAKERS.forEach((mk, i) => {
+      seed = 7 + i; V = role + i;
+      const id = `${role}${i}`;
+      html += `<div class="page" data-role="${role}" data-style="${i+1}"><svg xmlns="${NS}" viewBox="0 0 ${W} ${H}">${mk(r, id, r.tags[i])}</svg></div>`;
+      n++;
+    });
+  }
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all(['10px Anton', '700 10px Manrope', '10px "Pinyon Script"', '10px "DM Serif Display"'].map(s => document.fonts.load(s)));
+  build();
+  await new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = 'assets/sb-butterfly-logo.png'; });
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>
