@@ -22,7 +22,7 @@ const PASSES = [
   { role: 'CREW',   c: '#f2c230', on: '#1d3557', access: 'ALL AREAS ACCESS' },
   { role: 'ARTIST', c: '#d8453a', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE' },
   { role: 'MEDIA',  c: '#1f9aa5', on: '#ffffff', access: 'PRESS AREA  ·  PHOTO PIT' },
-  { role: 'TECH CREW', c: '#2f8f5b', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE  ·  SOUND DESK' },
+  { role: 'TECHNICAL CREW', c: '#2f8f5b', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE  ·  SOUND DESK' },
   { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'SPHE D' },
   { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'BOXER' },
 ];
@@ -51,7 +51,8 @@ function pass(p) {
 }
 const q = new URLSearchParams(location.search);
 if (q.get('grid')) document.body.classList.add('grid');
-document.body.insertAdjacentHTML('beforeend', PASSES.map(p => `<div class="page">${pass(p)}</div>`).join(''));
+const only = q.get('only');
+document.body.insertAdjacentHTML('beforeend', PASSES.filter(p => !only || p.role === only).map(p => `<div class="page">${pass(p)}</div>`).join(''));
 document.fonts.ready.then(() => {
   document.querySelectorAll('[data-fit]').forEach(el => {
     const max = +el.dataset.fit, w = el.getBBox().width;
