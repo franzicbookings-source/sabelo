@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lanyard passes – RnB &amp; Soulful Groove Gathering</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('assets/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; src: url('assets/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 600; src: url('assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+  @page { size: 105mm 148.5mm; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  .page { width: 105mm; height: 148.5mm; overflow: hidden; break-after: page; }
+  .page svg { display: block; width: 105mm; height: 148.5mm; }
+  body.grid { background: #e4e0d8; display: grid; grid-template-columns: repeat(3, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
+  body.grid .page { box-shadow: 0 1mm 3mm rgba(0,0,0,.18); border-radius: 3mm; }
+</style>
+</head>
+<body>
+<script>
+/* ===== Edit the wording here ===== */
+const EVENT = 'RnB & Soulful Groove Gathering';
+const DATE  = 'SUNDAY  13 DECEMBER 2026';
+const VENUE = 'MAJUBA COLLEGE STADIUM  ·  NEWCASTLE';
+const FOOT  = 'NON-TRANSFERABLE  ·  WEAR AT ALL TIMES';
+const PASSES = [
+  { role: 'CREW',   band: '#f2bf45', ink: '#1b2a4a', access: ['ALL AREAS'] },
+  { role: 'ARTIST', band: '#d8453a', ink: '#fbf5ea', access: ['STAGE', 'BACKSTAGE', 'GREEN ROOM'] },
+  { role: 'MEDIA',  band: '#0f8f9b', ink: '#fbf5ea', access: ['PRESS AREA', 'PHOTO PIT'] },
+];
+
+const W = 105, H = 148.5, NAVY = '#1b2a4a', BROWN = '#7a5530', CREAM = '#f8f2e7';
+const esc = s => s.replace(/&/g, '&amp;');
+function t(x, y, s, o = {}) {
+  const size = o.size ?? 3, ls = (o.ls ?? 0) * size;
+  return `<text x="${x + ls / 2}" y="${y}" text-anchor="middle" font-family="${o.font || 'Manrope'}" font-weight="${o.weight || 700}" font-size="${size}" letter-spacing="${ls}" fill="${o.fill || NAVY}" ${o.fit ? `data-fit="${o.fit}"` : ''} xml:space="preserve">${esc(s)}</text>`;
+}
+
+function pass(p) {
+  const bandTop = 60, bandBot = 103, r = 3.5;
+  // umbrella-style scalloped hem along the bottom of the colour band
+  let hem = `M0 ${bandTop} H${W} V${bandBot}`;
+  const n = 15, w = W / n;
+  for (let i = n; i > 0; i--) hem += ` A${w / 2} ${r} 0 0 1 ${(i - 1) * w} ${bandBot}`;
+  hem += ' Z';
+  const access = p.access.join('   ·   ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="${CREAM}"/>
+    <rect x="44" y="5.5" width="17" height="3.6" rx="1.8" fill="none" stroke="#c9bca4" stroke-width="0.3"/>
+    <image href="assets/sb-butterfly-logo.png" x="${W / 2 - 13}" y="12.5" width="26" height="21.8"/>
+    ${t(W / 2, 42, EVENT, { font: 'DM Serif Display', weight: 400, size: 6, fit: 84 })}
+    ${t(W / 2, 48.6, DATE, { size: 2.3, ls: 0.2, fill: BROWN })}
+    ${t(W / 2, 52.6, VENUE, { size: 2.3, ls: 0.2, fill: BROWN })}
+    <path d="${hem}" fill="${p.band}"/>
+    ${t(W / 2, 68.2, 'ACCESS PASS', { size: 2.3, ls: 0.45, fill: p.ink })}
+    ${t(W / 2, 97.5, p.role, { font: 'Anton', weight: 400, size: 28, ls: 0.06, fill: p.ink, fit: 80 })}
+    <line x1="16" y1="119" x2="89" y2="119" stroke="${NAVY}" stroke-width="0.25"/>
+    ${t(W / 2, 123.2, 'NAME', { size: 1.9, ls: 0.4, fill: '#8a8070' })}
+    ${t(W / 2, 131.2, access, { size: 2.5, ls: 0.16, fill: NAVY })}
+    <rect y="139" width="${W}" height="${H - 139}" fill="${NAVY}"/>
+    <circle cx="13" cy="143.75" r="2.6" fill="none" stroke="${CREAM}" stroke-width="0.3"/>
+    ${t(13, 144.5, '21+', { size: 1.9, fill: CREAM })}
+    ${t(W / 2 + 4, 144.4, FOOT, { size: 1.8, ls: 0.25, fill: CREAM })}
+  </svg>`;
+}
+
+const q = new URLSearchParams(location.search);
+if (q.get('grid')) document.body.classList.add('grid');
+document.body.insertAdjacentHTML('beforeend', PASSES.map(p => `<div class="page">${pass(p)}</div>`).join(''));
+document.fonts.ready.then(() => {
+  document.querySelectorAll('[data-fit]').forEach(el => {
+    const max = +el.dataset.fit, w = el.getBBox().width;
+    if (w > max) {
+      const k = max / w;
+      el.setAttribute('font-size', +el.getAttribute('font-size') * k);
+      el.setAttribute('letter-spacing', +el.getAttribute('letter-spacing') * k);
+      el.setAttribute('x', W / 2 + +el.getAttribute('letter-spacing') / 2);
+    }
+  });
+  const imgs = [...document.images, ...document.querySelectorAll('image')];
+  Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })))
+    .then(() => document.body.dataset.ready = '1');
+});
+</script>
+</body>
+</html>
