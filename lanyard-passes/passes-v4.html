@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lanyard passes – RnB &amp; Soulful Groove Gathering</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('assets/fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; src: url('assets/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 600; src: url('assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 700; src: url('assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+  @page { size: 105mm 148.5mm; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  .page { width: 105mm; height: 148.5mm; overflow: hidden; break-after: page; }
+  .page svg { display: block; width: 105mm; height: 148.5mm; }
+  body.grid { background: #e4e0d8; display: grid; grid-template-columns: repeat(3, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
+  body.grid .page { box-shadow: 0 1mm 3mm rgba(0,0,0,.18); border-radius: 3mm; }
+</style>
+</head>
+<body>
+<script>
+/* ===== Edit the wording here ===== */
+const ZONES = ['STAGE', 'BACKSTAGE', 'PHOTO PIT', 'PRESS'];
+const PASSES = [
+  { role: 'CREW',   bg: '#f2bf45', ink: '#1b2a4a', zone: '#1b2a4a', zones: [1, 2, 3, 4] },
+  { role: 'ARTIST', bg: '#d8453a', ink: '#fbf5ea', zone: '#d8453a', zones: [1, 2] },
+  { role: 'MEDIA',  bg: '#0f8f9b', ink: '#fbf5ea', zone: '#0f8f9b', zones: [3, 4] },
+];
+const FOOT = 'NON-TRANSFERABLE  ·  WEAR AT ALL TIMES';
+
+const W = 105, H = 148.5, NAVY = '#1b2a4a', BROWN = '#7a5530', CREAM = '#fbf5ea', GREY = '#b9ad98';
+const esc = s => s.replace(/&/g, '&amp;');
+function t(x, y, s, o = {}) {
+  const size = o.size ?? 3, ls = (o.ls ?? 0) * size, a = o.anchor || 'middle';
+  return `<text x="${a === 'middle' ? x + ls / 2 : x}" y="${y}" text-anchor="${a}" font-family="${o.font || 'Manrope'}" font-weight="${o.weight || 700}" font-size="${size}" letter-spacing="${ls}" fill="${o.fill || NAVY}" ${o.fit ? `data-fit="${o.fit}" data-cx="${x}"` : ''} ${o.extra || ''} xml:space="preserve">${esc(s)}</text>`;
+}
+
+function pass(p) {
+  const px = 37, pw = 62, cx = px + pw / 2, top = 15, bot = 138.5;
+  // zone grid
+  const sq = 12.2, gap = 2.4, gx = cx - (4 * sq + 3 * gap) / 2, gy = 88;
+  let grid = '';
+  ZONES.forEach((z, i) => {
+    const x = gx + i * (sq + gap), on = p.zones.includes(i + 1);
+    grid += on
+      ? `<rect x="${x}" y="${gy}" width="${sq}" height="${sq}" rx="1.2" fill="${p.zone}"/>`
+      : `<rect x="${x + .2}" y="${gy + .2}" width="${sq - .4}" height="${sq - .4}" rx="1.1" fill="none" stroke="${GREY}" stroke-width="0.4" stroke-dasharray="1 0.8"/>`;
+    grid += t(x + sq / 2, gy + 9.2, String(i + 1), { font: 'Anton', weight: 400, size: 8.5, fill: on ? CREAM : GREY });
+    grid += t(x + sq / 2, gy + sq + 3.6, z, { size: 1.55, ls: 0.06, fill: on ? NAVY : GREY });
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    <rect x="44" y="5.4" width="17" height="3.6" rx="1.8" fill="none" stroke="${p.ink}" stroke-width="0.3" opacity="0.55"/>
+    <text transform="translate(33.6 ${bot}) rotate(-90)" x="0" y="0" font-family="Anton" font-size="35" letter-spacing="1.1" fill="${p.ink}" data-vfit="${bot - top}">${p.role}</text>
+    <rect x="${px}" y="${top}" width="${pw}" height="${bot - top}" rx="3" fill="${CREAM}"/>
+    <image href="assets/sb-butterfly-logo.png" x="${cx - 11}" y="${top + 5}" width="22" height="18.5"/>
+    ${t(cx, top + 31.5, 'RnB & Soulful', { font: 'DM Serif Display', weight: 400, size: 5.4 })}
+    ${t(cx, top + 37.5, 'Groove Gathering', { font: 'DM Serif Display', weight: 400, size: 5.4 })}
+    <line x1="${px + 8}" y1="${top + 42}" x2="${px + pw - 8}" y2="${top + 42}" stroke="${NAVY}" stroke-width="0.2" opacity="0.35"/>
+    ${t(cx, top + 47.5, 'SUNDAY 13 DEC 2026', { size: 2.15, ls: 0.18, fill: BROWN })}
+    ${t(cx, top + 51.5, 'MAJUBA COLLEGE STADIUM', { size: 2.15, ls: 0.18, fill: BROWN })}
+    ${t(cx, top + 55.5, 'NEWCASTLE  ·  KZN', { size: 2.15, ls: 0.18, fill: BROWN })}
+    <line x1="${px + 8}" y1="${top + 60}" x2="${px + pw - 8}" y2="${top + 60}" stroke="${NAVY}" stroke-width="0.2" opacity="0.35"/>
+    ${t(cx, gy - 3.2, 'ACCESS ZONES', { size: 1.8, ls: 0.4, fill: NAVY })}
+    ${grid}
+    <line x1="${px + 7}" y1="118" x2="${px + pw - 7}" y2="118" stroke="${NAVY}" stroke-width="0.25"/>
+    ${t(cx, 121.8, 'NAME', { size: 1.7, ls: 0.4, fill: '#8a8070' })}
+    ${t(px + 7, 132, 'PASS Nº', { size: 1.7, ls: 0.3, fill: '#8a8070', anchor: 'start' })}
+    <line x1="${px + 19}" y1="132.3" x2="${px + 38}" y2="132.3" stroke="${NAVY}" stroke-width="0.2" opacity="0.6"/>
+    <circle cx="${px + pw - 9}" cy="131.4" r="3" fill="none" stroke="${NAVY}" stroke-width="0.3"/>
+    ${t(px + pw - 9, 132.2, '21+', { size: 2, fill: NAVY })}
+    ${t(cx, 144.3, FOOT, { size: 1.6, ls: 0.25, fill: p.ink })}
+  </svg>`;
+}
+
+const q = new URLSearchParams(location.search);
+if (q.get('grid')) document.body.classList.add('grid');
+document.body.insertAdjacentHTML('beforeend', PASSES.map(p => `<div class="page">${pass(p)}</div>`).join(''));
+document.fonts.ready.then(() => {
+  document.querySelectorAll('[data-fit]').forEach(el => {
+    const max = +el.dataset.fit, w = el.getBBox().width;
+    if (w > max) {
+      const k = max / w;
+      el.setAttribute('font-size', +el.getAttribute('font-size') * k);
+      el.setAttribute('letter-spacing', +el.getAttribute('letter-spacing') * k);
+      el.setAttribute('x', +el.dataset.cx + +el.getAttribute('letter-spacing') / 2);
+    }
+  });
+  document.querySelectorAll('[data-vfit]').forEach(el => {
+    const max = +el.dataset.vfit, w = el.getBBox().width;
+    if (w > max) { const k = max / w; el.setAttribute("font-size", 35 * k); el.setAttribute("letter-spacing", 1.1 * k); }
+  });
+  Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })))
+    .then(() => document.body.dataset.ready = '1');
+});
+</script>
+</body>
+</html>
