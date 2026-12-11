@@ -11,7 +11,7 @@
   html, body { margin: 0; padding: 0; }
   .page { width: 105mm; height: 148.5mm; overflow: hidden; break-after: page; }
   .page svg { display: block; width: 105mm; height: 148.5mm; }
-  body.grid { background: #e4e0d8; display: grid; grid-template-columns: repeat(5, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
+  body.grid { background: #e4e0d8; display: grid; grid-template-columns: repeat(6, 105mm); gap: 9mm; padding: 10mm; width: max-content; }
   body.grid .page { box-shadow: 0 1mm 3mm rgba(0,0,0,.18); border-radius: 3mm; }
 </style>
 </head>
@@ -22,6 +22,7 @@ const PASSES = [
   { role: 'CREW',   c: '#f2c230', on: '#1d3557', access: 'ALL AREAS ACCESS' },
   { role: 'ARTIST', c: '#d8453a', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE' },
   { role: 'MEDIA',  c: '#1f9aa5', on: '#ffffff', access: 'PRESS AREA  ·  PHOTO PIT' },
+  { role: 'TECH CREW', c: '#2f8f5b', on: '#ffffff', access: 'STAGE  ·  BACKSTAGE  ·  SOUND DESK' },
   { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'SPHE D' },
   { role: 'LANDLORD', c: '#1d3557', on: '#ffffff', access: 'ALL AREAS ACCESS', name: 'BOXER' },
 ];
