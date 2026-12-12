@@ -131,6 +131,10 @@
 
   /* ---------- About ---------- */
   .about { padding-top: var(--gap); }
+  .founder { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+  .fd-mark { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--lime); color: var(--deep); font-weight: 600; font-size: 17px; letter-spacing: .02em; }
+  .founder strong { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .founder small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
   .about p { max-width: 30em; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.42; letter-spacing: -.015em; color: var(--ink-2); }
 
   /* ---------- Split sections (how it works, line-up) ---------- */
@@ -267,7 +271,11 @@
   </section>
 
   <section class="about wrap" aria-label="About">
-    <p data-rv>In 2027, Afri-MasterClass goes deeper: beyond inspiration, into transformation, innovation and economic opportunity. The creative industry, business, artificial intelligence and brand building, in one room, to shape the future of Africa&rsquo;s creative and business economy.</p>
+    <p data-rv>Afri-MasterClass 2027 goes past inspiration to the practical side of growth. One day, one room, for creatives and business owners ready to build Africa&rsquo;s creative and business economy.</p>
+    <div class="founder" data-rv style="--dl:.1s">
+      <span class="fd-mark" aria-hidden="true">ZN</span>
+      <span><strong>Zamani Ndimande</strong><small>Founder, Afri-MasterClass</small></span>
+    </div>
   </section>
 
   <section class="split wrap" id="how">
@@ -335,7 +343,7 @@
         <details><summary>Do I need to download anything?<svg class="i"><use href="#chev"/></svg></summary><p>No. You RSVP in WhatsApp, which you already have. There is no form to fill in and no app to install.</p></details>
         <details><summary>How do I get my ticket?<svg class="i"><use href="#chev"/></svg></summary><p>As soon as you confirm, your ticket arrives in the WhatsApp chat, with a copy by email if you share your address. Show the QR code at the door.</p></details>
         <details><summary>Can I bring a friend?<svg class="i"><use href="#chev"/></svg></summary><p>Every guest needs their own seat. Send them this page and they can reserve in a few seconds.</p></details>
-        <details><summary>What if I can't make it any more?<svg class="i"><use href="#chev"/></svg></summary><p>Reply "I can't attend" in the chat and your seat goes to the next person waiting.</p></details>
+        <details><summary>What if I can no longer come?<svg class="i"><use href="#chev"/></svg></summary><p>Reply "I can't attend" in the chat. Your seat goes to the next person waiting.</p></details>
       </div>
     </div>
   </section>
@@ -359,7 +367,7 @@
         <li><a href="/dashboard.html">Dashboard</a></li>
       </ul>
     </div>
-    <p class="f-bot">Concept demo by Ntombii Communications, prepared for Afri-MasterClass. Not affiliated with or endorsed by Afri-MasterClass or its partners.</p>
+    <p class="f-bot">RSVP page by Ntombii Tech. A concept demo, not affiliated with or endorsed by Afri-MasterClass or its partners.</p>
   </div>
 </footer>
 
