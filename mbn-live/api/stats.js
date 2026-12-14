@@ -2,7 +2,7 @@
 //   &csv=1          every guest, as a spreadsheet
 //   &csv=mailing    only guests who opted in to hear about future events
 import { createHash } from "node:crypto";
-import { allGuests, loadEvent } from "../lib/store.js";
+import { allGuests } from "../lib/store.js";
 import { env, EVENT, ROLES } from "../lib/config.js";
 
 const maskPhone = (n) => (n ? "+" + n.slice(0, -7) + " ••• " + n.slice(-4) : "");
@@ -21,19 +21,18 @@ function csv(res, name, rows) {
 export default async function handler(req, res) {
   if (String(req.query.pin) !== env.pin()) return res.status(401).json({ error: "pin" });
   res.setHeader("Cache-Control", "no-store");
-  const [all] = await Promise.all([allGuests(), loadEvent()]);
-  const guests = all.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  const guests = (await allGuests()).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const confirmed = guests.filter((g) => g.state === "confirmed");
   const mailing = guests.filter((g) => g.optin);
 
   if (req.query.csv === "mailing") {
-    return csv(res, "afri-masterclass-mailing-list.csv", [
+    return csv(res, "mbn-mailing-list.csv", [
       ["name", "phone", "email", "role", "joined"],
       ...mailing.map((g) => [g.name, "+" + g.waId, g.email, g.role, g.confirmedAt || firstAt(g)]),
     ]);
   }
   if (req.query.csv) {
-    return csv(res, "afri-masterclass-guest-list.csv", [
+    return csv(res, "mbn30-guest-list.csv", [
       ["name", "phone", "role", "email", "status", "ticket", "checked_in", "mailing_list"],
       ...guests.map((g) => [g.name, "+" + g.waId, g.role, g.email, status(g), g.code, g.checkedInAt || "", g.optin ? "yes" : "no"]),
     ]);

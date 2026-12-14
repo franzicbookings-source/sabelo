@@ -11,10 +11,10 @@
       @font-face { font-family: "Host Grotesk"; src: url(assets/fonts/host-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
       @font-face { font-family: "Archivo"; src: url(assets/fonts/archivo-wdth.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
       :root {
-        --ink: #1a1014;
-        --navy: #2a1a1f;
-        --royal: #f01a3e;
-        --lime: #d4f0dd;
+        --ink: #070f24;
+        --navy: #0b1736;
+        --royal: #1646d6;
+        --lime: #c8db2d;
         --wa-bg: #efe7de;
         --out: #d9fdd3;
         --link: #0a7cbf;
@@ -32,7 +32,7 @@
       .sbar .bat::after { content: ""; position: absolute; inset: 3px 12px 3px 3px; background: currentColor; border-radius: 3px; }
       .head { position: absolute; left: 0; right: 0; top: 112px; height: 118px; background: #fff; border-bottom: 2px solid #ececec; display: flex; align-items: center; gap: 20px; padding: 0 28px; z-index: 5; }
       .head svg { width: 40px; height: 40px; color: #0a84ff; flex: none; }
-      .av { width: 82px; height: 82px; border-radius: 50%; background: var(--royal) url(assets/am-light.png) center / 78% auto no-repeat; flex: none; }
+      .av { width: 82px; height: 82px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; font: 900 25px/1 "Archivo"; font-stretch: 80%; flex: none; }
       .who b { display: block; font: 600 33px/1.2 "Host Grotesk"; }
       .who .st { position: relative; height: 32px; font-size: 26px; }
       .who .st span { position: absolute; left: 0; top: 2px; white-space: nowrap; color: #8a8f98; }
@@ -101,32 +101,32 @@
 
       /* door scene */
       #door { position: absolute; inset: 0; z-index: 20; }
-      #tview { position: absolute; inset: 0; background: #f6f1f0; }
+      #tview { position: absolute; inset: 0; background: #f3f3f0; }
       #tview .sbar { color: #111b21; }
       #tview h4 { position: absolute; top: 168px; left: 0; right: 0; text-align: center; font: 500 30px/1.2 "Host Grotesk"; color: #5f6577; }
       #tview img { position: absolute; left: 60px; top: 244px; width: 600px; border-radius: 30px; }
       .brk { position: absolute; left: 216px; top: 614px; width: 288px; height: 288px; }
-      .brk i { position: absolute; width: 64px; height: 64px; border: 9px solid var(--royal); }
+      .brk i { position: absolute; width: 64px; height: 64px; border: 9px solid var(--lime); }
       .brk i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
       .brk i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
       .brk i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
       .brk i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
-      .laser { position: absolute; left: 226px; top: 626px; width: 268px; height: 8px; border-radius: 99px; background: var(--royal); box-shadow: 0 0 24px 6px rgba(240,26,62,.55); opacity: 0; }
-      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      .laser { position: absolute; left: 226px; top: 626px; width: 268px; height: 8px; border-radius: 99px; background: var(--lime); box-shadow: 0 0 24px 6px rgba(200,219,45,.75); opacity: 0; }
+      .flash { position: absolute; inset: 0; background: var(--lime); opacity: 0; }
       #dres { position: absolute; inset: 0; background: var(--ink); color: #fff; text-align: center; overflow: hidden; }
       #dres .sbar { color: #fff; }
-      #dres .glow { position: absolute; left: 50%; top: 560px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(closest-side, rgba(212,240,221,.2), transparent); }
-      #dres .lbl { position: absolute; top: 190px; left: 0; right: 0; font: 500 26px/1 "Host Grotesk"; color: #a99ca1; }
+      #dres .glow { position: absolute; left: 50%; top: 560px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,219,45,.22), transparent); }
+      #dres .lbl { position: absolute; top: 190px; left: 0; right: 0; font: 600 24px/1 "Host Grotesk"; letter-spacing: .22em; color: #8d96b0; }
       .ok { position: absolute; left: 210px; top: 410px; width: 300px; height: 300px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; }
       .ok svg { width: 150px; height: 150px; }
       .ok path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; }
-      #dres h2 { position: absolute; top: 800px; left: 0; right: 0; font: 600 92px/1 "Host Grotesk"; letter-spacing: -.03em; }
-      #dres .nm { position: absolute; top: 940px; left: 0; right: 0; font: 500 34px/1.2 "Host Grotesk"; color: #f1e9eb; }
-      #dres .wl { position: absolute; top: 996px; left: 0; right: 0; font: 400 30px/1.2 "Host Grotesk"; color: #a99ca1; }
+      #dres h2 { position: absolute; top: 800px; left: 0; right: 0; font: 900 104px/1 "Archivo"; font-stretch: 82%; letter-spacing: -.01em; }
+      #dres .nm { position: absolute; top: 940px; left: 0; right: 0; font: 500 36px/1.2 "Host Grotesk"; color: #e6e9f2; }
+      #dres .wl { position: absolute; top: 996px; left: 0; right: 0; font: 400 30px/1.2 "Host Grotesk"; color: #8d96b0; }
       #dres .chip { position: absolute; left: 50%; top: 1120px; transform: translateX(-50%); }
       .pillrow { position: absolute; left: 0; right: 0; top: 1110px; display: flex; justify-content: center; gap: 14px; }
-      .pillrow span { font: 500 24px/1 "Host Grotesk"; padding: 16px 24px; border-radius: 99px; background: rgba(255,255,255,.08); color: #c9cfdf; }
-      .pillrow span b { color: var(--lime); font-weight: 600; letter-spacing: .08em; }
+      .pillrow span { font: 600 24px/1 "Host Grotesk"; letter-spacing: .06em; text-transform: uppercase; padding: 16px 24px; border-radius: 99px; background: rgba(255,255,255,.08); color: #c9cfdf; }
+      .pillrow span b { color: var(--lime); font-weight: 600; }
     </style>
   </head>
   <body>
@@ -142,49 +142,50 @@
         <div class="sbar"><div class="t"><span id="t1">18:02</span><span id="t2" style="opacity:0">10:00</span></div><div class="bat"></div></div>
         <div class="head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          <div class="av"></div>
-          <div class="who"><b>Afri-MasterClass</b><div class="st"><span id="acct">Business account</span><span id="typ" class="typ">typing…</span></div></div>
+          <div class="av">MBN</div>
+          <div class="who"><b>Music Business Network</b><div class="st"><span id="acct">Business account</span><span id="typ" class="typ">typing…</span></div></div>
         </div>
 
         <div class="body" data-layout-allow-overflow>
           <div id="feed" data-layout-allow-overflow>
             <span class="day" id="m0">Today</span>
-            <div class="msg out h" id="m1"><div class="bub">RSVP AM27<time>18:02 <span class="ticks"><svg class="g" id="tg"><use href="#tk"/></svg><svg class="b" id="tb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg out h" id="m1"><div class="bub">RSVP MBN30<time>18:02 <span class="ticks"><svg class="g" id="tg"><use href="#tk"/></svg><svg class="b" id="tb"><use href="#tk"/></svg></span></time></div></div>
             <div class="msg in" id="m2"><div class="typing" id="d2"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b2" data-layout-allow-overlap>Hi Thandi, thank you for your interest in Afri-MasterClass.
+              <div class="bub h" id="b2" data-layout-allow-overlap>Hi Thandi, thank you for your interest in the Music Business Network.
 
-<b>Afri-MasterClass 2027</b>
-Wednesday 31 March 2027
-Venue and time to be confirmed
+<b>Music Business Network 30th Edition</b>
+Thursday 28 Jan 2027
+Artistry, Sandton
+Doors 18:00 · Programme 19:00
 
-Seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
+Entry is free and seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
               <div class="btns h" id="k2"><div class="btn" id="yes">Reserve my seat<span class="ripple"></span><span class="tap"></span></div><div class="btn">Not this time</div></div>
             </div>
             <div class="msg out h" id="m3"><div class="bub">Reserve my seat<time>18:02 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
             <div class="msg in" id="m4"><div class="typing" id="d4"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b4">Wonderful. Which of these best describes your work?<time>18:02</time></div>
+              <div class="bub h" id="b4">Wonderful. Which of these best describes your work in music?<time>18:02</time></div>
               <div class="btn list h" id="k4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Select your role</span><span class="ripple"></span><span class="tap"></span></div>
             </div>
-            <div class="msg out h" id="m5"><div class="bub">Creative / Artist<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
+            <div class="msg out h" id="m5"><div class="bub">Artist<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
             <div class="msg in" id="m6"><div class="typing" id="d6"><i></i><i></i><i></i></div>
               <div class="bub h" id="b6">Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.<time>18:03</time></div>
               <div class="btns h" id="k6"><div class="btn" id="skip">Skip<span class="ripple"></span><span class="tap"></span></div></div>
             </div>
             <div class="msg out h" id="m7"><div class="bub">thandi@example.com<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
             <div class="msg in" id="m8"><div class="typing" id="d8"><i></i><i></i><i></i></div>
-              <div class="bub h" id="b8">May we let you know about future Afri-MasterClass events?<time>18:03</time></div>
+              <div class="bub h" id="b8">May we let you know about future Music Business Network events?<time>18:03</time></div>
               <div class="btns h" id="k8"><div class="btn" id="opt">Yes, keep me posted<span class="ripple"></span><span class="tap"></span></div><div class="btn">No, thank you</div></div>
             </div>
             <div class="msg out h" id="m9"><div class="bub">Yes, keep me posted<time>18:03 <span class="ticks"><svg style="color:#53bdeb"><use href="#tk"/></svg></span></time></div></div>
             <div class="msg in" id="m10"><div class="typing" id="d10"><i></i><i></i><i></i></div>
-              <div class="bub img h" id="b10"><img src="assets/ticket.png" alt=""><p>Your ticket for Afri-MasterClass 2027. Please present it at the door.</p><time>18:03</time></div>
+              <div class="bub img h" id="b10"><img src="assets/ticket.png" alt=""><p>Your ticket for the MBN 30th Edition. Please present it at the door.</p><time>18:03</time></div>
             </div>
             <div class="msg in h" id="m11"><div class="bub">Your seat is confirmed, Thandi. A copy has been sent to your inbox.<time>18:03</time></div></div>
           </div>
         </div>
 
         <div class="bar">
-          <div class="field"><span class="ph" id="ph">Message</span><span class="tx" id="tx"><span>R</span><span>S</span><span>V</span><span>P</span><span>&nbsp;</span><span>A</span><span>M</span><span>2</span><span>7</span></span><span class="tx" id="tx2"><span>t</span><span>h</span><span>a</span><span>n</span><span>d</span><span>i</span><span>@</span><span>e</span><span>x</span><span>a</span><span>m</span><span>p</span><span>l</span><span>e</span><span>.</span><span>c</span><span>o</span><span>m</span></span></div>
+          <div class="field"><span class="ph" id="ph">Message</span><span class="tx" id="tx"><span>R</span><span>S</span><span>V</span><span>P</span><span>&nbsp;</span><span>M</span><span>B</span><span>N</span><span>3</span><span>0</span></span><span class="tx" id="tx2"><span>t</span><span>h</span><span>a</span><span>n</span><span>d</span><span>i</span><span>@</span><span>e</span><span>x</span><span>a</span><span>m</span><span>p</span><span>l</span><span>e</span><span>.</span><span>c</span><span>o</span><span>m</span></span></div>
           <div class="send" id="send">
             <svg class="mic" id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
             <svg class="arrow" id="arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
@@ -197,20 +198,20 @@ Seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
         <div class="sheet" id="sheet" data-layout-allow-overflow>
           <div class="grab"></div>
           <h3>Select your role</h3>
-          <div class="row" id="artist">Creative / Artist<span class="radio"><i id="rad"></i></span><span class="ripple"></span><span class="tap"></span></div>
-          <div class="row">Business owner<span class="radio"></span></div>
-          <div class="row">Corporate / Brand<span class="radio"></span></div>
-          <div class="row">Tech / AI<span class="radio"></span></div>
+          <div class="row" id="artist">Artist<span class="radio"><i id="rad"></i></span><span class="ripple"></span><span class="tap"></span></div>
+          <div class="row">Manager<span class="radio"></span></div>
+          <div class="row">Producer / Songwriter<span class="radio"></span></div>
           <div class="row">Student<span class="radio"></span></div>
+          <div class="row">Label / Brand<span class="radio"></span></div>
           <div class="row">Other<span class="radio"></span></div>
         </div>
 
         <div class="note" id="note" data-layout-allow-overflow>
           <div class="app"><svg><use href="#wa"/></svg></div>
           <div style="flex:1">
-            <b>Afri-MasterClass <small>now</small></b>
-            <p>A reminder that Afri-MasterClass 2027 takes place tomorrow. Will you still be joining us?</p>
-            <div class="acts"><span>I'll be there</span><span>Event details</span></div>
+            <b>Music Business Network <small>now</small></b>
+            <p>A reminder that the MBN 30th Edition takes place tomorrow. Will you still be joining us?</p>
+            <div class="acts"><span>I'll be there</span><span>Get directions</span></div>
           </div>
         </div>
       </div>
@@ -228,12 +229,12 @@ Seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
         <div id="dres">
           <div class="glow" data-layout-allow-overflow></div>
           <div class="sbar"><div class="t"><span>17:56</span></div><div class="bat"></div></div>
-          <div class="lbl">Door · Afri-MasterClass 2027</div>
+          <div class="lbl">DOOR · MBN 30TH EDITION</div>
           <div class="ok" id="ok"><svg viewBox="0 0 24 24"><path id="chk" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2 id="h2">Checked in</h2>
-          <div class="nm" id="nm">Thandi Mokoena · Creative / Artist</div>
+          <h2 id="h2">CHECKED IN</h2>
+          <div class="nm" id="nm">Thandi Mokoena · Artist</div>
           <div class="wl" id="wl">Welcome to the room</div>
-          <div class="pillrow" id="pr"><span>Ticket <b>K7Q2M</b></span></div>
+          <div class="pillrow" id="pr"><span>Ticket <b>K7Q2M</b></span><span>Doors 18:00</span></div>
         </div>
       </div>
     </div>
@@ -266,7 +267,7 @@ Seats are limited. Would you like to reserve a seat?<time>18:02</time></div>
       };
       const scroll = (y, at) => tl.to("#feed", { y, duration: 0.5, ease: "power3.inOut" }, at);
 
-      // 1. type RSVP AM27 and send (0 - 2)
+      // 1. type RSVP MBN30 and send (0 - 2)
       tl.fromTo("#feed", { y: 0 }, { y: 0, duration: 0.01 }, 0);
       typeIn("#tx", 0.4, 0.085, 1.32);
       popOut("#m1", 1.62);

@@ -1,46 +1,24 @@
-// Event details for the demo. Venue and time are not announced yet: the organisers set them
-// from the dashboard (Updates tab), which saves them in Blob and messages every guest.
-// applyEvent() lays those saved details over these defaults.
+// Event details for the demo. Change these to match the real next edition.
 export const EVENT = {
-  code: "AM27",
-  name: "Afri-MasterClass 2027",
-  short: "Afri-MasterClass 2027",
-  dateLong: "Wednesday 31 March 2027",
-  dateShort: "31 MAR",
-  venue: "Venue to be confirmed",
-  venueShort: "Venue to be confirmed",
-  details: "Venue and time to be confirmed",
-  mapsUrl: "",
-  time: "",
-  announced: false,
-  version: 0, // changes with each announcement, so cached ticket images refresh
-  capacity: 250, // demo seat count, not an announced figure
+  code: "MBN30",
+  name: "Music Business Network 30th Edition",
+  short: "MBN 30th Edition",
+  dateLong: "Thu 28 Jan 2027",
+  dateShort: "28 JAN",
+  arrive: "6pm",
+  starts: "7pm",
+  venue: "Artistry JHB, Fredman Drive, Sandown, Sandton",
+  venueShort: "Artistry, Sandton",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Artistry+JHB+Sandton",
+  capacity: 250,
 };
-const DEFAULTS = { ...EVENT };
-
-// Lay an announcement ({ venue, time, mapsUrl, at }) over the defaults. null resets.
-export function applyEvent(u) {
-  Object.assign(EVENT, DEFAULTS);
-  if (u?.venue) {
-    Object.assign(EVENT, {
-      venue: u.venue,
-      venueShort: u.venue,
-      time: u.time || "",
-      mapsUrl: u.mapsUrl || "",
-      details: u.time ? `${u.venue} · ${u.time}` : u.venue,
-      announced: true,
-      version: u.at || 0,
-    });
-  }
-  return EVENT;
-}
 
 export const ROLES = [
-  { id: "creative", title: "Creative / Artist" },
-  { id: "business", title: "Business owner" },
-  { id: "brand", title: "Corporate / Brand" },
-  { id: "tech", title: "Tech / AI" },
+  { id: "artist", title: "Artist" },
+  { id: "manager", title: "Manager" },
+  { id: "producer", title: "Producer / Songwriter" },
   { id: "student", title: "Student" },
+  { id: "label", title: "Label / Brand" },
   { id: "other", title: "Other" },
 ];
 

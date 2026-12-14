@@ -37,20 +37,6 @@ export const whatsapp = {
       },
     }),
   image: (to, link, caption) => wa(to, { type: "image", image: { link, caption } }),
-  // An approved message template: the only way to message a guest who hasn't written in 24 hours.
-  // params fill {{1}}, {{2}}...; payloads become the quick-reply button ids, in order.
-  template: (to, name, params, payloads = []) =>
-    wa(to, {
-      type: "template",
-      template: {
-        name,
-        language: { code: "en" },
-        components: [
-          { type: "body", parameters: params.map((text) => ({ type: "text", text: String(text) })) },
-          ...payloads.map((payload, i) => ({ type: "button", sub_type: "quick_reply", index: String(i), parameters: [{ type: "payload", payload }] })),
-        ],
-      },
-    }),
   // Marks the message read and shows "typing..." until the reply arrives (max 25 s).
   markRead: (id) =>
     fetch(`${GRAPH}/${env.phoneId()}/messages`, {
@@ -79,7 +65,7 @@ export async function email({ to, subject, html }) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.resend()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: "Afri-MasterClass RSVP Demo <onboarding@resend.dev>", to: [to], subject, html }),
+    body: JSON.stringify({ from: "MBN RSVP Demo <onboarding@resend.dev>", to: [to], subject, html }),
   });
   if (!r.ok) console.error("Email send failed", r.status, await r.text());
   return r.ok;

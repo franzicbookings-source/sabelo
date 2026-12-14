@@ -35,8 +35,7 @@ const OPTIN = [
   { id: "optin_yes", title: "Yes, keep me posted" },
   { id: "optin_no", title: "No, thank you" },
 ];
-// Read at reply time: the venue and time change when the organisers announce them.
-const eventBlock = () => `*${EVENT.name}*\n${EVENT.dateLong}\n${EVENT.details}`;
+const EVENT_BLOCK = `*${EVENT.name}*\n${EVENT.dateLong.replace("Thu", "Thursday")}\n${EVENT.venueShort}\nDoors 18:00 · Programme 19:00`;
 
 // Save the record and send the reply at the same time; resolves to the send result.
 const both = (save, send) => Promise.all([save, send]).then((r) => r[1]);
@@ -58,13 +57,13 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
   const first = (name || "there").split(" ")[0];
 
   const ticketUrl = (c) => `${baseUrl}/t/${c}`;
-  const imageUrl = (c) => `${baseUrl}/api/ticket-image?c=${c}&v=${EVENT.version}`;
+  const imageUrl = (c) => `${baseUrl}/api/ticket-image?c=${c}`;
   const qrUrl = (c) => `${baseUrl}/api/qr?c=${c}`;
 
   const askConfirm = () =>
     wa.buttons(
       waId,
-      `Hi ${first}, thank you for your interest in Afri-MasterClass.\n\n${eventBlock()}\n\nSeats are limited. Would you like to reserve a seat?`,
+      `Hi ${first}, thank you for your interest in the Music Business Network.\n\n${EVENT_BLOCK}\n\nEntry is free and seats are limited. Would you like to reserve a seat?`,
       [
         { id: "rsvp_yes", title: "Reserve my seat" },
         { id: "rsvp_no", title: "Not this time" },
@@ -73,15 +72,15 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
 
   const STEPS = {
     asked: { about: "asked whether they'd like to reserve a seat", options: [{ id: "rsvp_yes", title: "Reserve my seat" }, { id: "rsvp_no", title: "Not this time" }], prompt: askConfirm },
-    role: { about: "asked which role best describes their work", options: ROLE_ROWS, prompt: () => askRole() },
+    role: { about: "asked which role best describes their work in music", options: ROLE_ROWS, prompt: () => askRole() },
     email: { about: "asked for an email address for a copy of the ticket, or to tap Skip", options: [{ id: "email_skip", title: "Skip" }], prompt: () => askEmail() },
     optin: { about: "asked whether to hear about future events", options: OPTIN, prompt: () => askOptin() },
     confirmed: { about: "their seat is confirmed", options: [{ id: "rem_no", title: "I can't attend (release my seat)" }] },
   };
-  const askRole = (lead = "Wonderful. Which of these best describes your work?") => wa.list(waId, lead, "Select your role", ROLE_ROWS);
+  const askRole = (lead = "Wonderful. Which of these best describes your work in music?") => wa.list(waId, lead, "Select your role", ROLE_ROWS);
   const askEmail = (lead = "Would you like a copy of your ticket by email? Reply with your email address, or tap Skip.") =>
     wa.buttons(waId, lead, [{ id: "email_skip", title: "Skip" }]);
-  const askOptin = (lead = "May we let you know about future Afri-MasterClass events? You can opt out at any time by replying STOP.") =>
+  const askOptin = (lead = "May we let you know about future Music Business Network events? You can opt out at any time by replying STOP.") =>
     wa.buttons(waId, lead, OPTIN);
 
   // Ask the AI about a free-typed message, note it for the organisers, and send the answer.
@@ -123,7 +122,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
       : `Thank you, ${first}. We'll message you here as soon as the line-up is announced. Reply STOP at any time to cancel.`);
     const step = STEPS[g.state];
     if (step?.prompt) return step.prompt();
-    if (g.state !== "confirmed") return wa.text(waId, "Send *RSVP* whenever you'd like to reserve your seat.");
+    if (g.state !== "confirmed") return wa.text(waId, "Send *RSVP* whenever you'd like to reserve your free seat.");
     return;
   }
 
@@ -150,7 +149,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
       log(g, "started an RSVP");
       return both(store.saveGuest(g), askConfirm());
     }
-    return wa.text(waId, `Hi ${first}. Send *RSVP* at any time to reserve a seat at ${EVENT.short}.`);
+    return wa.text(waId, `Hi ${first}. Send *RSVP* at any time to reserve a seat at the ${EVENT.short}.`);
   }
 
   if (T.includes("RSVP") && g.state === "confirmed") {
@@ -223,7 +222,7 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
         g.email ? email(g, ticketUrl(g.code), qrUrl(g.code)) : false,
         store.saveGuest(g),
         store.linkCode(g.code, waId),
-        wa.image(waId, imageUrl(g.code), `Your ticket for ${EVENT.short}. Please present it at the door.`),
+        wa.image(waId, imageUrl(g.code), `Your ticket for the ${EVENT.short}. Please present it at the door.`),
       ]);
       return wa.text(
         waId,
@@ -235,23 +234,16 @@ export async function handle({ waId, name, msg }, { store, wa, email, releasedEm
       if (KW === "REMINDER") {
         return wa.buttons(
           waId,
-          `A reminder that ${EVENT.short} takes place tomorrow.\n\n${EVENT.details}\n\nWill you still be joining us?`,
+          `A reminder that the ${EVENT.short} takes place tomorrow.\n\n${EVENT.venue}\nDoors 18:00 · Programme 19:00\n\nWill you still be joining us?`,
           [
             { id: "rem_yes", title: "I'll be there" },
-            { id: "rem_map", title: "Event details" },
+            { id: "rem_map", title: "Get directions" },
             { id: "rem_no", title: "I can't attend" },
           ]
         );
       }
-      // Replies to the venue announcement (lib/announce.js)
-      if (id === "upd_yes") {
-        log(g, "confirmed after the venue announcement");
-        await both(store.saveGuest(g), wa.image(waId, imageUrl(g.code), `Your updated ticket for ${EVENT.short}.`));
-        return wa.text(waId, `Thank you, ${first}. See you on ${EVENT.dateLong}.\n\n${EVENT.details}${EVENT.mapsUrl ? `\nDirections: ${EVENT.mapsUrl}` : ""}\n\nYour ticket: ${ticketUrl(g.code)}`);
-      }
-      if (id === "upd_no") id = "rem_no";
       if (id === "rem_yes") return wa.text(waId, `Thank you, ${first}. Your ticket is ready here: ${ticketUrl(g.code)}`);
-      if (id === "rem_map") return wa.text(waId, `${EVENT.dateLong}\n${EVENT.details}${EVENT.mapsUrl ? `\n${EVENT.mapsUrl}` : ""}`);
+      if (id === "rem_map") return wa.text(waId, `${EVENT.venue}\n${EVENT.mapsUrl}`);
       if (id === "rem_no") {
         g.state = "released";
         log(g, "released their seat");
