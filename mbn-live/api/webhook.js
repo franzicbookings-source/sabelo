@@ -94,6 +94,11 @@ export default async function handler(req, res) {
       res.setHeader("Cache-Control", "no-store");
       return res.status(200).json({ deleted: await store.wipeAll() });
     }
+    // Demo: /api/webhook?pin=PIN&remove=ID removes one guest (ID as the dashboard shows it).
+    if (q.remove && String(q.pin) === env.pin()) {
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json({ deleted: await store.removeGuest(String(q.remove)) });
+    }
     return res.status(403).send("Forbidden");
   }
   if (req.method !== "POST") return res.status(405).end();

@@ -137,6 +137,9 @@
   .facts dt { color: var(--muted); }
   .facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   .facts a { color: var(--royal); }
+  .rm { grid-column: 1 / -1; justify-self: start; font-size: 14px; color: var(--bad); text-decoration: underline; text-underline-offset: 3px; }
+  .rm:disabled { opacity: .45; cursor: default; }
+  .clear { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; }
   .tl { list-style: none; font-size: 14px; }
   .tl li { position: relative; padding: 0 0 12px 18px; }
   .tl li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--grey-2); }
@@ -275,6 +278,10 @@
       </div>
     </div>
     <div class="rows" id="gList"></div>
+    <div class="clear" id="clearBox" hidden>
+      <button class="btn soft sm" type="button" id="clearAll">Clear all guests</button>
+      <p class="res" id="clearRes" role="status"></p>
+    </div>
   </section>
 
   <section class="pane" id="mailing" role="tabpanel" aria-labelledby="tab-mailing" hidden>
@@ -448,13 +455,48 @@
             <div><dt>Mailing list</dt><dd>${g.optin ? "Yes" : "No"}</dd></div>
           </dl>
           <ul class="tl">${g.history.map((h) => `<li>${esc(cap1(h.what))}<small>${esc(when(h.at))}</small></li>`).join("") || "<li>Nothing yet</li>"}</ul>
+          <button class="rm" type="button" data-rm="${g.id}">Remove guest</button>
         </div>
       </details>`).join("") || `<p class="empty">${data.guests.length ? "No guests match." : "No guests yet."}</p>`;
+    $("#clearBox").hidden = !data.guests.length;
   }
   $("#gList").addEventListener("toggle", (e) => {
     const id = e.target.dataset && e.target.dataset.id; if (!id) return;
     e.target.open ? open.add(id) : open.delete(id);
   }, true);
+
+  /* ---------- Remove test guests (demo) ---------- */
+  const wipe = async (qs) => {
+    const r = await fetch(`/api/webhook?pin=${encodeURIComponent(PIN)}&${qs}`, { cache: "no-store" });
+    if (!r.ok) throw new Error("Couldn't remove. Try again.");
+    return r.json();
+  };
+  $("#gList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-rm]"); if (!b) return;
+    const g = data.guests.find((x) => x.id === b.dataset.rm); if (!g) return;
+    if (!confirm(`Remove ${g.name || "this guest"}? Their RSVP, ticket and history are deleted. This can't be undone.`)) return;
+    b.disabled = true; b.textContent = "Removing...";
+    try { await wipe("remove=" + encodeURIComponent(g.id)); open.delete(g.id); last = ""; tick(); }
+    catch (err) { b.disabled = false; b.textContent = err.message; }
+  });
+  $("#clearAll").addEventListener("click", async () => {
+    const n = data ? data.guests.length : 0, out = $("#clearRes"), b = $("#clearAll");
+    if (!n || !confirm(`Clear all ${n} ${n === 1 ? "guest" : "guests"}? Every RSVP, ticket, check-in, question and mailing list entry is deleted. The guest list downloads first so you keep a copy.`)) return;
+    b.disabled = true; out.className = "res"; out.textContent = "Downloading the guest list...";
+    try {
+      const r = await fetch(`/api/stats?csv=1&pin=${encodeURIComponent(PIN)}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("Couldn't download the guest list, so nothing was cleared.");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(await r.blob());
+      a.download = `afri-masterclass-guests-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      out.textContent = "Clearing...";
+      await wipe("wipe=1");
+      open.clear(); last = ""; await tick();
+      out.className = "res ok"; out.textContent = `Cleared ${n} ${n === 1 ? "guest" : "guests"}. Your copy is in your downloads.`;
+    } catch (err) { out.className = "res bad"; out.textContent = err.message; }
+    b.disabled = false;
+  });
 
   /* ---------- Copy emails ---------- */
   $("#copyEmails").addEventListener("click", (e) => {

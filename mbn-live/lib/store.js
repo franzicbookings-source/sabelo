@@ -3,6 +3,7 @@
 //   guests/<waId>/<timestamp>.json   -> latest one is the guest's current record
 //   codes/<CODE>/<waId>              -> ticket code lookup
 //   event/<timestamp>.json           -> latest one is the announced venue and time
+import { createHash } from "node:crypto";
 import { put, list, del } from "@vercel/blob";
 import { applyEvent, EVENT } from "./config.js";
 
@@ -104,4 +105,18 @@ export async function wipeAll() {
   const blobs = [...(await listAll("guests/")), ...(await listAll("codes/"))];
   for (let i = 0; i < blobs.length; i += 500) await del(blobs.slice(i, i + 500).map((b) => b.url));
   return blobs.length;
+}
+
+// Demo: delete one guest, by the short id the dashboard shows, with their ticket code.
+// Returns how many files went (0 if no guest has that id).
+export async function removeGuest(id) {
+  const blobs = await listAll("guests/");
+  const waId = [...new Set(blobs.map((b) => b.pathname.split("/")[1]))]
+    .find((w) => createHash("sha1").update(w).digest("hex").slice(0, 10) === id);
+  if (!waId) return 0;
+  mem.delete(waId);
+  const gone = [...blobs.filter((b) => b.pathname.split("/")[1] === waId),
+    ...(await listAll("codes/")).filter((b) => b.pathname.split("/")[2] === waId)];
+  for (let i = 0; i < gone.length; i += 500) await del(gone.slice(i, i + 500).map((b) => b.url));
+  return gone.length;
 }
