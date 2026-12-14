@@ -450,7 +450,7 @@
       if (!r.ok) throw new Error("Couldn't download the guest list, so nothing was cleared.");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(await r.blob());
-      a.download = `afri-masterclass-guests-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `mbn-guests-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       out.textContent = "Clearing...";
       await wipe("wipe=1");
